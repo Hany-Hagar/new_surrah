@@ -2,6 +2,17 @@
 
 A new Flutter project.
 
+## Localization
+
+Translations are stored in `lib/translations/ar` and `lib/translations/en`.
+After changing them, regenerate the typed Dart files with:
+
+```bash
+dart run slang
+```
+
+Generated files are written to `lib/translations/generated`.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
