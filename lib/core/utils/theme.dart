@@ -269,7 +269,6 @@ class AppTheme {
       onSecondary: onAccent,
       surface: card,
       onSurface: ink,
-      surfaceVariant: key,
       onSurfaceVariant: muted,
       outline: line,
       outlineVariant: keyLine,
