@@ -1,11 +1,16 @@
 import 'core/utils/theme.dart';
+
 import 'package:flutter/material.dart';
+
 import 'translations/generated/translations.g.dart';
+
+import 'package:native_theme_mode/native_theme_mode.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LocaleSettings.useDeviceLocale();
+  await NativeThemeMode.instance.ensureInitialized();
   runApp(TranslationProvider(child: const MyApp()));
 }
 
