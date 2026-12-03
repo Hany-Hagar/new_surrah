@@ -1,10 +1,8 @@
 import 'core/utils/theme.dart';
-
 import 'package:flutter/material.dart';
-
 import 'translations/generated/translations.g.dart';
-
 import 'package:native_theme_mode/native_theme_mode.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 Future<void> main() async {
@@ -19,16 +17,23 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = TranslationProvider.of(context).flutterLocale;
-    final arabic = locale.languageCode == 'ar';
-    return MaterialApp(
-      locale: locale,
-      title: 'Surrah App',
-      theme: AppTheme.light(arabic: arabic),
-      darkTheme: AppTheme.dark(arabic: arabic),
-      supportedLocales: AppLocaleUtils.supportedLocales,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: const MyHomePage(title: 'Home'),
+    return ScreenUtilInit(
+      minTextAdapt: true,
+      splitScreenMode: true,
+      designSize: const Size(360, 800),
+      builder: (context, child) {
+        final locale = TranslationProvider.of(context).flutterLocale;
+        final arabic = locale.languageCode == 'ar';
+        return MaterialApp(
+          locale: locale,
+          title: 'Surrah App',
+          theme: AppTheme.light(arabic: arabic),
+          darkTheme: AppTheme.dark(arabic: arabic),
+          supportedLocales: AppLocaleUtils.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const MyHomePage(title: 'Home'),
+        );
+      },
     );
   }
 }
