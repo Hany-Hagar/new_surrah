@@ -38,7 +38,23 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	TranslationsAr $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsAr(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _Translations$on_boarding$ar on_boarding = _Translations$on_boarding$ar._(_root);
 	@override late final _Translations$splash$ar splash = _Translations$splash$ar._(_root);
+}
+
+// Path: on_boarding
+class _Translations$on_boarding$ar implements Translations$on_boarding$en {
+	_Translations$on_boarding$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get skip => 'تخطي';
+	@override String get next => 'التالي';
+	@override String get getStarted => 'ابدأ';
+	@override late final _Translations$on_boarding$welcome$ar welcome = _Translations$on_boarding$welcome$ar._(_root);
+	@override late final _Translations$on_boarding$offline$ar offline = _Translations$on_boarding$offline$ar._(_root);
+	@override late final _Translations$on_boarding$reports$ar reports = _Translations$on_boarding$reports$ar._(_root);
 }
 
 // Path: splash
@@ -51,6 +67,40 @@ class _Translations$splash$ar implements Translations$splash$en {
 	@override String get tagline => 'كل جنيه في مكانه';
 }
 
+// Path: on_boarding.welcome
+class _Translations$on_boarding$welcome$ar implements Translations$on_boarding$welcome$en {
+	_Translations$on_boarding$welcome$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'أهلاً بيك في صُرّة';
+	@override String get description => 'سجّل مصروفك ودخلك في ثواني، وشوف فلوسك رايحة فين.';
+}
+
+// Path: on_boarding.offline
+class _Translations$on_boarding$offline$ar implements Translations$on_boarding$offline$en {
+	_Translations$on_boarding$offline$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'كل حاجة على جهازك';
+	@override String get description => 'مفيش تسجيل دخول ولا أكونت ولا سيرفر. بياناتك ملكك لوحدك، والتطبيق شغال من غير نت.';
+	@override String get note => 'لو مسحت التطبيق، البيانات بتروح معاه.';
+}
+
+// Path: on_boarding.reports
+class _Translations$on_boarding$reports$ar implements Translations$on_boarding$reports$en {
+	_Translations$on_boarding$reports$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'شوف فلوسك رايحة فين';
+	@override String get description => 'تقارير باليوم والأسبوع والشهر، وكل فئة بنسبتها من اللي صرفته.';
+}
+
 /// The flat map containing all translations for locale <ar>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -59,6 +109,16 @@ class _Translations$splash$ar implements Translations$splash$en {
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'on_boarding.skip' => 'تخطي',
+			'on_boarding.next' => 'التالي',
+			'on_boarding.getStarted' => 'ابدأ',
+			'on_boarding.welcome.title' => 'أهلاً بيك في صُرّة',
+			'on_boarding.welcome.description' => 'سجّل مصروفك ودخلك في ثواني، وشوف فلوسك رايحة فين.',
+			'on_boarding.offline.title' => 'كل حاجة على جهازك',
+			'on_boarding.offline.description' => 'مفيش تسجيل دخول ولا أكونت ولا سيرفر. بياناتك ملكك لوحدك، والتطبيق شغال من غير نت.',
+			'on_boarding.offline.note' => 'لو مسحت التطبيق، البيانات بتروح معاه.',
+			'on_boarding.reports.title' => 'شوف فلوسك رايحة فين',
+			'on_boarding.reports.description' => 'تقارير باليوم والأسبوع والشهر، وكل فئة بنسبتها من اللي صرفته.',
 			'splash.tagline' => 'كل جنيه في مكانه',
 			_ => null,
 		};

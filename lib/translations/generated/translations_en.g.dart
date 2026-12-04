@@ -41,7 +41,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
+	late final Translations$on_boarding$en on_boarding = Translations$on_boarding$en._(_root);
 	late final Translations$splash$en splash = Translations$splash$en._(_root);
+}
+
+// Path: on_boarding
+class Translations$on_boarding$en {
+	Translations$on_boarding$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Skip'
+	String get skip => 'Skip';
+
+	/// en: 'Next'
+	String get next => 'Next';
+
+	/// en: 'Get started'
+	String get getStarted => 'Get started';
+
+	late final Translations$on_boarding$welcome$en welcome = Translations$on_boarding$welcome$en._(_root);
+	late final Translations$on_boarding$offline$en offline = Translations$on_boarding$offline$en._(_root);
+	late final Translations$on_boarding$reports$en reports = Translations$on_boarding$reports$en._(_root);
 }
 
 // Path: splash
@@ -56,6 +79,54 @@ class Translations$splash$en {
 	String get tagline => 'Every pound in its place';
 }
 
+// Path: on_boarding.welcome
+class Translations$on_boarding$welcome$en {
+	Translations$on_boarding$welcome$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Welcome to Surrah'
+	String get title => 'Welcome to Surrah';
+
+	/// en: 'Log your spending and income in seconds, and see where your money goes.'
+	String get description => 'Log your spending and income in seconds, and see where your money goes.';
+}
+
+// Path: on_boarding.offline
+class Translations$on_boarding$offline$en {
+	Translations$on_boarding$offline$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Everything stays on your device'
+	String get title => 'Everything stays on your device';
+
+	/// en: 'No sign-in, no account, no server. Your data is yours alone, and the app works fully offline.'
+	String get description => 'No sign-in, no account, no server. Your data is yours alone, and the app works fully offline.';
+
+	/// en: 'Delete the app and your data goes with it'
+	String get note => 'Delete the app and your data goes with it';
+}
+
+// Path: on_boarding.reports
+class Translations$on_boarding$reports$en {
+	Translations$on_boarding$reports$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'See where your money goes'
+	String get title => 'See where your money goes';
+
+	/// en: 'Reports by day, week and month, with every category's share of what you spent.'
+	String get description => 'Reports by day, week and month, with every category\'s share of what you spent.';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -64,6 +135,16 @@ class Translations$splash$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'on_boarding.skip' => 'Skip',
+			'on_boarding.next' => 'Next',
+			'on_boarding.getStarted' => 'Get started',
+			'on_boarding.welcome.title' => 'Welcome to Surrah',
+			'on_boarding.welcome.description' => 'Log your spending and income in seconds, and see where your money goes.',
+			'on_boarding.offline.title' => 'Everything stays on your device',
+			'on_boarding.offline.description' => 'No sign-in, no account, no server. Your data is yours alone, and the app works fully offline.',
+			'on_boarding.offline.note' => 'Delete the app and your data goes with it',
+			'on_boarding.reports.title' => 'See where your money goes',
+			'on_boarding.reports.description' => 'Reports by day, week and month, with every category\'s share of what you spent.',
 			'splash.tagline' => 'Every pound in its place',
 			_ => null,
 		};

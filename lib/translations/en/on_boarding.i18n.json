@@ -1,0 +1,18 @@
+{
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get started",
+  "welcome": {
+    "title": "Welcome to Surrah",
+    "description": "Log your spending and income in seconds, and see where your money goes."
+  },
+  "offline": {
+    "title": "Everything stays on your device",
+    "description": "No sign-in, no account, no server. Your data is yours alone, and the app works fully offline.",
+    "note": "Delete the app and your data goes with it"
+  },
+  "reports": {
+    "title": "See where your money goes",
+    "description": "Reports by day, week and month, with every category's share of what you spent."
+  }
+}
