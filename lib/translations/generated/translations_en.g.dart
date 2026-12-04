@@ -41,28 +41,19 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
-	late final Translations$translations$en translations = Translations$translations$en._(_root);
+	late final Translations$splash$en splash = Translations$splash$en._(_root);
 }
 
-// Path: translations
-class Translations$translations$en {
-	Translations$translations$en._(this._root);
+// Path: splash
+class Translations$splash$en {
+	Translations$splash$en._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'New Surrah'
-	String get appTitle => 'New Surrah';
-
-	/// en: 'New Surrah'
-	String get homeTitle => 'New Surrah';
-
-	/// en: 'You have pushed the button this many times:'
-	String get counterPrompt => 'You have pushed the button this many times:';
-
-	/// en: 'Increment'
-	String get increment => 'Increment';
+	/// en: 'Every pound in its place'
+	String get tagline => 'Every pound in its place';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -73,10 +64,7 @@ class Translations$translations$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'translations.appTitle' => 'New Surrah',
-			'translations.homeTitle' => 'New Surrah',
-			'translations.counterPrompt' => 'You have pushed the button this many times:',
-			'translations.increment' => 'Increment',
+			'splash.tagline' => 'Every pound in its place',
 			_ => null,
 		};
 	}

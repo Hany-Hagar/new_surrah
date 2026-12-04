@@ -38,20 +38,17 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	TranslationsAr $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsAr(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _Translations$translations$ar translations = _Translations$translations$ar._(_root);
+	@override late final _Translations$splash$ar splash = _Translations$splash$ar._(_root);
 }
 
-// Path: translations
-class _Translations$translations$ar implements Translations$translations$en {
-	_Translations$translations$ar._(this._root);
+// Path: splash
+class _Translations$splash$ar implements Translations$splash$en {
+	_Translations$splash$ar._(this._root);
 
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get appTitle => 'سورة جديدة';
-	@override String get homeTitle => 'سورة جديدة';
-	@override String get counterPrompt => 'لقد ضغطت على الزر هذا العدد من المرات:';
-	@override String get increment => 'زيادة';
+	@override String get tagline => 'كل جنيه في مكانه';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -62,10 +59,7 @@ class _Translations$translations$ar implements Translations$translations$en {
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'translations.appTitle' => 'سورة جديدة',
-			'translations.homeTitle' => 'سورة جديدة',
-			'translations.counterPrompt' => 'لقد ضغطت على الزر هذا العدد من المرات:',
-			'translations.increment' => 'زيادة',
+			'splash.tagline' => 'كل جنيه في مكانه',
 			_ => null,
 		};
 	}
