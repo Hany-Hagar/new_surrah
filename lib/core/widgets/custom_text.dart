@@ -1,55 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-enum TextKind { display, figure, title, subtitle, body, label, caption, tiny }
+enum AppFont {
+  head(ar: 'NotoNaskh', en: 'Fraunces'),
+  body(ar: 'IBMPlexArabic', en: 'Inter'),
+  figures(ar: 'Fraunces', en: 'Fraunces');
 
+  const AppFont({required this.ar, required this.en});
+  final String ar;
+  final String en;
+
+  String family(bool isArabic) => isArabic ? ar : en;
+}
 class CustomText extends StatelessWidget {
+  final String text;
+  final AppFont? font;
+  final double? fontSize;
+  final double? letterSpacing;
+  final FontWeight? fontWeight;
+  final Color? color;
+  final TextAlign? textAlign;
+
   const CustomText(
     this.text, {
     super.key,
+    this.font,
+    this.fontSize,
+    this.letterSpacing,
+    this.fontWeight,
     this.color,
-    this.opacity,
-    this.maxLines,
     this.textAlign,
-    this.kind = TextKind.body,
   });
-
-  final String text;
-  final TextKind kind;
-  final Color? color;
-  final double? opacity;
-  final int? maxLines;
-  final TextAlign? textAlign;
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context);
-    final tt = t.textTheme;
-
-    var style = switch (kind) {
-      TextKind.display => tt.headlineMedium!,
-      TextKind.figure => tt.headlineSmall!.copyWith(
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
-      TextKind.title => tt.titleLarge!,
-      TextKind.subtitle => tt.titleSmall!,
-      TextKind.body => tt.bodyMedium!,
-      TextKind.label => tt.labelLarge!,
-      TextKind.caption => tt.labelMedium!,
-      TextKind.tiny => tt.labelSmall!,
-    };
-
-    if (color != null || opacity != null) {
-      style = style.copyWith(
-        color: (color ?? style.color)?.withValues(alpha: opacity ?? 1),
-      );
-    }
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Text(
       text,
-      style: style,
-      maxLines: maxLines,
       textAlign: textAlign,
-      overflow: maxLines != null ? TextOverflow.ellipsis : null,
+      style: TextStyle(
+        fontSize: fontSize?.sp,
+        letterSpacing: letterSpacing?.sp,
+        fontWeight: fontWeight,
+        color: color ?? Theme.of(context).colorScheme.onSurface,
+        fontFamily: font?.family(isArabic),
+      ),
     );
   }
 }

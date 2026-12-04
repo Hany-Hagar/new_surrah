@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppColors {
   AppColors._();
@@ -44,173 +45,29 @@ class AppColors {
 class AppDimens {
   AppDimens._();
 
-  static const rButton = 16.0;
-  static const rCard = 22.0;
-  static const rCardLg = 26.0;
-  static const rTile = 9.0;
-  static const rTab = 8.0;
-  static const rBadge = 99.0;
-  static const rBar = 4.0;
-  static const rTrack = 3.0;
+  // Radii (responsive)
+  static double get rButton => 16.r;
+  static double get rCard => 22.r;
+  static double get rCardLg => 26.r;
+  static double get rTile => 9.r;
+  static double get rTab => 8.r;
+  static double get rBadge => 99.r;
+  static double get rBar => 4.r;
+  static double get rTrack => 3.r;
 
-  static const sScreenH = 24.0;
-  static const sCardPad = 16.0;
-  static const sGapS = 8.0;
-  static const sGapM = 14.0;
+  // Spacing (responsive)
+  static double get sScreenH => 24.w;
+  static double get sCardPad => 16.w;
+  static double get sGapS => 8.h;
+  static double get sGapM => 14.h;
 }
 
-class AppText {
-  AppText._();
-
-  static const arBody = 'IBM Plex Sans Arabic';
-  static const arHead = 'Noto Naskh Arabic';
-  static const enBody = 'Inter';
-  static const enHead = 'Fraunces';
-  static const figures = 'Fraunces';
-
-  static TextTheme textThemeAr(Color ink, Color muted) => TextTheme(
-    headlineMedium: TextStyle(
-      fontFamily: arHead,
-      fontWeight: FontWeight.w700,
-      fontSize: 28,
-      height: 1.35,
-      letterSpacing: -0.3,
-      color: ink,
-    ),
-    headlineSmall: TextStyle(
-      fontFamily: figures,
-      fontWeight: FontWeight.w600,
-      fontSize: 26,
-      letterSpacing: -0.6,
-      color: ink,
-    ),
-    titleLarge: TextStyle(
-      fontFamily: arBody,
-      fontWeight: FontWeight.w600,
-      fontSize: 27,
-      height: 1.5,
-      color: ink,
-    ),
-    titleSmall: TextStyle(
-      fontFamily: arBody,
-      fontWeight: FontWeight.w600,
-      fontSize: 15,
-      color: ink,
-    ),
-    bodyMedium: TextStyle(
-      fontFamily: arBody,
-      fontWeight: FontWeight.w400,
-      fontSize: 13,
-      height: 1.85,
-      color: muted,
-    ),
-    labelLarge: TextStyle(
-      fontFamily: arBody,
-      fontWeight: FontWeight.w600,
-      fontSize: 15,
-      color: ink,
-    ),
-    labelMedium: TextStyle(
-      fontFamily: arBody,
-      fontWeight: FontWeight.w500,
-      fontSize: 12,
-      color: muted,
-    ),
-    labelSmall: TextStyle(
-      fontFamily: arBody,
-      fontWeight: FontWeight.w400,
-      fontSize: 10.5,
-      color: muted,
-    ),
-  );
-
-  static TextTheme textThemeEn(Color ink, Color muted) => TextTheme(
-    headlineMedium: TextStyle(
-      fontFamily: enHead,
-      fontWeight: FontWeight.w600,
-      fontSize: 28,
-      height: 1.3,
-      letterSpacing: -0.4,
-      color: ink,
-    ),
-    headlineSmall: TextStyle(
-      fontFamily: figures,
-      fontWeight: FontWeight.w600,
-      fontSize: 26,
-      letterSpacing: -0.6,
-      color: ink,
-    ),
-    titleLarge: TextStyle(
-      fontFamily: enBody,
-      fontWeight: FontWeight.w600,
-      fontSize: 14,
-      height: 1.5,
-      letterSpacing: 0.1,
-      color: ink,
-    ),
-    titleSmall: TextStyle(
-      fontFamily: enBody,
-      fontWeight: FontWeight.w600,
-      fontSize: 15,
-      color: ink,
-    ),
-    bodyMedium: TextStyle(
-      fontFamily: enBody,
-      fontWeight: FontWeight.w400,
-      fontSize: 13,
-      height: 1.75,
-      color: muted,
-    ),
-    labelLarge: TextStyle(
-      fontFamily: enBody,
-      fontWeight: FontWeight.w600,
-      fontSize: 15,
-      color: ink,
-    ),
-    labelMedium: TextStyle(
-      fontFamily: enBody,
-      fontWeight: FontWeight.w500,
-      fontSize: 12,
-      color: muted,
-    ),
-    labelSmall: TextStyle(
-      fontFamily: enBody,
-      fontWeight: FontWeight.w400,
-      fontSize: 10.5,
-      color: muted,
-    ),
-  );
-
-  static TextStyle smallBold(TextTheme base) =>
-      base.labelLarge!.copyWith(fontSize: 11);
-  static TextStyle tabs(TextTheme base) =>
-      base.labelLarge!.copyWith(fontSize: 10);
-  static TextStyle badge(TextTheme base) =>
-      base.labelLarge!.copyWith(fontSize: 10.5);
-  static TextStyle clock(TextTheme base) =>
-      base.labelLarge!.copyWith(fontSize: 11, letterSpacing: 0.2);
-
-  static TextStyle figureSmall(Color ink) => TextStyle(
-    fontFamily: figures,
-    fontWeight: FontWeight.w600,
-    fontSize: 12,
-    color: ink,
-    fontFeatures: [FontFeature.tabularFigures()],
-  );
-  static TextStyle figureBig(Color ink) => TextStyle(
-    fontFamily: figures,
-    fontWeight: FontWeight.w600,
-    fontSize: 26,
-    letterSpacing: -0.6,
-    color: ink,
-    fontFeatures: [FontFeature.tabularFigures()],
-  );
-}
-
+/// الثيم هنا مفيهوش أي TextStyle ولا خط ولا حجم.
+/// كل النصوص بتتحكم فيها من CustomText (أو TextStyle مباشر في المكان).
 class AppTheme {
   AppTheme._();
 
-  static ThemeData light({required bool arabic}) => _build(
+  static ThemeData light() => _build(
     brightness: Brightness.light,
     scaffold: AppColors.bgL,
     card: AppColors.cardL,
@@ -222,13 +79,10 @@ class AppTheme {
     key: AppColors.keyL,
     keyLine: AppColors.keyLineL,
     accentShadow: AppColors.accentShadowL,
-    textTheme: arabic
-        ? AppText.textThemeAr(AppColors.inkL, AppColors.mutedL)
-        : AppText.textThemeEn(AppColors.inkL, AppColors.mutedL),
     statusBarIcons: Brightness.dark,
   );
 
-  static ThemeData dark({required bool arabic}) => _build(
+  static ThemeData dark() => _build(
     brightness: Brightness.dark,
     scaffold: AppColors.bgD,
     card: AppColors.cardD,
@@ -240,9 +94,6 @@ class AppTheme {
     key: AppColors.keyD,
     keyLine: AppColors.keyLineD,
     accentShadow: AppColors.accentShadowD,
-    textTheme: arabic
-        ? AppText.textThemeAr(AppColors.inkD, AppColors.mutedD)
-        : AppText.textThemeEn(AppColors.inkD, AppColors.mutedD),
     statusBarIcons: Brightness.light,
   );
 
@@ -258,7 +109,6 @@ class AppTheme {
     required Color key,
     required Color keyLine,
     required Color accentShadow,
-    required TextTheme textTheme,
     required Brightness statusBarIcons,
   }) {
     final scheme = ColorScheme(
@@ -281,8 +131,6 @@ class AppTheme {
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: scaffold,
-      textTheme: textTheme,
-      fontFamily: textTheme.bodyMedium!.fontFamily,
 
       appBarTheme: AppBarTheme(
         backgroundColor: scaffold,
@@ -300,21 +148,17 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: accent,
           foregroundColor: onAccent,
-          minimumSize: const Size.fromHeight(52),
+          minimumSize: Size.fromHeight(52.h),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppDimens.rButton),
           ),
-          textStyle: textTheme.labelLarge,
           elevation: 0,
           shadowColor: accentShadow,
         ),
       ),
 
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: muted,
-          textStyle: textTheme.labelMedium,
-        ),
+        style: TextButton.styleFrom(foregroundColor: muted),
       ),
 
       cardTheme: CardThemeData(
@@ -327,8 +171,6 @@ class AppTheme {
       ),
 
       tabBarTheme: TabBarThemeData(
-        labelStyle: AppText.tabs(textTheme),
-        unselectedLabelStyle: AppText.tabs(textTheme),
         labelColor: onAccent,
         unselectedLabelColor: muted,
         indicator: BoxDecoration(
@@ -344,8 +186,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppDimens.rBadge),
         ),
-        labelStyle: AppText.badge(textTheme).copyWith(color: muted),
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+        padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 5.h),
       ),
 
       dividerTheme: DividerThemeData(color: line, thickness: 1),
