@@ -31,8 +31,8 @@ dev_dependencies:
 flutter:
   assets:
     - assets/fonts/
-    - assets/splash/
-    - assets/app_icon/
+    - assets/images/splash/
+    - assets/images/app_icon/
 
   uses-material-design: true
 
@@ -71,9 +71,9 @@ flutter_launcher_icons:
   min_sdk_android: 21
   adaptive_icon_foreground_inset: 0
   adaptive_icon_background: "#F9F8F0"
-  image_path: "assets/app_icon/icon_light.png"
-  adaptive_icon_foreground: "assets/app_icon/icon_foreground.png"
-  adaptive_icon_monochrome: "assets/app_icon/icon_monochrome.png"
+  image_path: "assets/images/app_icon/icon_light.png"
+  adaptive_icon_foreground: "assets/images/app_icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/images/app_icon/icon_monochrome.png"
 
 flutter_native_splash:
   ios: false
@@ -81,13 +81,13 @@ flutter_native_splash:
   android: true
   color: "#FBF6EE"
   color_dark: "#17120E"
-  image: assets/splash/native_splash_logo.png
-  image_dark: assets/splash/native_splash_logo_dark.png
+  image: assets/images/splash/native_splash_logo.png
+  image_dark: assets/images/splash/native_splash_logo_dark.png
   android_12:
     color: "#FBF6EE"
     color_dark: "#17120E"
-    image: assets/splash/native_splash_logo.png
-    image_dark: assets/splash/native_splash_logo_dark.png
+    image: assets/images/splash/native_splash_logo.png
+    image_dark: assets/images/splash/native_splash_logo_dark.png
 
 
 
