@@ -12,15 +12,29 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
+  # ===== State Management =====
+  flutter_bloc: ^9.1.2
+  hydrated_bloc: ^11.0.1
+
+  # ===== UI & Responsive =====
   flutter_svg: ^2.5.1
-  slang_flutter: ^4.19.0
   cupertino_icons: ^1.0.8
-  native_theme_mode: ^0.3.1
   flutter_screenutil: ^5.9.3
-  flutter_native_splash: ^2.4.6
   smooth_page_indicator: ^3.0.0
-  no_screenshot: ^2.0.1
+
+  # ===== Theme & Splash =====
+  native_theme_mode: ^0.3.1
+  flutter_native_splash: ^2.4.6
+
+  # ===== Localization & Countries =====
+  slang_flutter: ^4.19.0
   world_countries: ^4.7.0
+
+  # ===== Security =====
+  no_screenshot: ^2.0.1
+
+  # ===== Storage =====
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:
