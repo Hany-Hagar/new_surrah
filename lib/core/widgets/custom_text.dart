@@ -12,11 +12,13 @@ enum AppFont {
 
   String family(bool isArabic) => isArabic ? ar : en;
 }
+
 class CustomText extends StatelessWidget {
   final String text;
   final AppFont? font;
   final double? fontSize;
   final double? letterSpacing;
+  final double? height;
   final FontWeight? fontWeight;
   final Color? color;
   final TextAlign? textAlign;
@@ -27,6 +29,7 @@ class CustomText extends StatelessWidget {
     this.font,
     this.fontSize,
     this.letterSpacing,
+    this.height,
     this.fontWeight,
     this.color,
     this.textAlign,
@@ -40,6 +43,7 @@ class CustomText extends StatelessWidget {
       text,
       textAlign: textAlign,
       style: TextStyle(
+        height: height,
         fontSize: fontSize?.sp,
         letterSpacing: letterSpacing?.sp,
         fontWeight: fontWeight,

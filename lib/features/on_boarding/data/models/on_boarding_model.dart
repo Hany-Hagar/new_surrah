@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class OnboardingModel {
   final String title;
   final String? note;
@@ -19,7 +21,10 @@ class OnboardingModel {
     required this.description,
   });
 
-  String image({required bool isLight, required bool isArabic}) {
+  String image(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
     if (isArabic) return isLight ? arLight : arDark;
     return isLight ? enLight : enDark;
   }
