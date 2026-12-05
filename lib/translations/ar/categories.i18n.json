@@ -1,0 +1,12 @@
+{
+  "iconSections": {
+    "foodDrink": "طعام وشراب",
+    "transport": "مواصلات",
+    "shopping": "تسوق",
+    "billsServices": "فواتير وخدمات",
+    "healthFitness": "صحة ولياقة",
+    "entertainmentLearning": "ترفيه وتعلّم",
+    "home": "بيت",
+    "income": "دخل"
+  }
+}

@@ -41,8 +41,19 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
+	late final Translations$categories$en categories = Translations$categories$en._(_root);
 	late final Translations$on_boarding$en on_boarding = Translations$on_boarding$en._(_root);
 	late final Translations$splash$en splash = Translations$splash$en._(_root);
+}
+
+// Path: categories
+class Translations$categories$en {
+	Translations$categories$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$categories$iconSections$en iconSections = Translations$categories$iconSections$en._(_root);
 }
 
 // Path: on_boarding
@@ -77,6 +88,39 @@ class Translations$splash$en {
 
 	/// en: 'Every pound in its place'
 	String get tagline => 'Every pound in its place';
+}
+
+// Path: categories.iconSections
+class Translations$categories$iconSections$en {
+	Translations$categories$iconSections$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Food & Drink'
+	String get foodDrink => 'Food & Drink';
+
+	/// en: 'Transport'
+	String get transport => 'Transport';
+
+	/// en: 'Shopping'
+	String get shopping => 'Shopping';
+
+	/// en: 'Bills & Services'
+	String get billsServices => 'Bills & Services';
+
+	/// en: 'Health & Fitness'
+	String get healthFitness => 'Health & Fitness';
+
+	/// en: 'Entertainment & Learning'
+	String get entertainmentLearning => 'Entertainment & Learning';
+
+	/// en: 'Home'
+	String get home => 'Home';
+
+	/// en: 'Income'
+	String get income => 'Income';
 }
 
 // Path: on_boarding.welcome
@@ -135,6 +179,14 @@ class Translations$on_boarding$reports$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'categories.iconSections.foodDrink' => 'Food & Drink',
+			'categories.iconSections.transport' => 'Transport',
+			'categories.iconSections.shopping' => 'Shopping',
+			'categories.iconSections.billsServices' => 'Bills & Services',
+			'categories.iconSections.healthFitness' => 'Health & Fitness',
+			'categories.iconSections.entertainmentLearning' => 'Entertainment & Learning',
+			'categories.iconSections.home' => 'Home',
+			'categories.iconSections.income' => 'Income',
 			'on_boarding.skip' => 'Skip',
 			'on_boarding.next' => 'Next',
 			'on_boarding.getStarted' => 'Get started',

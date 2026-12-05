@@ -38,8 +38,19 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	TranslationsAr $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsAr(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _Translations$categories$ar categories = _Translations$categories$ar._(_root);
 	@override late final _Translations$on_boarding$ar on_boarding = _Translations$on_boarding$ar._(_root);
 	@override late final _Translations$splash$ar splash = _Translations$splash$ar._(_root);
+}
+
+// Path: categories
+class _Translations$categories$ar implements Translations$categories$en {
+	_Translations$categories$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$categories$iconSections$ar iconSections = _Translations$categories$iconSections$ar._(_root);
 }
 
 // Path: on_boarding
@@ -65,6 +76,23 @@ class _Translations$splash$ar implements Translations$splash$en {
 
 	// Translations
 	@override String get tagline => 'كل جنيه في مكانه';
+}
+
+// Path: categories.iconSections
+class _Translations$categories$iconSections$ar implements Translations$categories$iconSections$en {
+	_Translations$categories$iconSections$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get foodDrink => 'طعام وشراب';
+	@override String get transport => 'مواصلات';
+	@override String get shopping => 'تسوق';
+	@override String get billsServices => 'فواتير وخدمات';
+	@override String get healthFitness => 'صحة ولياقة';
+	@override String get entertainmentLearning => 'ترفيه وتعلّم';
+	@override String get home => 'بيت';
+	@override String get income => 'دخل';
 }
 
 // Path: on_boarding.welcome
@@ -109,6 +137,14 @@ class _Translations$on_boarding$reports$ar implements Translations$on_boarding$r
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'categories.iconSections.foodDrink' => 'طعام وشراب',
+			'categories.iconSections.transport' => 'مواصلات',
+			'categories.iconSections.shopping' => 'تسوق',
+			'categories.iconSections.billsServices' => 'فواتير وخدمات',
+			'categories.iconSections.healthFitness' => 'صحة ولياقة',
+			'categories.iconSections.entertainmentLearning' => 'ترفيه وتعلّم',
+			'categories.iconSections.home' => 'بيت',
+			'categories.iconSections.income' => 'دخل',
 			'on_boarding.skip' => 'تخطي',
 			'on_boarding.next' => 'التالي',
 			'on_boarding.getStarted' => 'ابدأ',
