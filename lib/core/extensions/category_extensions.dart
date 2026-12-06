@@ -8,11 +8,6 @@ extension CategoryX on String {
   CategoryColor toColor() => CategoryColors.fromKey(this);
 }
 
-extension CategoryColorX on CategoryColor {
-  String get colorKey =>
-      CategoryColors.getKey(this) ?? CategoryColors.fallbackKey;
-}
-
 extension CategoryIconX on CategoryIcon {
   String get iconKey => CategoriesIcons.getKey(this);
 }
