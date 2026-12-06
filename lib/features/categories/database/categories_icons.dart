@@ -1,13 +1,14 @@
 import '../models/category_icon.dart';
-
-import 'package:flutter/material.dart';
-
 import '../../../core/enum/category_icon_section.dart';
-
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class CategoriesIcons {
   const CategoriesIcons._();
+
+  static const CategoryIcon fallback = CategoryIcon(
+    'question',
+    PhosphorIconsRegular.question,
+  );
 
   static const Map<CategoryIconSection, List<CategoryIcon>> sections = {
     CategoryIconSection.home: [
@@ -92,20 +93,15 @@ class CategoriesIcons {
     ],
   };
 
-  static final Map<String, IconData> _byKey = {
+  static final Map<String, CategoryIcon> _byKey = {
     for (final list in sections.values)
-      for (final i in list) i.key: i.icon,
-  };
-
-  static final Map<IconData, String> _byIcon = {
-    for (final list in sections.values)
-      for (final i in list) i.icon: i.key,
+      for (final i in list) i.key: i,
   };
 
   static List<String> get keys => _byKey.keys.toList();
 
-  static String? getKey(IconData icon) => _byIcon[icon];
+  static String getKey(CategoryIcon icon) => icon.key;
 
-  static IconData fromKey(String key) =>
-      _byKey[key] ?? PhosphorIconsRegular.question;
+  static CategoryIcon fromKey(String key) => _byKey[key] ?? fallback;
 }
+

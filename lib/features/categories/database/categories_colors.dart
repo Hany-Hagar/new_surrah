@@ -4,6 +4,8 @@ import '../../../core/enum/category_color.dart';
 class CategoryColors {
   const CategoryColors._();
 
+  static const String fallbackKey = 'stone';
+
   static const CategoryColor fallback = CategoryColor(
     Color(0xFF7C7468),
     Color(0xFFA8A094),
@@ -34,3 +36,4 @@ class CategoryColors {
 
   static CategoryColor fromKey(String key) => all[key] ?? fallback;
 }
+
