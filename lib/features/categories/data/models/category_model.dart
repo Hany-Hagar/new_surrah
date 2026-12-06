@@ -1,9 +1,9 @@
 import 'category_icon.dart';
 import 'package:drift/drift.dart';
-import '../../../core/enum/category_type.dart';
-import '../../../core/enum/category_color.dart';
-import '../../../core/services/drift_service.dart';
-import '../../../core/extensions/category_extensions.dart';
+import '../../../../core/enum/category_type.dart';
+import '../../../../core/enum/category_color.dart';
+import '../../../../core/services/drift_service.dart';
+import '../../../../core/extensions/category_extensions.dart';
 
 class CategoryModel {
   final int id;

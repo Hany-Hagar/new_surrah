@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import '../../../core/enum/category_type.dart';
+import '../../../../core/enum/category_type.dart';
 
 class Categories extends Table {
   IntColumn get id => integer().autoIncrement()();

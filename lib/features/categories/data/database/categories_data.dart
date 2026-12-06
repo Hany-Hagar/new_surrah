@@ -1,5 +1,5 @@
 import '../models/category_model.dart';
-import '../../../core/services/drift_service.dart';
+import '../../../../core/services/drift_service.dart';
 
 class CategoriesData {
   final DriftService service;

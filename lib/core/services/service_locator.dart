@@ -1,8 +1,8 @@
 import 'drift_service.dart';
-
 import 'package:get_it/get_it.dart';
-
-import '../../features/categories/database/categories_data.dart';
+import '../../features/categories/data/repo/categories_repo.dart';
+import '../../features/categories/data/database/categories_data.dart';
+import '../../features/categories/data/repo/categories_repo_impl.dart';
 import '../../features/settings/presentation/manager/settings_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -18,6 +18,10 @@ void setupServiceLocator() {
   // Categories
   getIt.registerLazySingleton<CategoriesData>(
     () => CategoriesData(service: getIt<DriftService>()),
+  );
+
+  getIt.registerLazySingleton<CategoriesRepo>(
+    () => CategoriesRepoImpl(data: getIt<CategoriesData>()),
   );
 
 

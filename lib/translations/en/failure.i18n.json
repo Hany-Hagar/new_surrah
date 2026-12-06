@@ -1,0 +1,31 @@
+{
+  "drift": {
+    "unique": "This data already exists",
+    "foreignKey": "This data is linked to other records",
+    "notNull": "Please fill in all required fields",
+    "check": "The entered value is not valid",
+    "trigger": "The operation was rejected by database rules",
+    "constraint": "The entered data violates database rules",
+
+    "locked": "The database is busy, please try again",
+    "interrupted": "The operation was stopped before it finished",
+    "closed": "The database connection has been closed",
+    "timeout": "The operation took longer than expected",
+
+    "readOnly": "Failed to save data, the database is read-only",
+    "diskFull": "Storage is full",
+    "corrupted": "The database file is corrupted",
+    "notDatabase": "The file is not a valid database",
+    "cannotOpen": "Failed to connect to the database",
+    "permission": "You don't have permission to access the data",
+    "io": "An error occurred while reading or writing data",
+    "outOfMemory": "Not enough memory to complete the operation",
+
+    "missingSchema": "The database structure is incomplete, please update the app",
+    "syntax": "Failed to execute the query",
+    "query": "Failed to execute the query",
+    "notFound": "Data not found",
+    "invalidData": "The entered data is not valid",
+    "rollback": "Failed to roll back the operation"
+  }
+}

@@ -39,6 +39,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 
 	// Translations
 	@override late final _Translations$categories$ar categories = _Translations$categories$ar._(_root);
+	@override late final _Translations$failure$ar failure = _Translations$failure$ar._(_root);
 	@override late final _Translations$on_boarding$ar on_boarding = _Translations$on_boarding$ar._(_root);
 	@override late final _Translations$splash$ar splash = _Translations$splash$ar._(_root);
 }
@@ -51,6 +52,16 @@ class _Translations$categories$ar implements Translations$categories$en {
 
 	// Translations
 	@override late final _Translations$categories$iconSections$ar iconSections = _Translations$categories$iconSections$ar._(_root);
+}
+
+// Path: failure
+class _Translations$failure$ar implements Translations$failure$en {
+	_Translations$failure$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$failure$drift$ar drift = _Translations$failure$drift$ar._(_root);
 }
 
 // Path: on_boarding
@@ -93,6 +104,39 @@ class _Translations$categories$iconSections$ar implements Translations$categorie
 	@override String get entertainmentLearning => 'ترفيه وتعلّم';
 	@override String get home => 'بيت';
 	@override String get income => 'دخل';
+}
+
+// Path: failure.drift
+class _Translations$failure$drift$ar implements Translations$failure$drift$en {
+	_Translations$failure$drift$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get unique => 'هذه البيانات موجودة بالفعل';
+	@override String get foreignKey => 'هذه البيانات مرتبطة بسجلات أخرى';
+	@override String get notNull => 'يرجى ملء جميع الحقول المطلوبة';
+	@override String get check => 'القيمة المدخلة غير صالحة';
+	@override String get trigger => 'تم رفض العملية بسبب قواعد قاعدة البيانات';
+	@override String get constraint => 'البيانات المدخلة مخالفة لقواعد قاعدة البيانات';
+	@override String get locked => 'قاعدة البيانات مشغولة، حاول مرة أخرى';
+	@override String get interrupted => 'تم إيقاف العملية قبل اكتمالها';
+	@override String get closed => 'تم إغلاق الاتصال بقاعدة البيانات';
+	@override String get timeout => 'استغرقت العملية وقتاً أطول من المتوقع';
+	@override String get readOnly => 'فشل حفظ البيانات، قاعدة البيانات للقراءة فقط';
+	@override String get diskFull => 'مساحة التخزين ممتلئة';
+	@override String get corrupted => 'ملف قاعدة البيانات تالف';
+	@override String get notDatabase => 'الملف ليس قاعدة بيانات صالحة';
+	@override String get cannotOpen => 'فشل الاتصال بقاعدة البيانات';
+	@override String get permission => 'لا توجد صلاحية للوصول إلى البيانات';
+	@override String get io => 'حدث خطأ أثناء قراءة أو كتابة البيانات';
+	@override String get outOfMemory => 'لا توجد ذاكرة كافية لإتمام العملية';
+	@override String get missingSchema => 'بنية قاعدة البيانات غير مكتملة، يرجى تحديث التطبيق';
+	@override String get syntax => 'فشل تنفيذ الاستعلام';
+	@override String get query => 'فشل تنفيذ الاستعلام';
+	@override String get notFound => 'البيانات غير موجودة';
+	@override String get invalidData => 'البيانات المدخلة غير صالحة';
+	@override String get rollback => 'تعذر التراجع عن العملية';
 }
 
 // Path: on_boarding.welcome
@@ -145,6 +189,30 @@ extension on TranslationsAr {
 			'categories.iconSections.entertainmentLearning' => 'ترفيه وتعلّم',
 			'categories.iconSections.home' => 'بيت',
 			'categories.iconSections.income' => 'دخل',
+			'failure.drift.unique' => 'هذه البيانات موجودة بالفعل',
+			'failure.drift.foreignKey' => 'هذه البيانات مرتبطة بسجلات أخرى',
+			'failure.drift.notNull' => 'يرجى ملء جميع الحقول المطلوبة',
+			'failure.drift.check' => 'القيمة المدخلة غير صالحة',
+			'failure.drift.trigger' => 'تم رفض العملية بسبب قواعد قاعدة البيانات',
+			'failure.drift.constraint' => 'البيانات المدخلة مخالفة لقواعد قاعدة البيانات',
+			'failure.drift.locked' => 'قاعدة البيانات مشغولة، حاول مرة أخرى',
+			'failure.drift.interrupted' => 'تم إيقاف العملية قبل اكتمالها',
+			'failure.drift.closed' => 'تم إغلاق الاتصال بقاعدة البيانات',
+			'failure.drift.timeout' => 'استغرقت العملية وقتاً أطول من المتوقع',
+			'failure.drift.readOnly' => 'فشل حفظ البيانات، قاعدة البيانات للقراءة فقط',
+			'failure.drift.diskFull' => 'مساحة التخزين ممتلئة',
+			'failure.drift.corrupted' => 'ملف قاعدة البيانات تالف',
+			'failure.drift.notDatabase' => 'الملف ليس قاعدة بيانات صالحة',
+			'failure.drift.cannotOpen' => 'فشل الاتصال بقاعدة البيانات',
+			'failure.drift.permission' => 'لا توجد صلاحية للوصول إلى البيانات',
+			'failure.drift.io' => 'حدث خطأ أثناء قراءة أو كتابة البيانات',
+			'failure.drift.outOfMemory' => 'لا توجد ذاكرة كافية لإتمام العملية',
+			'failure.drift.missingSchema' => 'بنية قاعدة البيانات غير مكتملة، يرجى تحديث التطبيق',
+			'failure.drift.syntax' => 'فشل تنفيذ الاستعلام',
+			'failure.drift.query' => 'فشل تنفيذ الاستعلام',
+			'failure.drift.notFound' => 'البيانات غير موجودة',
+			'failure.drift.invalidData' => 'البيانات المدخلة غير صالحة',
+			'failure.drift.rollback' => 'تعذر التراجع عن العملية',
 			'on_boarding.skip' => 'تخطي',
 			'on_boarding.next' => 'التالي',
 			'on_boarding.getStarted' => 'ابدأ',

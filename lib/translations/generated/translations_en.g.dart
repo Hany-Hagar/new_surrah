@@ -42,6 +42,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$categories$en categories = Translations$categories$en._(_root);
+	late final Translations$failure$en failure = Translations$failure$en._(_root);
 	late final Translations$on_boarding$en on_boarding = Translations$on_boarding$en._(_root);
 	late final Translations$splash$en splash = Translations$splash$en._(_root);
 }
@@ -54,6 +55,16 @@ class Translations$categories$en {
 
 	// Translations
 	late final Translations$categories$iconSections$en iconSections = Translations$categories$iconSections$en._(_root);
+}
+
+// Path: failure
+class Translations$failure$en {
+	Translations$failure$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$failure$drift$en drift = Translations$failure$drift$en._(_root);
 }
 
 // Path: on_boarding
@@ -123,6 +134,87 @@ class Translations$categories$iconSections$en {
 	String get income => 'Income';
 }
 
+// Path: failure.drift
+class Translations$failure$drift$en {
+	Translations$failure$drift$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'This data already exists'
+	String get unique => 'This data already exists';
+
+	/// en: 'This data is linked to other records'
+	String get foreignKey => 'This data is linked to other records';
+
+	/// en: 'Please fill in all required fields'
+	String get notNull => 'Please fill in all required fields';
+
+	/// en: 'The entered value is not valid'
+	String get check => 'The entered value is not valid';
+
+	/// en: 'The operation was rejected by database rules'
+	String get trigger => 'The operation was rejected by database rules';
+
+	/// en: 'The entered data violates database rules'
+	String get constraint => 'The entered data violates database rules';
+
+	/// en: 'The database is busy, please try again'
+	String get locked => 'The database is busy, please try again';
+
+	/// en: 'The operation was stopped before it finished'
+	String get interrupted => 'The operation was stopped before it finished';
+
+	/// en: 'The database connection has been closed'
+	String get closed => 'The database connection has been closed';
+
+	/// en: 'The operation took longer than expected'
+	String get timeout => 'The operation took longer than expected';
+
+	/// en: 'Failed to save data, the database is read-only'
+	String get readOnly => 'Failed to save data, the database is read-only';
+
+	/// en: 'Storage is full'
+	String get diskFull => 'Storage is full';
+
+	/// en: 'The database file is corrupted'
+	String get corrupted => 'The database file is corrupted';
+
+	/// en: 'The file is not a valid database'
+	String get notDatabase => 'The file is not a valid database';
+
+	/// en: 'Failed to connect to the database'
+	String get cannotOpen => 'Failed to connect to the database';
+
+	/// en: 'You don't have permission to access the data'
+	String get permission => 'You don\'t have permission to access the data';
+
+	/// en: 'An error occurred while reading or writing data'
+	String get io => 'An error occurred while reading or writing data';
+
+	/// en: 'Not enough memory to complete the operation'
+	String get outOfMemory => 'Not enough memory to complete the operation';
+
+	/// en: 'The database structure is incomplete, please update the app'
+	String get missingSchema => 'The database structure is incomplete, please update the app';
+
+	/// en: 'Failed to execute the query'
+	String get syntax => 'Failed to execute the query';
+
+	/// en: 'Failed to execute the query'
+	String get query => 'Failed to execute the query';
+
+	/// en: 'Data not found'
+	String get notFound => 'Data not found';
+
+	/// en: 'The entered data is not valid'
+	String get invalidData => 'The entered data is not valid';
+
+	/// en: 'Failed to roll back the operation'
+	String get rollback => 'Failed to roll back the operation';
+}
+
 // Path: on_boarding.welcome
 class Translations$on_boarding$welcome$en {
 	Translations$on_boarding$welcome$en._(this._root);
@@ -187,6 +279,30 @@ extension on Translations {
 			'categories.iconSections.entertainmentLearning' => 'Entertainment & Learning',
 			'categories.iconSections.home' => 'Home',
 			'categories.iconSections.income' => 'Income',
+			'failure.drift.unique' => 'This data already exists',
+			'failure.drift.foreignKey' => 'This data is linked to other records',
+			'failure.drift.notNull' => 'Please fill in all required fields',
+			'failure.drift.check' => 'The entered value is not valid',
+			'failure.drift.trigger' => 'The operation was rejected by database rules',
+			'failure.drift.constraint' => 'The entered data violates database rules',
+			'failure.drift.locked' => 'The database is busy, please try again',
+			'failure.drift.interrupted' => 'The operation was stopped before it finished',
+			'failure.drift.closed' => 'The database connection has been closed',
+			'failure.drift.timeout' => 'The operation took longer than expected',
+			'failure.drift.readOnly' => 'Failed to save data, the database is read-only',
+			'failure.drift.diskFull' => 'Storage is full',
+			'failure.drift.corrupted' => 'The database file is corrupted',
+			'failure.drift.notDatabase' => 'The file is not a valid database',
+			'failure.drift.cannotOpen' => 'Failed to connect to the database',
+			'failure.drift.permission' => 'You don\'t have permission to access the data',
+			'failure.drift.io' => 'An error occurred while reading or writing data',
+			'failure.drift.outOfMemory' => 'Not enough memory to complete the operation',
+			'failure.drift.missingSchema' => 'The database structure is incomplete, please update the app',
+			'failure.drift.syntax' => 'Failed to execute the query',
+			'failure.drift.query' => 'Failed to execute the query',
+			'failure.drift.notFound' => 'Data not found',
+			'failure.drift.invalidData' => 'The entered data is not valid',
+			'failure.drift.rollback' => 'Failed to roll back the operation',
 			'on_boarding.skip' => 'Skip',
 			'on_boarding.next' => 'Next',
 			'on_boarding.getStarted' => 'Get started',

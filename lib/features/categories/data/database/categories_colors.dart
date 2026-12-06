@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/enum/category_color.dart';
+import '../../../../core/enum/category_color.dart';
 
 class CategoryColors {
   const CategoryColors._();

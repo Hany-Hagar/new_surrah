@@ -1,7 +1,7 @@
 import '../../../core/enum/category_color.dart';
-import '../../features/categories/models/category_icon.dart';
-import '../../features/categories/database/categories_icons.dart';
-import '../../features/categories/database/categories_colors.dart';
+import '../../features/categories/data/models/category_icon.dart';
+import '../../features/categories/data/database/categories_icons.dart';
+import '../../features/categories/data/database/categories_colors.dart';
 
 extension CategoryX on String {
   CategoryIcon toIcon() => CategoriesIcons.fromKey(this);
