@@ -1,0 +1,12 @@
+{
+  "language": "لغة التطبيق",
+  "language_sub": "عربي مصري · الاتجاه من اليمين",
+  "theme": "الوضع",
+  "theme_sub": "فاتح · غامق · حسب النظام",
+  "theme_light": "فاتح",
+  "theme_dark": "غامق",
+  "theme_system": "النظام",
+  "currency": "العملة",
+  "app_lock": "قفل التطبيق",
+  "block_screenshot": "منع لقطة الشاشة"
+}

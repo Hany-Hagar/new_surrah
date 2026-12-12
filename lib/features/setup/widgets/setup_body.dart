@@ -1,4 +1,6 @@
+import 'setup_customize.dart';
 import 'package:flutter/material.dart';
+
 
 class SetupBody extends StatelessWidget {
   final PageController controller;
@@ -15,7 +17,7 @@ class SetupBody extends StatelessWidget {
       controller: controller,
       onPageChanged: onChanged,
       children: const [
-        Placeholder(), // 1) تخصيص
+        SetupCustomize(),
         Placeholder(), // 2) الفئات
         Placeholder(), // 3) التنبيه
         Placeholder(), // 4) الرصيد الحالي

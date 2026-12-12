@@ -45,6 +45,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$core$en core = Translations$core$en._(_root);
 	late final Translations$failure$en failure = Translations$failure$en._(_root);
 	late final Translations$on_boarding$en on_boarding = Translations$on_boarding$en._(_root);
+	late final Translations$settings$en settings = Translations$settings$en._(_root);
+	late final Translations$setup$en setup = Translations$setup$en._(_root);
 	late final Translations$splash$en splash = Translations$splash$en._(_root);
 }
 
@@ -109,6 +111,55 @@ class Translations$on_boarding$en {
 	late final Translations$on_boarding$welcome$en welcome = Translations$on_boarding$welcome$en._(_root);
 	late final Translations$on_boarding$offline$en offline = Translations$on_boarding$offline$en._(_root);
 	late final Translations$on_boarding$reports$en reports = Translations$on_boarding$reports$en._(_root);
+}
+
+// Path: settings
+class Translations$settings$en {
+	Translations$settings$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'App language'
+	String get language => 'App language';
+
+	/// en: 'Egyptian Arabic · right-to-left'
+	String get language_sub => 'Egyptian Arabic · right-to-left';
+
+	/// en: 'Theme'
+	String get theme => 'Theme';
+
+	/// en: 'Light · Dark · System'
+	String get theme_sub => 'Light · Dark · System';
+
+	/// en: 'Light'
+	String get theme_light => 'Light';
+
+	/// en: 'Dark'
+	String get theme_dark => 'Dark';
+
+	/// en: 'System'
+	String get theme_system => 'System';
+
+	/// en: 'Currency'
+	String get currency => 'Currency';
+
+	/// en: 'App lock'
+	String get app_lock => 'App lock';
+
+	/// en: 'Block screenshots'
+	String get block_screenshot => 'Block screenshots';
+}
+
+// Path: setup
+class Translations$setup$en {
+	Translations$setup$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$setup$customize$en customize = Translations$setup$customize$en._(_root);
 }
 
 // Path: splash
@@ -285,6 +336,21 @@ class Translations$on_boarding$reports$en {
 	String get description => 'Reports by day, week and month, with every category\'s share of what you spent.';
 }
 
+// Path: setup.customize
+class Translations$setup$customize$en {
+	Translations$setup$customize$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Customize'
+	String get title => 'Customize';
+
+	/// en: 'Language, theme, currency and lock. You can change them later.'
+	String get description => 'Language, theme, currency and lock. You can change them later.';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -344,6 +410,18 @@ extension on Translations {
 			'on_boarding.offline.note' => 'Delete the app and your data goes with it',
 			'on_boarding.reports.title' => 'See where your money goes',
 			'on_boarding.reports.description' => 'Reports by day, week and month, with every category\'s share of what you spent.',
+			'settings.language' => 'App language',
+			'settings.language_sub' => 'Egyptian Arabic · right-to-left',
+			'settings.theme' => 'Theme',
+			'settings.theme_sub' => 'Light · Dark · System',
+			'settings.theme_light' => 'Light',
+			'settings.theme_dark' => 'Dark',
+			'settings.theme_system' => 'System',
+			'settings.currency' => 'Currency',
+			'settings.app_lock' => 'App lock',
+			'settings.block_screenshot' => 'Block screenshots',
+			'setup.customize.title' => 'Customize',
+			'setup.customize.description' => 'Language, theme, currency and lock. You can change them later.',
 			'splash.tagline' => 'Every pound in its place',
 			_ => null,
 		};

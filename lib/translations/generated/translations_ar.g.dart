@@ -42,6 +42,8 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$core$ar core = _Translations$core$ar._(_root);
 	@override late final _Translations$failure$ar failure = _Translations$failure$ar._(_root);
 	@override late final _Translations$on_boarding$ar on_boarding = _Translations$on_boarding$ar._(_root);
+	@override late final _Translations$settings$ar settings = _Translations$settings$ar._(_root);
+	@override late final _Translations$setup$ar setup = _Translations$setup$ar._(_root);
 	@override late final _Translations$splash$ar splash = _Translations$splash$ar._(_root);
 }
 
@@ -98,6 +100,35 @@ class _Translations$on_boarding$ar implements Translations$on_boarding$en {
 	@override late final _Translations$on_boarding$welcome$ar welcome = _Translations$on_boarding$welcome$ar._(_root);
 	@override late final _Translations$on_boarding$offline$ar offline = _Translations$on_boarding$offline$ar._(_root);
 	@override late final _Translations$on_boarding$reports$ar reports = _Translations$on_boarding$reports$ar._(_root);
+}
+
+// Path: settings
+class _Translations$settings$ar implements Translations$settings$en {
+	_Translations$settings$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get language => 'لغة التطبيق';
+	@override String get language_sub => 'عربي مصري · الاتجاه من اليمين';
+	@override String get theme => 'الوضع';
+	@override String get theme_sub => 'فاتح · غامق · حسب النظام';
+	@override String get theme_light => 'فاتح';
+	@override String get theme_dark => 'غامق';
+	@override String get theme_system => 'النظام';
+	@override String get currency => 'العملة';
+	@override String get app_lock => 'قفل التطبيق';
+	@override String get block_screenshot => 'منع لقطة الشاشة';
+}
+
+// Path: setup
+class _Translations$setup$ar implements Translations$setup$en {
+	_Translations$setup$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$setup$customize$ar customize = _Translations$setup$customize$ar._(_root);
 }
 
 // Path: splash
@@ -194,6 +225,17 @@ class _Translations$on_boarding$reports$ar implements Translations$on_boarding$r
 	@override String get description => 'تقارير باليوم والأسبوع والشهر، وكل فئة بنسبتها من اللي صرفته.';
 }
 
+// Path: setup.customize
+class _Translations$setup$customize$ar implements Translations$setup$customize$en {
+	_Translations$setup$customize$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'تخصيص';
+	@override String get description => 'اللغة، والسمة، والعملة والقفل. يمكنك تغييرها لاحقاً.';
+}
+
 /// The flat map containing all translations for locale <ar>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -253,6 +295,18 @@ extension on TranslationsAr {
 			'on_boarding.offline.note' => 'لو مسحت التطبيق، البيانات بتروح معاه.',
 			'on_boarding.reports.title' => 'شوف فلوسك رايحة فين',
 			'on_boarding.reports.description' => 'تقارير باليوم والأسبوع والشهر، وكل فئة بنسبتها من اللي صرفته.',
+			'settings.language' => 'لغة التطبيق',
+			'settings.language_sub' => 'عربي مصري · الاتجاه من اليمين',
+			'settings.theme' => 'الوضع',
+			'settings.theme_sub' => 'فاتح · غامق · حسب النظام',
+			'settings.theme_light' => 'فاتح',
+			'settings.theme_dark' => 'غامق',
+			'settings.theme_system' => 'النظام',
+			'settings.currency' => 'العملة',
+			'settings.app_lock' => 'قفل التطبيق',
+			'settings.block_screenshot' => 'منع لقطة الشاشة',
+			'setup.customize.title' => 'تخصيص',
+			'setup.customize.description' => 'اللغة، والسمة، والعملة والقفل. يمكنك تغييرها لاحقاً.',
 			'splash.tagline' => 'كل جنيه في مكانه',
 			_ => null,
 		};

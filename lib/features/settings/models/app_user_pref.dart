@@ -1,4 +1,5 @@
 import 'app_notification_pref.dart';
+
 import 'package:flutter/material.dart';
 import 'package:no_screenshot/overlay_mode.dart';
 import 'package:world_countries/world_countries.dart';
@@ -13,6 +14,7 @@ class AppUserPref {
   final double openingBalance;
   final AppNotificationPref notification;
   final OverlayMode screenShotProtection;
+  bool get isAppLockActive => appLockSupported && appLockEnabled;
 
   AppUserPref({
     required this.lang,

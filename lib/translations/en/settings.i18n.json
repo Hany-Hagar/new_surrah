@@ -1,0 +1,12 @@
+{
+  "language": "App language",
+  "language_sub": "Egyptian Arabic · right-to-left",
+  "theme": "Theme",
+  "theme_sub": "Light · Dark · System",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "theme_system": "System",
+  "currency": "Currency",
+  "app_lock": "App lock",
+  "block_screenshot": "Block screenshots"
+}
