@@ -1,5 +1,4 @@
 import 'app_notification_pref.dart';
-
 import 'package:flutter/material.dart';
 import 'package:no_screenshot/overlay_mode.dart';
 import 'package:world_countries/world_countries.dart';
@@ -11,6 +10,7 @@ class AppUserPref {
   final bool appLockEnabled;
   final FiatCurrency currency;
   final bool appLockSupported;
+  final double openingBalance;
   final AppNotificationPref notification;
   final OverlayMode screenShotProtection;
 
@@ -21,6 +21,7 @@ class AppUserPref {
     required this.isFirstTime,
     required this.notification,
     required this.appLockEnabled,
+    required this.openingBalance,
     required this.appLockSupported,
     required this.screenShotProtection,
   });
@@ -29,6 +30,7 @@ class AppUserPref {
     return AppUserPref(
       lang: 'ar',
       isFirstTime: true,
+      openingBalance: 0.0,
       appLockEnabled: false,
       theme: ThemeMode.light,
       appLockSupported: true,
@@ -45,6 +47,7 @@ class AppUserPref {
     bool? appLockEnabled,
     bool? appLockSupported,
     FiatCurrency? currency,
+    double? openingBalance,
     AppNotificationPref? notification,
     OverlayMode? screenShotProtection,
   }) {
@@ -54,6 +57,7 @@ class AppUserPref {
       currency: currency ?? this.currency,
       isFirstTime: isFirstTime ?? this.isFirstTime,
       notification: notification ?? this.notification,
+      openingBalance: openingBalance ?? this.openingBalance,
       appLockEnabled: appLockEnabled ?? this.appLockEnabled,
       appLockSupported: appLockSupported ?? this.appLockSupported,
       screenShotProtection: screenShotProtection ?? this.screenShotProtection,
@@ -71,6 +75,7 @@ class AppUserPref {
       appLockEnabled: json['appLockEnabled'] ?? false,
       appLockSupported: json['appLockSupported'] ?? true,
       currency: FiatCurrency.fromCode(json['currency'] ?? 'EGP'),
+      openingBalance: (json['openingBalance'] as num?)?.toDouble() ?? 0.0,
       screenShotProtection: OverlayMode.values[json['secureMode'] ?? 0],
     );
   }
@@ -81,6 +86,7 @@ class AppUserPref {
       'theme': theme.index,
       'currency': currency.code,
       'isFirstTime': isFirstTime,
+      'openingBalance': openingBalance,
       'appLockEnabled': appLockEnabled,
       'appLockSupported': appLockSupported,
       'notification': notification.toJson(),
