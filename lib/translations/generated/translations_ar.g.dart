@@ -39,6 +39,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 
 	// Translations
 	@override late final _Translations$categories$ar categories = _Translations$categories$ar._(_root);
+	@override late final _Translations$core$ar core = _Translations$core$ar._(_root);
 	@override late final _Translations$failure$ar failure = _Translations$failure$ar._(_root);
 	@override late final _Translations$on_boarding$ar on_boarding = _Translations$on_boarding$ar._(_root);
 	@override late final _Translations$splash$ar splash = _Translations$splash$ar._(_root);
@@ -64,6 +65,19 @@ class _Translations$categories$ar implements Translations$categories$en {
 	@override late final _Translations$categories$iconSections$ar iconSections = _Translations$categories$iconSections$ar._(_root);
 }
 
+// Path: core
+class _Translations$core$ar implements Translations$core$en {
+	_Translations$core$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get brand => 'صُرَّة';
+	@override String get skip => 'تخطي';
+	@override String get next => 'التالي';
+	@override String get getStarted => 'ابدأ';
+}
+
 // Path: failure
 class _Translations$failure$ar implements Translations$failure$en {
 	_Translations$failure$ar._(this._root);
@@ -81,9 +95,6 @@ class _Translations$on_boarding$ar implements Translations$on_boarding$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get skip => 'تخطي';
-	@override String get next => 'التالي';
-	@override String get getStarted => 'ابدأ';
 	@override late final _Translations$on_boarding$welcome$ar welcome = _Translations$on_boarding$welcome$ar._(_root);
 	@override late final _Translations$on_boarding$offline$ar offline = _Translations$on_boarding$offline$ar._(_root);
 	@override late final _Translations$on_boarding$reports$ar reports = _Translations$on_boarding$reports$ar._(_root);
@@ -207,6 +218,10 @@ extension on TranslationsAr {
 			'categories.iconSections.healthFitness' => 'صحة ولياقة',
 			'categories.iconSections.billsServices' => 'فواتير وخدمات',
 			'categories.iconSections.entertainmentLearning' => 'ترفيه وتعلّم',
+			'core.brand' => 'صُرَّة',
+			'core.skip' => 'تخطي',
+			'core.next' => 'التالي',
+			'core.getStarted' => 'ابدأ',
 			'failure.drift.unique' => 'هذه البيانات موجودة بالفعل',
 			'failure.drift.foreignKey' => 'هذه البيانات مرتبطة بسجلات أخرى',
 			'failure.drift.notNull' => 'يرجى ملء جميع الحقول المطلوبة',
@@ -231,9 +246,6 @@ extension on TranslationsAr {
 			'failure.drift.notFound' => 'البيانات غير موجودة',
 			'failure.drift.invalidData' => 'البيانات المدخلة غير صالحة',
 			'failure.drift.rollback' => 'تعذر التراجع عن العملية',
-			'on_boarding.skip' => 'تخطي',
-			'on_boarding.next' => 'التالي',
-			'on_boarding.getStarted' => 'ابدأ',
 			'on_boarding.welcome.title' => 'أهلاً بيك في صُرّة',
 			'on_boarding.welcome.description' => 'سجّل مصروفك ودخلك في ثواني، وشوف فلوسك رايحة فين.',
 			'on_boarding.offline.title' => 'كل حاجة على جهازك',

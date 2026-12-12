@@ -18,7 +18,7 @@ class OnBoardingFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.on_boarding;
+    final t = context.t.core;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppDesign.sScreenH),

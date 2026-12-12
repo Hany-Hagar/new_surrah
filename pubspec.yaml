@@ -25,7 +25,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_screenutil: ^5.9.3
   phosphoricons_flutter: ^1.1.0
-  smooth_page_indicator: ^3.0.0
+  story_progress_indicator: ^1.1.2
 
   # ===== Theme & Splash =====
   native_theme_mode: ^0.3.1

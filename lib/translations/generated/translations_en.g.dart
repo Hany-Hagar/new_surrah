@@ -42,6 +42,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$categories$en categories = Translations$categories$en._(_root);
+	late final Translations$core$en core = Translations$core$en._(_root);
 	late final Translations$failure$en failure = Translations$failure$en._(_root);
 	late final Translations$on_boarding$en on_boarding = Translations$on_boarding$en._(_root);
 	late final Translations$splash$en splash = Translations$splash$en._(_root);
@@ -67,6 +68,27 @@ class Translations$categories$en {
 	late final Translations$categories$iconSections$en iconSections = Translations$categories$iconSections$en._(_root);
 }
 
+// Path: core
+class Translations$core$en {
+	Translations$core$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Surrah'
+	String get brand => 'Surrah';
+
+	/// en: 'Skip'
+	String get skip => 'Skip';
+
+	/// en: 'Next'
+	String get next => 'Next';
+
+	/// en: 'Get started'
+	String get getStarted => 'Get started';
+}
+
 // Path: failure
 class Translations$failure$en {
 	Translations$failure$en._(this._root);
@@ -84,16 +106,6 @@ class Translations$on_boarding$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-
-	/// en: 'Skip'
-	String get skip => 'Skip';
-
-	/// en: 'Next'
-	String get next => 'Next';
-
-	/// en: 'Get started'
-	String get getStarted => 'Get started';
-
 	late final Translations$on_boarding$welcome$en welcome = Translations$on_boarding$welcome$en._(_root);
 	late final Translations$on_boarding$offline$en offline = Translations$on_boarding$offline$en._(_root);
 	late final Translations$on_boarding$reports$en reports = Translations$on_boarding$reports$en._(_root);
@@ -297,6 +309,10 @@ extension on Translations {
 			'categories.iconSections.healthFitness' => 'Health & Fitness',
 			'categories.iconSections.billsServices' => 'Bills & Services',
 			'categories.iconSections.entertainmentLearning' => 'Entertainment & Learning',
+			'core.brand' => 'Surrah',
+			'core.skip' => 'Skip',
+			'core.next' => 'Next',
+			'core.getStarted' => 'Get started',
 			'failure.drift.unique' => 'This data already exists',
 			'failure.drift.foreignKey' => 'This data is linked to other records',
 			'failure.drift.notNull' => 'Please fill in all required fields',
@@ -321,9 +337,6 @@ extension on Translations {
 			'failure.drift.notFound' => 'Data not found',
 			'failure.drift.invalidData' => 'The entered data is not valid',
 			'failure.drift.rollback' => 'Failed to roll back the operation',
-			'on_boarding.skip' => 'Skip',
-			'on_boarding.next' => 'Next',
-			'on_boarding.getStarted' => 'Get started',
 			'on_boarding.welcome.title' => 'Welcome to Surrah',
 			'on_boarding.welcome.description' => 'Log your spending and income in seconds, and see where your money goes.',
 			'on_boarding.offline.title' => 'Everything stays on your device',

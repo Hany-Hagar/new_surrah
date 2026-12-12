@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class AppNavigator {
-  AppNavigator._();
+class NavTo {
+  NavTo._();
 
   static const _duration = Duration(milliseconds: 500);
 
@@ -21,10 +21,8 @@ class AppNavigator {
   }
 
   static Future<T?> pushAndRemoveAll<T>(BuildContext context, Widget page) {
-    return Navigator.of(context).pushAndRemoveUntil<T>(
-      _fade<T>(page),
-      (_) => false,
-    );
+    return Navigator.of(context)
+        .pushAndRemoveUntil<T>(_fade<T>(page), (_) => false);
   }
 
   static void pop<T>(BuildContext context, [T? result]) {
