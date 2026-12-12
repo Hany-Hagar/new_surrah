@@ -23,6 +23,9 @@ class AddDefaultCategoriesFailure extends CategoriesStates {
 }
 
 // Managing category
+
+class ChangeCategoryData extends CategoriesStates {}
+
 class ManageCategoryLoading extends CategoriesStates {}
 
 class ManageCategorySuccess extends CategoriesStates {}

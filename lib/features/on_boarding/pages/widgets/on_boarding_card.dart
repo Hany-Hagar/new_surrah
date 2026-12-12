@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/theme.dart';
-
+import '../../../../const/app_design.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import '../../data/models/on_boarding_model.dart';
 import '../../../../core/widgets/custom_text.dart';
 
@@ -16,7 +13,7 @@ class OnBoardingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppDimens.sScreenH),
+      padding: EdgeInsets.symmetric(horizontal: AppDesign.sScreenH),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

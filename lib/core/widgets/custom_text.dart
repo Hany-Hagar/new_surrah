@@ -27,12 +27,12 @@ class CustomText extends StatelessWidget {
     this.text, {
     super.key,
     this.font,
-    this.fontSize,
-    this.letterSpacing,
-    this.height,
-    this.fontWeight,
     this.color,
+    this.height,
+    this.fontSize,
     this.textAlign,
+    this.fontWeight,
+    this.letterSpacing,
   });
 
   @override
@@ -44,11 +44,11 @@ class CustomText extends StatelessWidget {
       textAlign: textAlign,
       style: TextStyle(
         height: height,
+        fontWeight: fontWeight,
         fontSize: fontSize?.sp,
         letterSpacing: letterSpacing?.sp,
-        fontWeight: fontWeight,
-        color: color ?? Theme.of(context).colorScheme.onSurface,
         fontFamily: font?.family(isArabic),
+        color: color ?? Theme.of(context).colorScheme.onSurface,
       ),
     );
   }

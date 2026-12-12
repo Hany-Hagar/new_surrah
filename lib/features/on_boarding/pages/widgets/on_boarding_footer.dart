@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/utils/theme.dart';
+import '../../../../const/app_design.dart';
 import '../../../../core/widgets/custom_text.dart';
 import '../../../../core/widgets/custom_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,7 +21,7 @@ class OnBoardingFooter extends StatelessWidget {
     final t = context.t.on_boarding;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppDimens.sScreenH),
+      padding: EdgeInsets.symmetric(horizontal: AppDesign.sScreenH),
       child: Column(
         children: [
           CustomButton(

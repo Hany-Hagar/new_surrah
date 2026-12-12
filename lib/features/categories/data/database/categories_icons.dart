@@ -1,6 +1,6 @@
 import '../models/category_icon.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../../../core/enum/category_icon_section.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class CategoriesIcons {
   const CategoriesIcons._();

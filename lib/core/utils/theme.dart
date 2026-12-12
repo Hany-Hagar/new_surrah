@@ -1,6 +1,7 @@
+import '../../const/app_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 
 class AppColors {
   AppColors._();
@@ -42,28 +43,6 @@ class AppColors {
   static const accentShadowD = Color(0x47E07C4F);
 }
 
-class AppDimens {
-  AppDimens._();
-
-  // Radii (responsive)
-  static double get rButton => 16.r;
-  static double get rCard => 22.r;
-  static double get rCardLg => 26.r;
-  static double get rTile => 9.r;
-  static double get rTab => 8.r;
-  static double get rBadge => 99.r;
-  static double get rBar => 4.r;
-  static double get rTrack => 3.r;
-
-  // Spacing (responsive)
-  static double get sScreenH => 24.w;
-  static double get sCardPad => 16.w;
-  static double get sGapS => 8.h;
-  static double get sGapM => 14.h;
-}
-
-/// الثيم هنا مفيهوش أي TextStyle ولا خط ولا حجم.
-/// كل النصوص بتتحكم فيها من CustomText (أو TextStyle مباشر في المكان).
 class AppTheme {
   AppTheme._();
 
@@ -134,8 +113,8 @@ class AppTheme {
 
       appBarTheme: AppBarTheme(
         backgroundColor: scaffold,
-        elevation: 0,
-        scrolledUnderElevation: 0,
+        elevation: AppDesign.elevation,
+        scrolledUnderElevation: AppDesign.elevation,
         foregroundColor: ink,
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -148,11 +127,11 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: accent,
           foregroundColor: onAccent,
-          minimumSize: Size.fromHeight(52.h),
+          minimumSize: Size.fromHeight(AppDesign.hButton),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppDimens.rButton),
+            borderRadius: BorderRadius.circular(AppDesign.rButton),
           ),
-          elevation: 0,
+          elevation: AppDesign.elevation,
           shadowColor: accentShadow,
         ),
       ),
@@ -163,9 +142,9 @@ class AppTheme {
 
       cardTheme: CardThemeData(
         color: card,
-        elevation: 0,
+        elevation: AppDesign.elevation,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.rCard),
+          borderRadius: BorderRadius.circular(AppDesign.rCard),
           side: BorderSide(color: line),
         ),
       ),
@@ -175,7 +154,7 @@ class AppTheme {
         unselectedLabelColor: muted,
         indicator: BoxDecoration(
           color: accent,
-          borderRadius: BorderRadius.circular(AppDimens.rTab),
+          borderRadius: BorderRadius.circular(AppDesign.rTab),
         ),
         dividerColor: Colors.transparent,
       ),
@@ -184,12 +163,55 @@ class AppTheme {
         backgroundColor: key,
         side: BorderSide(color: keyLine),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.rBadge),
+          borderRadius: BorderRadius.circular(AppDesign.rBadge),
         ),
-        padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 5.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppDesign.chipPadH,
+          vertical: AppDesign.chipPadV,
+        ),
       ),
 
-      dividerTheme: DividerThemeData(color: line, thickness: 1),
+      // حقول الإدخال (MTextFormField): الألوان هنا، والأبعاد من AppDesign.
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: card,
+        isDense: false,
+        constraints: BoxConstraints(minHeight: AppDesign.hField),
+        contentPadding: EdgeInsetsDirectional.symmetric(
+          horizontal: AppDesign.sCardPad,
+          vertical: AppDesign.fieldPadV,
+        ),
+        hintStyle: TextStyle(color: muted),
+        labelStyle: TextStyle(color: muted),
+        prefixIconColor: muted,
+        suffixIconColor: muted,
+        border: _fieldBorder(line),
+        enabledBorder: _fieldBorder(line),
+        focusedBorder: _fieldBorder(accent, AppDesign.borderWidthFocus),
+        errorBorder: _fieldBorder(AppColors.down),
+        focusedErrorBorder: _fieldBorder(
+          AppColors.down,
+          AppDesign.borderWidthFocus,
+        ),
+      ),
+
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: accent,
+        selectionHandleColor: accent,
+      ),
+
+      dividerTheme: DividerThemeData(
+        color: line,
+        thickness: AppDesign.dividerThickness,
+      ),
     );
   }
+
+  static OutlineInputBorder _fieldBorder(
+    Color color, [
+    double width = AppDesign.borderWidth,
+  ]) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(AppDesign.rButton),
+    borderSide: BorderSide(color: color, width: width),
+  );
 }

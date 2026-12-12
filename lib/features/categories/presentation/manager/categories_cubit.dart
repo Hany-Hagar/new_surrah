@@ -8,10 +8,15 @@ import '../../data/models/category_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/enum/category_type.dart';
+import '../../../../core/enum/category_color.dart';
+import '../../data/database/categories_icons.dart';
+import '../../data/database/categories_colors.dart';
+import '../../../../core/extensions/category_extensions.dart';
 
 class CategoriesCubit extends Cubit<CategoriesStates> {
   final CategoriesRepo repo;
   CategoriesCubit({required this.repo}) : super(CategoriesInitial());
+  static CategoriesCubit get(BuildContext context) => BlocProvider.of(context);
 
   List<CategoryModel> categories = [];
 
@@ -41,19 +46,28 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
 
   // Managing category (add, update, delete)
   var id = 0;
-  var icon = "";
-  var color = "";
   var type = CategoryType.income;
   var name = TextEditingController();
+  var formKey = GlobalKey<FormState>();
+  var icon = CategoriesIcons.keys.first;
+  final iconsController = ScrollController();
+  var color = CategoryColors.data.values.first;
 
   // Initialization Data
-  void initData({required CategoryModel? category}) {
-    if (category == null) return;
+  void initData({CategoryModel? category}) {
+    if (category == null) {
+      id = 0;
+      name.text = "";
+      type = CategoryType.income;
+      icon = CategoriesIcons.keys.first;
+      color = CategoryColors.data.values.first;
+      return;
+    }
     id = category.id;
     type = category.type;
     icon = category.iconKey;
-    color = category.colorKey;
     name.text = category.name ?? "";
+    color = category.colorKey.toColor();
   }
 
   // Initializing the category
@@ -61,14 +75,39 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
     return CategoryModel(
       type: type,
       iconKey: icon,
-      colorKey: color,
       systemKey: null,
       name: name.text,
+      colorKey: color.key,
     );
+  }
+
+  // Change category name
+  void changeCategoryName(String? name) {
+    this.name.text = name ?? "";
+    emit(ChangeCategoryData());
+  }
+
+  // Change category type
+  void changeCategoryType(CategoryType type) {
+    this.type = type;
+    emit(ChangeCategoryData());
+  }
+
+  // Change category icon
+  void changeCategoryIcon(String icon) {
+    this.icon = icon;
+    emit(ChangeCategoryData());
+  }
+
+  // Change category color
+  void changeCategoryColor(CategoryColor color) {
+    this.color = color;
+    emit(ChangeCategoryData());
   }
 
   // Adding category
   void addCategory() async {
+    if (!formKey.currentState!.validate()) return;
     emit(ManageCategoryLoading());
     var result = await repo.add(initCategory());
     result.fold(

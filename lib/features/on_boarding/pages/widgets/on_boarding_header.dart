@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/utils/theme.dart';
+import '../../../../const/app_design.dart';
 import '../../../../core/widgets/custom_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../translations/generated/translations.g.dart';
@@ -22,8 +22,8 @@ class OnBoardingHeader extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(
         top: 12.h,
-        left: AppDimens.sScreenH,
-        right: AppDimens.sScreenH,
+        left: AppDesign.sScreenH,
+        right: AppDesign.sScreenH,
       ),
       child: SizedBox(
         height: 24.h,
@@ -73,7 +73,7 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final radius = BorderRadius.circular(AppDimens.rTrack);
+    final radius = BorderRadius.circular(AppDesign.rTrack);
 
     return Container(
       height: 3.h,
