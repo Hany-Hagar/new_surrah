@@ -51,6 +51,16 @@ class _Translations$categories$ar implements Translations$categories$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override Map<String, String> get categories => {
+		'home': 'بيت',
+		'food': 'طعام',
+		'health': 'صحة',
+		'bills': 'فواتير',
+		'shopping': 'تسوق',
+		'education': 'تعليم',
+		'transport': 'مواصلات',
+		'entertainment': 'ترفيه',
+	};
 	@override late final _Translations$categories$iconSections$ar iconSections = _Translations$categories$iconSections$ar._(_root);
 }
 
@@ -96,14 +106,14 @@ class _Translations$categories$iconSections$ar implements Translations$categorie
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get foodDrink => 'طعام وشراب';
-	@override String get transport => 'مواصلات';
-	@override String get shopping => 'تسوق';
-	@override String get billsServices => 'فواتير وخدمات';
-	@override String get healthFitness => 'صحة ولياقة';
-	@override String get entertainmentLearning => 'ترفيه وتعلّم';
 	@override String get home => 'بيت';
 	@override String get income => 'دخل';
+	@override String get shopping => 'تسوق';
+	@override String get transport => 'مواصلات';
+	@override String get foodDrink => 'طعام وشراب';
+	@override String get healthFitness => 'صحة ولياقة';
+	@override String get billsServices => 'فواتير وخدمات';
+	@override String get entertainmentLearning => 'ترفيه وتعلّم';
 }
 
 // Path: failure.drift
@@ -181,14 +191,22 @@ class _Translations$on_boarding$reports$ar implements Translations$on_boarding$r
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'categories.iconSections.foodDrink' => 'طعام وشراب',
-			'categories.iconSections.transport' => 'مواصلات',
-			'categories.iconSections.shopping' => 'تسوق',
-			'categories.iconSections.billsServices' => 'فواتير وخدمات',
-			'categories.iconSections.healthFitness' => 'صحة ولياقة',
-			'categories.iconSections.entertainmentLearning' => 'ترفيه وتعلّم',
+			'categories.categories.home' => 'بيت',
+			'categories.categories.food' => 'طعام',
+			'categories.categories.health' => 'صحة',
+			'categories.categories.bills' => 'فواتير',
+			'categories.categories.shopping' => 'تسوق',
+			'categories.categories.education' => 'تعليم',
+			'categories.categories.transport' => 'مواصلات',
+			'categories.categories.entertainment' => 'ترفيه',
 			'categories.iconSections.home' => 'بيت',
 			'categories.iconSections.income' => 'دخل',
+			'categories.iconSections.shopping' => 'تسوق',
+			'categories.iconSections.transport' => 'مواصلات',
+			'categories.iconSections.foodDrink' => 'طعام وشراب',
+			'categories.iconSections.healthFitness' => 'صحة ولياقة',
+			'categories.iconSections.billsServices' => 'فواتير وخدمات',
+			'categories.iconSections.entertainmentLearning' => 'ترفيه وتعلّم',
 			'failure.drift.unique' => 'هذه البيانات موجودة بالفعل',
 			'failure.drift.foreignKey' => 'هذه البيانات مرتبطة بسجلات أخرى',
 			'failure.drift.notNull' => 'يرجى ملء جميع الحقول المطلوبة',

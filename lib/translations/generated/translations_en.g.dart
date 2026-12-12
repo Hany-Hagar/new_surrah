@@ -54,6 +54,16 @@ class Translations$categories$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+	Map<String, String> get categories => {
+		'home': 'Home',
+		'food': 'Food',
+		'bills': 'Bills',
+		'health': 'Health',
+		'shopping': 'Shopping',
+		'education': 'Education',
+		'transport': 'Transport',
+		'entertainment': 'Entertainment',
+	};
 	late final Translations$categories$iconSections$en iconSections = Translations$categories$iconSections$en._(_root);
 }
 
@@ -109,29 +119,29 @@ class Translations$categories$iconSections$en {
 
 	// Translations
 
-	/// en: 'Food & Drink'
-	String get foodDrink => 'Food & Drink';
-
-	/// en: 'Transport'
-	String get transport => 'Transport';
-
-	/// en: 'Shopping'
-	String get shopping => 'Shopping';
-
-	/// en: 'Bills & Services'
-	String get billsServices => 'Bills & Services';
-
-	/// en: 'Health & Fitness'
-	String get healthFitness => 'Health & Fitness';
-
-	/// en: 'Entertainment & Learning'
-	String get entertainmentLearning => 'Entertainment & Learning';
-
 	/// en: 'Home'
 	String get home => 'Home';
 
 	/// en: 'Income'
 	String get income => 'Income';
+
+	/// en: 'Shopping'
+	String get shopping => 'Shopping';
+
+	/// en: 'Transport'
+	String get transport => 'Transport';
+
+	/// en: 'Food & Drink'
+	String get foodDrink => 'Food & Drink';
+
+	/// en: 'Health & Fitness'
+	String get healthFitness => 'Health & Fitness';
+
+	/// en: 'Bills & Services'
+	String get billsServices => 'Bills & Services';
+
+	/// en: 'Entertainment & Learning'
+	String get entertainmentLearning => 'Entertainment & Learning';
 }
 
 // Path: failure.drift
@@ -271,14 +281,22 @@ class Translations$on_boarding$reports$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'categories.iconSections.foodDrink' => 'Food & Drink',
-			'categories.iconSections.transport' => 'Transport',
-			'categories.iconSections.shopping' => 'Shopping',
-			'categories.iconSections.billsServices' => 'Bills & Services',
-			'categories.iconSections.healthFitness' => 'Health & Fitness',
-			'categories.iconSections.entertainmentLearning' => 'Entertainment & Learning',
+			'categories.categories.home' => 'Home',
+			'categories.categories.food' => 'Food',
+			'categories.categories.bills' => 'Bills',
+			'categories.categories.health' => 'Health',
+			'categories.categories.shopping' => 'Shopping',
+			'categories.categories.education' => 'Education',
+			'categories.categories.transport' => 'Transport',
+			'categories.categories.entertainment' => 'Entertainment',
 			'categories.iconSections.home' => 'Home',
 			'categories.iconSections.income' => 'Income',
+			'categories.iconSections.shopping' => 'Shopping',
+			'categories.iconSections.transport' => 'Transport',
+			'categories.iconSections.foodDrink' => 'Food & Drink',
+			'categories.iconSections.healthFitness' => 'Health & Fitness',
+			'categories.iconSections.billsServices' => 'Bills & Services',
+			'categories.iconSections.entertainmentLearning' => 'Entertainment & Learning',
 			'failure.drift.unique' => 'This data already exists',
 			'failure.drift.foreignKey' => 'This data is linked to other records',
 			'failure.drift.notNull' => 'Please fill in all required fields',

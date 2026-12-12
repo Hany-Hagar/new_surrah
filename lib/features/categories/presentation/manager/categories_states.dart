@@ -3,6 +3,7 @@ abstract class CategoriesStates {}
 class CategoriesInitial extends CategoriesStates {}
 
 // Watching categories
+
 class CategoriesLoading extends CategoriesStates {}
 
 class CategoriesSuccess extends CategoriesStates {}
@@ -12,14 +13,17 @@ class CategoriesFailure extends CategoriesStates {
   CategoriesFailure({required this.message});
 }
 
-// Adding default categories
-class AddDefaultCategoriesLoading extends CategoriesStates {}
+// Default categories
 
-class AddDefaultCategoriesSuccess extends CategoriesStates {}
+class UpdateDefaultCategories extends CategoriesStates {}
 
-class AddDefaultCategoriesFailure extends CategoriesStates {
+class DefaultCategoriesLoading extends CategoriesStates {}
+
+class DefaultCategoriesSuccess extends CategoriesStates {}
+
+class DefaultCategoriesFailure extends CategoriesStates {
   final String message;
-  AddDefaultCategoriesFailure({required this.message});
+  DefaultCategoriesFailure({required this.message});
 }
 
 // Managing category
@@ -34,5 +38,3 @@ class ManageCategoryFailure extends CategoriesStates {
   final String message;
   ManageCategoryFailure({required this.message});
 }
-
-

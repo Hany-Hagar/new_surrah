@@ -1,12 +1,22 @@
 {
-  "iconSections": {
-    "foodDrink": "Food & Drink",
-    "transport": "Transport",
-    "shopping": "Shopping",
-    "billsServices": "Bills & Services",
-    "healthFitness": "Health & Fitness",
-    "entertainmentLearning": "Entertainment & Learning",
+  "categories(map)": {
     "home": "Home",
-    "income": "Income"
+    "food": "Food",
+    "bills": "Bills",
+    "health": "Health",
+    "shopping": "Shopping",
+    "education": "Education",
+    "transport": "Transport",
+    "entertainment": "Entertainment"
+  },
+  "iconSections": {
+    "home": "Home",
+    "income": "Income",
+    "shopping": "Shopping",
+    "transport": "Transport",
+    "foodDrink": "Food & Drink",
+    "healthFitness": "Health & Fitness",
+    "billsServices": "Bills & Services",
+    "entertainmentLearning": "Entertainment & Learning"
   }
 }

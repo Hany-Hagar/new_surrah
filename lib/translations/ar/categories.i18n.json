@@ -1,12 +1,22 @@
 {
-  "iconSections": {
-    "foodDrink": "طعام وشراب",
-    "transport": "مواصلات",
-    "shopping": "تسوق",
-    "billsServices": "فواتير وخدمات",
-    "healthFitness": "صحة ولياقة",
-    "entertainmentLearning": "ترفيه وتعلّم",
+  "categories(map)": {
     "home": "بيت",
-    "income": "دخل"
+    "food": "طعام",
+    "health": "صحة",
+    "bills": "فواتير",
+    "shopping": "تسوق",
+    "education": "تعليم",
+    "transport": "مواصلات",
+    "entertainment": "ترفيه"
+  },
+  "iconSections": {
+    "home": "بيت",
+    "income": "دخل",
+    "shopping": "تسوق",
+    "transport": "مواصلات",
+    "foodDrink": "طعام وشراب",
+    "healthFitness": "صحة ولياقة",
+    "billsServices": "فواتير وخدمات",
+    "entertainmentLearning": "ترفيه وتعلّم"
   }
 }

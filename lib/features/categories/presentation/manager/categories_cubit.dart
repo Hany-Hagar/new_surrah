@@ -1,12 +1,8 @@
 import 'categories_states.dart';
-
 import 'package:flutter/material.dart';
-
 import '../../data/repo/categories_repo.dart';
 import '../../data/models/category_model.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/enum/category_type.dart';
 import '../../../../core/enum/category_color.dart';
 import '../../data/database/categories_icons.dart';
@@ -19,6 +15,7 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
   static CategoriesCubit get(BuildContext context) => BlocProvider.of(context);
 
   List<CategoryModel> categories = [];
+  List<CategoryModel> selectedDefault = [];
 
   // Watching categories
   void watchCategories() async {
@@ -34,13 +31,22 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
     );
   }
 
-  // Adding categories
+  // Default categories
+  void toggleDefault(CategoryModel category) async {
+    if (selectedDefault.contains(category)) {
+      selectedDefault.remove(category);
+    } else {
+      selectedDefault.add(category);
+    }
+    emit(UpdateDefaultCategories());
+  }
+
   void addDefaultCategories(List<CategoryModel> categories) async {
-    emit(AddDefaultCategoriesLoading());
+    emit(DefaultCategoriesLoading());
     var result = await repo.addDefault(categories);
     result.fold(
-      (failure) => emit(AddDefaultCategoriesFailure(message: failure.message)),
-      (success) => emit(AddDefaultCategoriesSuccess()),
+      (failure) => emit(DefaultCategoriesFailure(message: failure.message)),
+      (success) => emit(DefaultCategoriesSuccess()),
     );
   }
 
