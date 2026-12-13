@@ -7,5 +7,20 @@
         "title": "Categories",
         "description": "Tap a category to show or hide it.",
         "add": "Add new category"
+    },
+    "notification": {
+        "title": "Daily reminder",
+        "description": "Pick the time and days. You can change it later.",
+        "enable": {
+            "title": "Daily reminder",
+            "subtitle": "Reminds you to log today's expenses"
+        },
+        "time": {
+            "title": "Time"
+        },
+        "days": {
+            "title": "Days",
+            "names": ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"]
+        }
     }
 }

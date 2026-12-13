@@ -44,8 +44,17 @@ class SettingsCubit extends HydratedCubit<AppUserPref> {
     );
   }
 
-  void setNotification(AppNotificationPref notification) {
-    emit(state.copyWith(notification: notification));
+  void setNotificationTime(TimeOfDay? time) {
+    if(time == null) return;
+    emit(
+      state.copyWith(notification: state.notification.copyWith(clock: time)),
+    );
+  }
+
+  void toggleNotificationDay(WeekDays day) {
+    final days = List<WeekDays>.of(state.notification.days);
+    days.contains(day) ? days.remove(day) : days.add(day);
+    emit(state.copyWith(notification: state.notification.copyWith(days: days)));
   }
 
   void toggleAppLock() {

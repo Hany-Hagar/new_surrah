@@ -2,7 +2,6 @@ import '../../const/app_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-
 class AppColors {
   AppColors._();
 
@@ -39,8 +38,14 @@ class AppColors {
   static const olive = Color(0xFFB7C49B);
   static const oliveSoft = Color(0x24B7C49B);
 
+  static const amberL = Color(0xFFD4962F);
+  static const amberD = Color(0xFFDFA850);
+
   static const accentShadowL = Color(0x47C0562F);
   static const accentShadowD = Color(0x47E07C4F);
+
+  static Color amber(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.light ? amberL : amberD;
 }
 
 class AppTheme {

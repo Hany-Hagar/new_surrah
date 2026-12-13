@@ -78,6 +78,7 @@ class _Translations$core$ar implements Translations$core$en {
 	@override String get skip => 'تخطي';
 	@override String get next => 'التالي';
 	@override String get getStarted => 'ابدأ';
+	@override late final _Translations$core$timePicker$ar timePicker = _Translations$core$timePicker$ar._(_root);
 }
 
 // Path: failure
@@ -130,6 +131,7 @@ class _Translations$setup$ar implements Translations$setup$en {
 	// Translations
 	@override late final _Translations$setup$customize$ar customize = _Translations$setup$customize$ar._(_root);
 	@override late final _Translations$setup$categories$ar categories = _Translations$setup$categories$ar._(_root);
+	@override late final _Translations$setup$notification$ar notification = _Translations$setup$notification$ar._(_root);
 }
 
 // Path: splash
@@ -157,6 +159,20 @@ class _Translations$categories$iconSections$ar implements Translations$categorie
 	@override String get healthFitness => 'صحة ولياقة';
 	@override String get billsServices => 'فواتير وخدمات';
 	@override String get entertainmentLearning => 'ترفيه وتعلّم';
+}
+
+// Path: core.timePicker
+class _Translations$core$timePicker$ar implements Translations$core$timePicker$en {
+	_Translations$core$timePicker$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'اختر الوقت';
+	@override String get confirm => 'تم';
+	@override String get cancel => 'إلغاء';
+	@override String get hour => 'الساعة';
+	@override String get minute => 'الدقيقة';
 }
 
 // Path: failure.drift
@@ -249,6 +265,60 @@ class _Translations$setup$categories$ar implements Translations$setup$categories
 	@override String get add => 'إضافة فئة جديدة';
 }
 
+// Path: setup.notification
+class _Translations$setup$notification$ar implements Translations$setup$notification$en {
+	_Translations$setup$notification$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'التنبيه اليومي';
+	@override String get description => 'اختر الوقت والأيام، وتقدر تغيّره بعدين.';
+	@override late final _Translations$setup$notification$enable$ar enable = _Translations$setup$notification$enable$ar._(_root);
+	@override late final _Translations$setup$notification$time$ar time = _Translations$setup$notification$time$ar._(_root);
+	@override late final _Translations$setup$notification$days$ar days = _Translations$setup$notification$days$ar._(_root);
+}
+
+// Path: setup.notification.enable
+class _Translations$setup$notification$enable$ar implements Translations$setup$notification$enable$en {
+	_Translations$setup$notification$enable$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'التذكير اليومي';
+	@override String get subtitle => 'يذكّرك تسجّل مصاريف اليوم';
+}
+
+// Path: setup.notification.time
+class _Translations$setup$notification$time$ar implements Translations$setup$notification$time$en {
+	_Translations$setup$notification$time$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'وقت';
+}
+
+// Path: setup.notification.days
+class _Translations$setup$notification$days$ar implements Translations$setup$notification$days$en {
+	_Translations$setup$notification$days$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الأيام';
+	@override List<String> get names => [
+		'سبت',
+		'أحد',
+		'اثنين',
+		'ثلاثاء',
+		'أربعاء',
+		'خميس',
+		'جمعة',
+	];
+}
+
 /// The flat map containing all translations for locale <ar>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -277,6 +347,11 @@ extension on TranslationsAr {
 			'core.skip' => 'تخطي',
 			'core.next' => 'التالي',
 			'core.getStarted' => 'ابدأ',
+			'core.timePicker.title' => 'اختر الوقت',
+			'core.timePicker.confirm' => 'تم',
+			'core.timePicker.cancel' => 'إلغاء',
+			'core.timePicker.hour' => 'الساعة',
+			'core.timePicker.minute' => 'الدقيقة',
 			'failure.drift.unique' => 'هذه البيانات موجودة بالفعل',
 			'failure.drift.foreignKey' => 'هذه البيانات مرتبطة بسجلات أخرى',
 			'failure.drift.notNull' => 'يرجى ملء جميع الحقول المطلوبة',
@@ -323,6 +398,19 @@ extension on TranslationsAr {
 			'setup.categories.title' => 'الفئات',
 			'setup.categories.description' => 'اضغط على الفئة لتظهر أو تختفي.',
 			'setup.categories.add' => 'إضافة فئة جديدة',
+			'setup.notification.title' => 'التنبيه اليومي',
+			'setup.notification.description' => 'اختر الوقت والأيام، وتقدر تغيّره بعدين.',
+			'setup.notification.enable.title' => 'التذكير اليومي',
+			'setup.notification.enable.subtitle' => 'يذكّرك تسجّل مصاريف اليوم',
+			'setup.notification.time.title' => 'وقت',
+			'setup.notification.days.title' => 'الأيام',
+			'setup.notification.days.names.0' => 'سبت',
+			'setup.notification.days.names.1' => 'أحد',
+			'setup.notification.days.names.2' => 'اثنين',
+			'setup.notification.days.names.3' => 'ثلاثاء',
+			'setup.notification.days.names.4' => 'أربعاء',
+			'setup.notification.days.names.5' => 'خميس',
+			'setup.notification.days.names.6' => 'جمعة',
 			'splash.tagline' => 'كل جنيه في مكانه',
 			_ => null,
 		};

@@ -89,6 +89,8 @@ class Translations$core$en {
 
 	/// en: 'Get started'
 	String get getStarted => 'Get started';
+
+	late final Translations$core$timePicker$en timePicker = Translations$core$timePicker$en._(_root);
 }
 
 // Path: failure
@@ -161,6 +163,7 @@ class Translations$setup$en {
 	// Translations
 	late final Translations$setup$customize$en customize = Translations$setup$customize$en._(_root);
 	late final Translations$setup$categories$en categories = Translations$setup$categories$en._(_root);
+	late final Translations$setup$notification$en notification = Translations$setup$notification$en._(_root);
 }
 
 // Path: splash
@@ -206,6 +209,30 @@ class Translations$categories$iconSections$en {
 
 	/// en: 'Entertainment & Learning'
 	String get entertainmentLearning => 'Entertainment & Learning';
+}
+
+// Path: core.timePicker
+class Translations$core$timePicker$en {
+	Translations$core$timePicker$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Select time'
+	String get title => 'Select time';
+
+	/// en: 'OK'
+	String get confirm => 'OK';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Hour'
+	String get hour => 'Hour';
+
+	/// en: 'Minute'
+	String get minute => 'Minute';
 }
 
 // Path: failure.drift
@@ -370,6 +397,74 @@ class Translations$setup$categories$en {
 	String get add => 'Add new category';
 }
 
+// Path: setup.notification
+class Translations$setup$notification$en {
+	Translations$setup$notification$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Daily reminder'
+	String get title => 'Daily reminder';
+
+	/// en: 'Pick the time and days. You can change it later.'
+	String get description => 'Pick the time and days. You can change it later.';
+
+	late final Translations$setup$notification$enable$en enable = Translations$setup$notification$enable$en._(_root);
+	late final Translations$setup$notification$time$en time = Translations$setup$notification$time$en._(_root);
+	late final Translations$setup$notification$days$en days = Translations$setup$notification$days$en._(_root);
+}
+
+// Path: setup.notification.enable
+class Translations$setup$notification$enable$en {
+	Translations$setup$notification$enable$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Daily reminder'
+	String get title => 'Daily reminder';
+
+	/// en: 'Reminds you to log today's expenses'
+	String get subtitle => 'Reminds you to log today\'s expenses';
+}
+
+// Path: setup.notification.time
+class Translations$setup$notification$time$en {
+	Translations$setup$notification$time$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Time'
+	String get title => 'Time';
+}
+
+// Path: setup.notification.days
+class Translations$setup$notification$days$en {
+	Translations$setup$notification$days$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Days'
+	String get title => 'Days';
+
+	List<String> get names => [
+		'Sat',
+		'Sun',
+		'Mon',
+		'Tue',
+		'Wed',
+		'Thu',
+		'Fri',
+	];
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -398,6 +493,11 @@ extension on Translations {
 			'core.skip' => 'Skip',
 			'core.next' => 'Next',
 			'core.getStarted' => 'Get started',
+			'core.timePicker.title' => 'Select time',
+			'core.timePicker.confirm' => 'OK',
+			'core.timePicker.cancel' => 'Cancel',
+			'core.timePicker.hour' => 'Hour',
+			'core.timePicker.minute' => 'Minute',
 			'failure.drift.unique' => 'This data already exists',
 			'failure.drift.foreignKey' => 'This data is linked to other records',
 			'failure.drift.notNull' => 'Please fill in all required fields',
@@ -444,6 +544,19 @@ extension on Translations {
 			'setup.categories.title' => 'Categories',
 			'setup.categories.description' => 'Tap a category to show or hide it.',
 			'setup.categories.add' => 'Add new category',
+			'setup.notification.title' => 'Daily reminder',
+			'setup.notification.description' => 'Pick the time and days. You can change it later.',
+			'setup.notification.enable.title' => 'Daily reminder',
+			'setup.notification.enable.subtitle' => 'Reminds you to log today\'s expenses',
+			'setup.notification.time.title' => 'Time',
+			'setup.notification.days.title' => 'Days',
+			'setup.notification.days.names.0' => 'Sat',
+			'setup.notification.days.names.1' => 'Sun',
+			'setup.notification.days.names.2' => 'Mon',
+			'setup.notification.days.names.3' => 'Tue',
+			'setup.notification.days.names.4' => 'Wed',
+			'setup.notification.days.names.5' => 'Thu',
+			'setup.notification.days.names.6' => 'Fri',
 			'splash.tagline' => 'Every pound in its place',
 			_ => null,
 		};

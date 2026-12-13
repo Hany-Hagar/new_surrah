@@ -1,7 +1,8 @@
 import 'setup_customize.dart';
 import 'setup_categories.dart';
-import 'package:flutter/material.dart';
+import 'setup_notification.dart';
 
+import 'package:flutter/material.dart';
 
 class SetupBody extends StatelessWidget {
   final PageController controller;
@@ -20,7 +21,7 @@ class SetupBody extends StatelessWidget {
       children: const [
         SetupCustomize(),
         SetupCategories(),
-        Placeholder(), // 3) التنبيه
+        SetupNotification(),
         Placeholder(), // 4) الرصيد الحالي
       ],
     );
