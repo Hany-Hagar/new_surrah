@@ -160,6 +160,7 @@ class Translations$setup$en {
 
 	// Translations
 	late final Translations$setup$customize$en customize = Translations$setup$customize$en._(_root);
+	late final Translations$setup$categories$en categories = Translations$setup$categories$en._(_root);
 }
 
 // Path: splash
@@ -351,6 +352,24 @@ class Translations$setup$customize$en {
 	String get description => 'Language, theme, currency and lock. You can change them later.';
 }
 
+// Path: setup.categories
+class Translations$setup$categories$en {
+	Translations$setup$categories$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Categories'
+	String get title => 'Categories';
+
+	/// en: 'Tap a category to show or hide it.'
+	String get description => 'Tap a category to show or hide it.';
+
+	/// en: 'Add new category'
+	String get add => 'Add new category';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -422,6 +441,9 @@ extension on Translations {
 			'settings.block_screenshot' => 'Block screenshots',
 			'setup.customize.title' => 'Customize',
 			'setup.customize.description' => 'Language, theme, currency and lock. You can change them later.',
+			'setup.categories.title' => 'Categories',
+			'setup.categories.description' => 'Tap a category to show or hide it.',
+			'setup.categories.add' => 'Add new category',
 			'splash.tagline' => 'Every pound in its place',
 			_ => null,
 		};

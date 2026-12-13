@@ -25,6 +25,6 @@ void setupServiceLocator() {
   );
 
   getIt.registerLazySingleton<CategoriesCubit>(
-    () => CategoriesCubit(repo: getIt<CategoriesRepo>()),
+    () => CategoriesCubit(repo: getIt<CategoriesRepo>())..watchCategories(),
   );
 }

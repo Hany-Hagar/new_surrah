@@ -129,6 +129,7 @@ class _Translations$setup$ar implements Translations$setup$en {
 
 	// Translations
 	@override late final _Translations$setup$customize$ar customize = _Translations$setup$customize$ar._(_root);
+	@override late final _Translations$setup$categories$ar categories = _Translations$setup$categories$ar._(_root);
 }
 
 // Path: splash
@@ -236,6 +237,18 @@ class _Translations$setup$customize$ar implements Translations$setup$customize$e
 	@override String get description => 'اللغة، والسمة، والعملة والقفل. يمكنك تغييرها لاحقاً.';
 }
 
+// Path: setup.categories
+class _Translations$setup$categories$ar implements Translations$setup$categories$en {
+	_Translations$setup$categories$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الفئات';
+	@override String get description => 'اضغط على الفئة لتظهر أو تختفي.';
+	@override String get add => 'إضافة فئة جديدة';
+}
+
 /// The flat map containing all translations for locale <ar>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -307,6 +320,9 @@ extension on TranslationsAr {
 			'settings.block_screenshot' => 'منع لقطة الشاشة',
 			'setup.customize.title' => 'تخصيص',
 			'setup.customize.description' => 'اللغة، والسمة، والعملة والقفل. يمكنك تغييرها لاحقاً.',
+			'setup.categories.title' => 'الفئات',
+			'setup.categories.description' => 'اضغط على الفئة لتظهر أو تختفي.',
+			'setup.categories.add' => 'إضافة فئة جديدة',
 			'splash.tagline' => 'كل جنيه في مكانه',
 			_ => null,
 		};

@@ -2,5 +2,10 @@
     "customize": {
         "title": "Customize",
         "description": "Language, theme, currency and lock. You can change them later."
+    },
+    "categories": {
+        "title": "Categories",
+        "description": "Tap a category to show or hide it.",
+        "add": "Add new category"
     }
 }

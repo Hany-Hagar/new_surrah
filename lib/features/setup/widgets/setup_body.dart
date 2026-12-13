@@ -1,4 +1,5 @@
 import 'setup_customize.dart';
+import 'setup_categories.dart';
 import 'package:flutter/material.dart';
 
 
@@ -18,7 +19,7 @@ class SetupBody extends StatelessWidget {
       onPageChanged: onChanged,
       children: const [
         SetupCustomize(),
-        Placeholder(), // 2) الفئات
+        SetupCategories(),
         Placeholder(), // 3) التنبيه
         Placeholder(), // 4) الرصيد الحالي
       ],
