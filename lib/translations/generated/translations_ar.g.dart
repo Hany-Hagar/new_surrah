@@ -132,6 +132,7 @@ class _Translations$setup$ar implements Translations$setup$en {
 	@override late final _Translations$setup$customize$ar customize = _Translations$setup$customize$ar._(_root);
 	@override late final _Translations$setup$categories$ar categories = _Translations$setup$categories$ar._(_root);
 	@override late final _Translations$setup$notification$ar notification = _Translations$setup$notification$ar._(_root);
+	@override late final _Translations$setup$balance$ar balance = _Translations$setup$balance$ar._(_root);
 }
 
 // Path: splash
@@ -279,6 +280,18 @@ class _Translations$setup$notification$ar implements Translations$setup$notifica
 	@override late final _Translations$setup$notification$days$ar days = _Translations$setup$notification$days$ar._(_root);
 }
 
+// Path: setup.balance
+class _Translations$setup$balance$ar implements Translations$setup$balance$en {
+	_Translations$setup$balance$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'رصيدك الحالي';
+	@override String get description => 'اكتب معاك كام دلوقتي، وقدر تسيبه فاضي ويبقى صفر.';
+	@override String get hint => '0';
+}
+
 // Path: setup.notification.enable
 class _Translations$setup$notification$enable$ar implements Translations$setup$notification$enable$en {
 	_Translations$setup$notification$enable$ar._(this._root);
@@ -411,6 +424,9 @@ extension on TranslationsAr {
 			'setup.notification.days.names.4' => 'أربعاء',
 			'setup.notification.days.names.5' => 'خميس',
 			'setup.notification.days.names.6' => 'جمعة',
+			'setup.balance.title' => 'رصيدك الحالي',
+			'setup.balance.description' => 'اكتب معاك كام دلوقتي، وقدر تسيبه فاضي ويبقى صفر.',
+			'setup.balance.hint' => '0',
 			'splash.tagline' => 'كل جنيه في مكانه',
 			_ => null,
 		};

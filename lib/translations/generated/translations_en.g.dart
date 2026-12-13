@@ -164,6 +164,7 @@ class Translations$setup$en {
 	late final Translations$setup$customize$en customize = Translations$setup$customize$en._(_root);
 	late final Translations$setup$categories$en categories = Translations$setup$categories$en._(_root);
 	late final Translations$setup$notification$en notification = Translations$setup$notification$en._(_root);
+	late final Translations$setup$balance$en balance = Translations$setup$balance$en._(_root);
 }
 
 // Path: splash
@@ -416,6 +417,24 @@ class Translations$setup$notification$en {
 	late final Translations$setup$notification$days$en days = Translations$setup$notification$days$en._(_root);
 }
 
+// Path: setup.balance
+class Translations$setup$balance$en {
+	Translations$setup$balance$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Current balance'
+	String get title => 'Current balance';
+
+	/// en: 'Enter how much you have now, or leave it empty to start at zero.'
+	String get description => 'Enter how much you have now, or leave it empty to start at zero.';
+
+	/// en: '0'
+	String get hint => '0';
+}
+
 // Path: setup.notification.enable
 class Translations$setup$notification$enable$en {
 	Translations$setup$notification$enable$en._(this._root);
@@ -557,6 +576,9 @@ extension on Translations {
 			'setup.notification.days.names.4' => 'Wed',
 			'setup.notification.days.names.5' => 'Thu',
 			'setup.notification.days.names.6' => 'Fri',
+			'setup.balance.title' => 'Current balance',
+			'setup.balance.description' => 'Enter how much you have now, or leave it empty to start at zero.',
+			'setup.balance.hint' => '0',
 			'splash.tagline' => 'Every pound in its place',
 			_ => null,
 		};

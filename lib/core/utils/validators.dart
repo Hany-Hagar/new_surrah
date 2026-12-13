@@ -113,4 +113,17 @@ class Validators {
 
     return null;
   }
+
+  // Decimal (optional)
+  static String? decimal(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return null;
+    }
+
+    if (double.tryParse(value.trim()) == null) {
+      return 'Please enter a valid number';
+    }
+
+    return null;
+  }
 }

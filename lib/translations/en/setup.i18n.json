@@ -22,5 +22,10 @@
             "title": "Days",
             "names": ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"]
         }
+    },
+    "balance": {
+        "title": "Current balance",
+        "description": "Enter how much you have now, or leave it empty to start at zero.",
+        "hint": "0"
     }
 }

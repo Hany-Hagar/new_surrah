@@ -44,6 +44,12 @@ class SettingsCubit extends HydratedCubit<AppUserPref> {
     );
   }
 
+  // Set opening balance
+  void setOpeningBalance(double balance) {
+    emit(state.copyWith(openingBalance: balance));
+  }
+
+  // Set notification time
   void setNotificationTime(TimeOfDay? time) {
     if(time == null) return;
     emit(
@@ -51,21 +57,25 @@ class SettingsCubit extends HydratedCubit<AppUserPref> {
     );
   }
 
+  // Toggle notification day
   void toggleNotificationDay(WeekDays day) {
     final days = List<WeekDays>.of(state.notification.days);
     days.contains(day) ? days.remove(day) : days.add(day);
     emit(state.copyWith(notification: state.notification.copyWith(days: days)));
   }
 
+  // Toggle app lock enabled/disabled
   void toggleAppLock() {
     final enabled = !state.appLockEnabled;
     emit(state.copyWith(appLockEnabled: enabled));
   }
 
+  // Set app lock supported
   void setAppLockSupported(bool supported) {
     emit(state.copyWith(appLockSupported: supported));
   }
 
+  // Toggle screenshot protection mode
   void toggleScreenShotProtectionMode() {
     final newMode = state.screenShotProtection == OverlayMode.secure
         ? OverlayMode.none

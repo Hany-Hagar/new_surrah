@@ -1,3 +1,4 @@
+import 'setup_balance.dart';
 import 'setup_customize.dart';
 import 'setup_categories.dart';
 import 'setup_notification.dart';
@@ -22,7 +23,7 @@ class SetupBody extends StatelessWidget {
         SetupCustomize(),
         SetupCategories(),
         SetupNotification(),
-        Placeholder(), // 4) الرصيد الحالي
+        SetupBalance(),
       ],
     );
   }
