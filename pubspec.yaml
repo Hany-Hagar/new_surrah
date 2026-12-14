@@ -35,7 +35,7 @@ dependencies:
 
   # ===== Localization & Countries =====
   slang_flutter: ^4.19.0
-  world_countries: ^4.7.0
+  currency_picker: ^2.0.21
 
   # ===== Security =====
   no_screenshot: ^2.0.1

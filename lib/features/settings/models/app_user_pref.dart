@@ -1,15 +1,14 @@
 import 'app_notification_pref.dart';
-
 import 'package:flutter/material.dart';
 import 'package:no_screenshot/overlay_mode.dart';
-import 'package:world_countries/world_countries.dart';
+import 'package:currency_picker/currency_picker.dart';
 
 class AppUserPref {
   final String lang;
   final ThemeMode theme;
   final bool isFirstTime;
+  final Currency currency;
   final bool appLockEnabled;
-  final FiatCurrency currency;
   final bool appLockSupported;
   final double openingBalance;
   final AppNotificationPref notification;
@@ -28,6 +27,8 @@ class AppUserPref {
     required this.screenShotProtection,
   });
 
+  static Currency get _defaultCurrency => CurrencyService().findByCode('EGP')!;
+
   factory AppUserPref.standard() {
     return AppUserPref(
       lang: 'ar',
@@ -36,7 +37,7 @@ class AppUserPref {
       appLockEnabled: false,
       theme: ThemeMode.light,
       appLockSupported: true,
-      currency: FiatCurrency.egp(),
+      currency: _defaultCurrency,
       screenShotProtection: OverlayMode.none,
       notification: AppNotificationPref.standard(),
     );
@@ -45,10 +46,10 @@ class AppUserPref {
   AppUserPref copyWith({
     String? lang,
     ThemeMode? theme,
+    Currency? currency,
     bool? isFirstTime,
     bool? appLockEnabled,
     bool? appLockSupported,
-    FiatCurrency? currency,
     double? openingBalance,
     AppNotificationPref? notification,
     OverlayMode? screenShotProtection,
@@ -67,6 +68,8 @@ class AppUserPref {
   }
 
   factory AppUserPref.fromJson(Map<String, dynamic> json) {
+    final code = (json['currency'] as String?) ?? 'EGP';
+
     return AppUserPref(
       lang: json['lang'] ?? 'ar',
       isFirstTime: json['isFirstTime'] ?? true,
@@ -76,7 +79,7 @@ class AppUserPref {
       ),
       appLockEnabled: json['appLockEnabled'] ?? false,
       appLockSupported: json['appLockSupported'] ?? true,
-      currency: FiatCurrency.fromCode(json['currency'] ?? 'EGP'),
+      currency: CurrencyService().findByCode(code) ?? _defaultCurrency,
       openingBalance: (json['openingBalance'] as num?)?.toDouble() ?? 0.0,
       screenShotProtection: OverlayMode.values[json['secureMode'] ?? 0],
     );

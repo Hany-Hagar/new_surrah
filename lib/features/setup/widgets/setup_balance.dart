@@ -66,7 +66,7 @@ class _Balance extends StatelessWidget {
             ),
           ),
           BlocSelector<SettingsCubit, AppUserPref, String>(
-            selector: (s) => s.currency.symbol ?? '',
+            selector: (s) => s.currency.symbol,
             builder: (_, code) => CustomText(
               code,
               fontSize: 18,

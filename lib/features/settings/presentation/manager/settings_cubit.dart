@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
-
 import '../../models/app_user_pref.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:no_screenshot/overlay_mode.dart';
-
 import '../../models/app_notification_pref.dart';
-
 import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:world_countries/world_countries.dart';
+import 'package:currency_picker/currency_picker.dart';
 import 'package:native_theme_mode/native_theme_mode.dart';
 
 class SettingsCubit extends HydratedCubit<AppUserPref> {
@@ -30,9 +26,9 @@ class SettingsCubit extends HydratedCubit<AppUserPref> {
     emit(state.copyWith(isFirstTime: isFirstTime));
   }
 
-  void setCurrency(FiatCurrency currency) {
-    emit(state.copyWith(currency: currency));
-  }
+void setCurrency(Currency currency) {
+  emit(state.copyWith(currency: currency));
+}
 
   // Toggle notifications enabled/disabled
   void toggleNotificationsEnabled() {

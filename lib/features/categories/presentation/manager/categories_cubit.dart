@@ -41,9 +41,9 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
     emit(UpdateDefaultCategories());
   }
 
-  void addDefaultCategories(List<CategoryModel> categories) async {
+  void addDefaultCategories() async {
     emit(DefaultCategoriesLoading());
-    var result = await repo.addDefault(categories);
+    var result = await repo.addDefault(selectedDefault);
     result.fold(
       (failure) => emit(DefaultCategoriesFailure(message: failure.message)),
       (success) => emit(DefaultCategoriesSuccess()),
