@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../../const/app_design.dart';
 import '../../../core/widgets/custom_text.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SetupPage extends StatelessWidget {
@@ -45,17 +47,17 @@ class _Title extends StatelessWidget {
       children: [
         CustomText(
           title,
-          fontSize: 26,
-          font: AppFont.head,
+          size: 26,
+          type: AppFont.head,
           color: s.primary,
-          fontWeight: FontWeight.w700,
+          weight: FontWeight.w700,
           textAlign: TextAlign.center,
         ),
         CustomText(
           description,
           height: 1.5,
-          fontSize: 13.5,
-          font: AppFont.body,
+          size: 13.5,
+          type: AppFont.body,
           color: s.onSurfaceVariant,
           textAlign: TextAlign.center,
         ),

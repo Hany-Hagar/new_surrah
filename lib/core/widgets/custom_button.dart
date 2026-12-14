@@ -1,4 +1,5 @@
 import 'custom_text.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -30,9 +31,9 @@ class CustomButton extends StatelessWidget {
       CustomText(
         text,
         color: fg,
-        fontSize: 15,
-        font: AppFont.body,
-        fontWeight: FontWeight.w600,
+        size: 15,
+        type: AppFont.body,
+        weight: FontWeight.w600,
       ),
     ];
 

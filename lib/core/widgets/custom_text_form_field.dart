@@ -100,9 +100,8 @@ class MTextFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final family = AppFont.body.family();
     final scheme = Theme.of(context).colorScheme;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final family = AppFont.body.family(isArabic);
 
     return TextFormField(
       // Data

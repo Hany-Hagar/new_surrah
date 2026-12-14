@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+
 import '../../../const/app_design.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../../../core/widgets/custom_skip.dart';
 import '../../../core/widgets/custom_stepper.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../translations/generated/translations.g.dart';
 
 class SetupHeader extends StatelessWidget {
@@ -51,11 +54,11 @@ class _BrandRow extends StatelessWidget {
           children: [
             Expanded(
               child: CustomText(
-                fontSize: 11.5,
+                size: 11.5,
                 color: s.primary,
-                font: AppFont.body,
+                type: AppFont.body,
                 context.t.core.brand,
-                fontWeight: FontWeight.w600,
+                weight: FontWeight.w600,
               ),
             ),
             if (showSkip) CustomSkip(onTap: onSkip),

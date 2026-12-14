@@ -1,5 +1,7 @@
 import 'custom_text.dart';
+
 import 'package:flutter/material.dart';
+
 import '../../translations/generated/translations.g.dart';
 
 class CustomSkip extends StatelessWidget {
@@ -12,10 +14,10 @@ class CustomSkip extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: CustomText(
-        fontSize: 12,
-        font: AppFont.body,
+        size: 12,
+        type: AppFont.body,
         context.t.core.skip,
-        fontWeight: FontWeight.w500,
+        weight: FontWeight.w500,
         color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     );

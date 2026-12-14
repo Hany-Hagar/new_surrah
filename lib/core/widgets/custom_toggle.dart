@@ -1,8 +1,8 @@
 import 'custom_text.dart';
 import '../../const/app_design.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 
 class CustomToggle<T> extends StatelessWidget {
   final T selected;
@@ -69,9 +69,7 @@ class _Thumb extends StatelessWidget {
         decoration: BoxDecoration(
           color: scheme.surface,
           borderRadius: BorderRadius.circular(AppDesign.rTile),
-          boxShadow: const [
-            BoxShadow(color: Color(0x14000000), blurRadius: 4),
-          ],
+          boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 4)],
         ),
       ),
     );
@@ -102,9 +100,9 @@ class _Segment extends StatelessWidget {
         child: Center(
           child: CustomText(
             label,
-            font: AppFont.body,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
+            type: AppFont.body,
+            size: 13,
+            weight: FontWeight.w600,
             color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
           ),
         ),

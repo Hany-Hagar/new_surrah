@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../../../../const/app_design.dart';
 import '../../../../core/widgets/custom_text.dart';
 import '../../../../core/widgets/custom_button.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../translations/generated/translations.g.dart';
 
 class OnBoardingFooter extends StatelessWidget {
@@ -59,9 +62,9 @@ class _Note extends StatelessWidget {
                   CustomText(
                     note!,
                     color: muted,
-                    fontSize: 10.5,
-                    font: AppFont.body,
-                    fontWeight: FontWeight.w400,
+                    size: 10.5,
+                    type: AppFont.body,
+                    weight: FontWeight.w400,
                   ),
                 ],
               ),

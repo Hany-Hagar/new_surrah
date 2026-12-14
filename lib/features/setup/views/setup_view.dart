@@ -1,11 +1,11 @@
 import '../widgets/setup_body.dart';
 import '../widgets/setup_header.dart';
-
 import 'package:flutter/material.dart';
-
 import '../../../const/app_design.dart';
 import '../../../core/widgets/custom_button.dart';
+import '../../layout/pages/views/layout_view.dart';
 import '../../../core/services/service_locator.dart';
+import '../../../core/services/navigation_service.dart';
 import '../../../translations/generated/translations.g.dart';
 import '../../settings/presentation/manager/settings_cubit.dart';
 import '../../categories/presentation/manager/categories_cubit.dart';
@@ -26,7 +26,7 @@ class _SetupViewState extends State<SetupView> {
   void _finish(bool isSkip) {
     if (!isSkip) getIt<CategoriesCubit>().addDefaultCategories();
     getIt<SettingsCubit>().setFirstTime(false);
-    
+    NavTo.pushReplacement(context, const LayoutView());
   }
 
   void _next() {

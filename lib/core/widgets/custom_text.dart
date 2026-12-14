@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+
+import '../services/service_locator.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../features/settings/presentation/manager/settings_cubit.dart';
 
 enum AppFont {
   head(ar: 'NotoNaskh', en: 'Fraunces'),
@@ -9,45 +14,42 @@ enum AppFont {
   const AppFont({required this.ar, required this.en});
   final String ar;
   final String en;
-
-  String family(bool isArabic) => isArabic ? ar : en;
+  String family() => getIt<SettingsCubit>().state.lang == 'ar' ? ar : en;
 }
 
 class CustomText extends StatelessWidget {
   final String text;
-  final AppFont? font;
-  final double? fontSize;
-  final double? letterSpacing;
-  final double? height;
-  final FontWeight? fontWeight;
+  final double? size;
   final Color? color;
+  final AppFont? type;
+  final double? height;
+  final FontWeight? weight;
   final TextAlign? textAlign;
+  final double? letterSpacing;
 
   const CustomText(
     this.text, {
     super.key,
-    this.font,
+    this.size,
+    this.type,
     this.color,
+    this.weight,
     this.height,
-    this.fontSize,
     this.textAlign,
-    this.fontWeight,
     this.letterSpacing,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-
     return Text(
       text,
       textAlign: textAlign,
       style: TextStyle(
         height: height,
-        fontWeight: fontWeight,
-        fontSize: fontSize?.sp,
+        fontWeight: weight,
+        fontSize: size?.sp,
+        fontFamily: type?.family(),
         letterSpacing: letterSpacing?.sp,
-        fontFamily: font?.family(isArabic),
         color: color ?? Theme.of(context).colorScheme.onSurface,
       ),
     );

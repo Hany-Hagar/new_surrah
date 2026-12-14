@@ -1,12 +1,18 @@
 import 'setup_page.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../../../core/utils/validators.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/widgets/custom_text.dart';
 import '../../settings/models/app_user_pref.dart';
 import '../../../core/widgets/custom_text_form_field.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../translations/generated/translations.g.dart';
 import '../../settings/presentation/manager/settings_cubit.dart';
 
@@ -59,9 +65,9 @@ class _Balance extends StatelessWidget {
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
                 ],
-                onChanged: (v) => SettingsCubit.get(
-                  context,
-                ).setOpeningBalance(double.tryParse(v ?? '') ?? 0),
+                onChanged: (v) =>
+                    SettingsCubit.get(context)
+                        .setOpeningBalance(double.tryParse(v ?? '') ?? 0),
               ),
             ),
           ),
@@ -69,9 +75,9 @@ class _Balance extends StatelessWidget {
             selector: (s) => s.currency.symbol,
             builder: (_, code) => CustomText(
               code,
-              fontSize: 18,
-              font: AppFont.body,
-              fontWeight: FontWeight.w600,
+              size: 18,
+              type: AppFont.body,
+              weight: FontWeight.w600,
               color: theme.colorScheme.primary,
             ),
           ),

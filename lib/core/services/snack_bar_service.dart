@@ -42,8 +42,8 @@ SnackBar _snackBar({
     ),
     content: CustomText(
       text,
-      fontSize: 18.sp,
-      font: AppFont.body,
+      size: 18.sp,
+      type: AppFont.body,
       textAlign: TextAlign.center,
       color: Theme.of(context).scaffoldBackgroundColor,
     ),

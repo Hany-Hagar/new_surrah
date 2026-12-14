@@ -110,10 +110,10 @@ class _Title extends StatelessWidget {
   Widget build(BuildContext context) {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return CustomText(
-      font: AppFont.body,
+      type: AppFont.body,
       context.t.splash.tagline,
-      fontSize: isArabic ? 27 : 14,
-      fontWeight: FontWeight.w600,
+      size: isArabic ? 27 : 14,
+      weight: FontWeight.w600,
     );
   }
 }

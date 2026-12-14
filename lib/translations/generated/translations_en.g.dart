@@ -44,6 +44,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$categories$en categories = Translations$categories$en._(_root);
 	late final Translations$core$en core = Translations$core$en._(_root);
 	late final Translations$failure$en failure = Translations$failure$en._(_root);
+	late final Translations$layout$en layout = Translations$layout$en._(_root);
 	late final Translations$on_boarding$en on_boarding = Translations$on_boarding$en._(_root);
 	late final Translations$settings$en settings = Translations$settings$en._(_root);
 	late final Translations$setup$en setup = Translations$setup$en._(_root);
@@ -101,6 +102,30 @@ class Translations$failure$en {
 
 	// Translations
 	late final Translations$failure$drift$en drift = Translations$failure$drift$en._(_root);
+}
+
+// Path: layout
+class Translations$layout$en {
+	Translations$layout$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Home'
+	String get home => 'Home';
+
+	/// en: 'Categories'
+	String get categories => 'Categories';
+
+	/// en: 'Transactions'
+	String get transactions => 'Transactions';
+
+	/// en: 'Reports'
+	String get reports => 'Reports';
+
+	/// en: 'Settings'
+	String get settings => 'Settings';
 }
 
 // Path: on_boarding
@@ -541,6 +566,11 @@ extension on Translations {
 			'failure.drift.notFound' => 'Data not found',
 			'failure.drift.invalidData' => 'The entered data is not valid',
 			'failure.drift.rollback' => 'Failed to roll back the operation',
+			'layout.home' => 'Home',
+			'layout.categories' => 'Categories',
+			'layout.transactions' => 'Transactions',
+			'layout.reports' => 'Reports',
+			'layout.settings' => 'Settings',
 			'on_boarding.welcome.title' => 'Welcome to Surrah',
 			'on_boarding.welcome.description' => 'Log your spending and income in seconds, and see where your money goes.',
 			'on_boarding.offline.title' => 'Everything stays on your device',

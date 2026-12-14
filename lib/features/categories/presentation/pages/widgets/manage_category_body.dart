@@ -1,9 +1,13 @@
 import 'custom_selectable.dart';
+
 import 'package:flutter/material.dart';
+
 import '../../manager/categories_cubit.dart';
 import '../../manager/categories_states.dart';
 import '../../../../../const/app_design.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../data/models/category_icon.dart';
 import '../../../../../core/enum/category_type.dart';
 import '../../../../../core/widgets/custom_item.dart';
@@ -13,7 +17,9 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../data/database/categories_icons.dart';
 import '../../../data/database/categories_colors.dart';
 import '../../../../../core/widgets/custom_toggle.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../core/extensions/category_extensions.dart';
 import '../../../../../core/widgets/custom_text_form_field.dart';
 
@@ -27,7 +33,7 @@ class ManageCategoryBody extends StatelessWidget {
         key: context.cubit.formKey,
         child: Column(
           spacing: AppDesign.sGapS,
-          children:  [
+          children: [
             _Preview(),
             _Name(),
             _Type(),
@@ -52,9 +58,9 @@ class _Preview extends StatelessWidget {
       iconColor: cubit.color.adaptive(context),
       subtitle: CustomText(
         "هكذا هتظهر في الفئات",
-        fontSize: 11,
-        font: AppFont.body,
-        fontWeight: FontWeight.w500,
+        size: 11,
+        type: AppFont.body,
+        weight: FontWeight.w500,
         color: context.colors.onSurfaceVariant,
       ),
     );
@@ -156,7 +162,7 @@ class _Colors extends StatelessWidget {
         gap: 0,
         padding: EdgeInsets.zero,
         items: _colors,
-        columnSpans: List.filled(_colors.length,3 ),
+        columnSpans: List.filled(_colors.length, 3),
         itemBuilder: (color) => CustomSelectable(
           color: color.adaptive(context),
           isSelected: cubit.color == color,

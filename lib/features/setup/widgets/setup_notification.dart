@@ -79,9 +79,9 @@ class _Time extends StatelessWidget {
           title: t.title,
           trailing: CustomText(
             height: 2,
-            fontSize: 17,
-            font: AppFont.body,
-            fontWeight: FontWeight.w600,
+            size: 17,
+            type: AppFont.body,
+            weight: FontWeight.w600,
             color: theme.colorScheme.primary,
             clock?.format(context) ?? "--:--",
           ),

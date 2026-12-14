@@ -2,6 +2,7 @@ import 'custom_item.dart';
 import 'custom_text.dart';
 import 'custom_switch.dart';
 import 'custom_toggle.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -116,8 +117,8 @@ class _Sub extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomText(
       text,
-      fontSize: 11,
-      font: AppFont.body,
+      size: 11,
+      type: AppFont.body,
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
   }

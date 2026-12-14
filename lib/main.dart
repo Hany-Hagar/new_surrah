@@ -58,7 +58,6 @@ class MyApp extends StatelessWidget {
               theme: AppTheme.light(),
               darkTheme: AppTheme.dark(),
               locale: Locale(state.lang),
-
               localizationsDelegates: [
                 GlobalWidgetsLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,

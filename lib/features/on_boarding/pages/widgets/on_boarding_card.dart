@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../../../../const/app_design.dart';
+
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../data/models/on_boarding_model.dart';
 import '../../../../core/widgets/custom_text.dart';
 
@@ -59,11 +62,11 @@ class _Title extends StatelessWidget {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return CustomText(
       text,
-      fontSize: 28,
+      size: 28,
       height: 1.25,
-      font: AppFont.head,
+      type: AppFont.head,
       textAlign: TextAlign.center,
-      fontWeight: isArabic ? FontWeight.w700 : FontWeight.w600,
+      weight: isArabic ? FontWeight.w700 : FontWeight.w600,
     );
   }
 }
@@ -76,9 +79,9 @@ class _Subtitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomText(
       text,
-      fontSize: 15,
-      font: AppFont.body,
-      fontWeight: FontWeight.w600,
+      size: 15,
+      type: AppFont.body,
+      weight: FontWeight.w600,
       textAlign: TextAlign.center,
       color: Theme.of(context).colorScheme.primary,
     );
@@ -93,10 +96,10 @@ class _Description extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomText(
       text,
-      fontSize: 13,
+      size: 13,
       height: 1.6,
-      font: AppFont.body,
-      fontWeight: FontWeight.w400,
+      type: AppFont.body,
+      weight: FontWeight.w400,
       textAlign: TextAlign.center,
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );

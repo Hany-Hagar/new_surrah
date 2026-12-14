@@ -36,9 +36,9 @@ class CustomChip extends StatelessWidget {
         label: CustomText(
           label,
           height: 2,
-          fontSize: 12.5,
-          font: AppFont.body,
-          fontWeight: FontWeight.w600,
+          size: 12.5,
+          type: AppFont.body,
+          weight: FontWeight.w600,
           color: selected ? scheme.onPrimary : scheme.onSurface,
         ),
       ),

@@ -108,9 +108,9 @@ class _Texts extends StatelessWidget {
       children: [
         CustomText(
           title,
-          fontSize: 15,
-          font: AppFont.body,
-          fontWeight: FontWeight.w600,
+          size: 15,
+          type: AppFont.body,
+          weight: FontWeight.w600,
         ),
         ?subtitle,
       ],

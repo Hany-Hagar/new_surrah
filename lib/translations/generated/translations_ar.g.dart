@@ -41,6 +41,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$categories$ar categories = _Translations$categories$ar._(_root);
 	@override late final _Translations$core$ar core = _Translations$core$ar._(_root);
 	@override late final _Translations$failure$ar failure = _Translations$failure$ar._(_root);
+	@override late final _Translations$layout$ar layout = _Translations$layout$ar._(_root);
 	@override late final _Translations$on_boarding$ar on_boarding = _Translations$on_boarding$ar._(_root);
 	@override late final _Translations$settings$ar settings = _Translations$settings$ar._(_root);
 	@override late final _Translations$setup$ar setup = _Translations$setup$ar._(_root);
@@ -89,6 +90,20 @@ class _Translations$failure$ar implements Translations$failure$en {
 
 	// Translations
 	@override late final _Translations$failure$drift$ar drift = _Translations$failure$drift$ar._(_root);
+}
+
+// Path: layout
+class _Translations$layout$ar implements Translations$layout$en {
+	_Translations$layout$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get home => 'الرئيسية';
+	@override String get categories => 'الفئات';
+	@override String get transactions => 'الحركات';
+	@override String get reports => 'التقارير';
+	@override String get settings => 'الإعدادات';
 }
 
 // Path: on_boarding
@@ -389,6 +404,11 @@ extension on TranslationsAr {
 			'failure.drift.notFound' => 'البيانات غير موجودة',
 			'failure.drift.invalidData' => 'البيانات المدخلة غير صالحة',
 			'failure.drift.rollback' => 'تعذر التراجع عن العملية',
+			'layout.home' => 'الرئيسية',
+			'layout.categories' => 'الفئات',
+			'layout.transactions' => 'الحركات',
+			'layout.reports' => 'التقارير',
+			'layout.settings' => 'الإعدادات',
 			'on_boarding.welcome.title' => 'أهلاً بيك في صُرّة',
 			'on_boarding.welcome.description' => 'سجّل مصروفك ودخلك في ثواني، وشوف فلوسك رايحة فين.',
 			'on_boarding.offline.title' => 'كل حاجة على جهازك',
