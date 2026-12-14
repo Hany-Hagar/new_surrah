@@ -11,6 +11,7 @@ import 'features/splash/views/splash_view.dart';
 
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
+import 'features/layout/manager/layout_cubit.dart';
 
 import 'translations/generated/translations.g.dart';
 import 'features/settings/models/app_user_pref.dart';
@@ -43,6 +44,7 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => getIt<SettingsCubit>()),
+        BlocProvider(create: (context) => getIt<LayoutCubit>()),
         BlocProvider(create: (context) => getIt<CategoriesCubit>()),
       ],
       child: BlocBuilder<SettingsCubit, AppUserPref>(

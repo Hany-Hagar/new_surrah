@@ -1,5 +1,8 @@
 import '../widgets/layout_body.dart';
 import 'package:flutter/material.dart';
+import '../../manager/layout_cubit.dart';
+import '../../manager/layout_states.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../translations/generated/translations.g.dart';
 
 class LayoutView extends StatelessWidget {
@@ -9,34 +12,40 @@ class LayoutView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: const LayoutBody(),
-      bottomNavigationBar: _Bottom(index: 0, onTap: (value) {}),
+      bottomNavigationBar: _Bottom(),
     );
   }
 }
 
 class _Bottom extends StatelessWidget {
-  final int index;
-  final ValueChanged<int> onTap;
-  const _Bottom({required this.index, required this.onTap});
+  const _Bottom();
 
   @override
   Widget build(BuildContext context) {
     final t = context.t.layout;
-
-    return BottomNavigationBar(
-      currentIndex: index,
-      onTap: onTap,
-      items: [
-        _item(t.home, Icons.home_outlined, Icons.home_rounded),
-        _item(t.categories, Icons.grid_view_outlined, Icons.grid_view_rounded),
-        _item(
-          t.transactions,
-          Icons.receipt_long_outlined,
-          Icons.receipt_long_rounded,
-        ),
-        _item(t.reports, Icons.bar_chart_outlined, Icons.bar_chart_rounded),
-        _item(t.settings, Icons.tune_outlined, Icons.tune_rounded),
-      ],
+    return BlocBuilder<LayoutCubit, LayoutStates>(
+      builder: (context, state) {
+        var cubit = LayoutCubit.get(context);
+        return BottomNavigationBar(
+          currentIndex: cubit.currentIndex,
+          onTap: (index) => cubit.changeBottomNavBarIndex(index),
+          items: [
+            _item(t.home, Icons.home_outlined, Icons.home_rounded),
+            _item(
+              t.categories,
+              Icons.grid_view_outlined,
+              Icons.grid_view_rounded,
+            ),
+            _item(
+              t.transactions,
+              Icons.receipt_long_outlined,
+              Icons.receipt_long_rounded,
+            ),
+            _item(t.reports, Icons.bar_chart_outlined, Icons.bar_chart_rounded),
+            _item(t.settings, Icons.tune_outlined, Icons.tune_rounded),
+          ],
+        );
+      },
     );
   }
 

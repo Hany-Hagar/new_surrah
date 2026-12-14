@@ -1,20 +1,31 @@
 import 'package:flutter/material.dart';
+import '../../manager/layout_cubit.dart';
+import '../../manager/layout_states.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+
 
 class LayoutBody extends StatelessWidget {
   const LayoutBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return PageView(
-      controller: PageController(),
-      onPageChanged: (value) {},
-      children: const [
-        Placeholder(),
-        Placeholder(),
-        Placeholder(),
-        Placeholder(),
-        Placeholder(),
-      ],
+
+    return BlocBuilder<LayoutCubit, LayoutStates>(
+      builder: (context, state) {
+        var cubit = LayoutCubit.get(context);
+        return PageView(
+          controller: cubit.pageController,
+          onPageChanged: cubit.updateCurrentIndex,
+          children: const [
+            Placeholder(),
+            Placeholder(),
+            Placeholder(),
+            Placeholder(),
+            Placeholder(),
+          ],
+        );
+      },
     );
   }
 }
