@@ -125,16 +125,14 @@ class _Translations$settings$ar implements Translations$settings$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get language => 'لغة التطبيق';
-	@override String get language_sub => 'عربي مصري · الاتجاه من اليمين';
-	@override String get theme => 'الوضع';
-	@override String get theme_sub => 'فاتح · غامق · حسب النظام';
-	@override String get theme_light => 'فاتح';
-	@override String get theme_dark => 'غامق';
-	@override String get theme_system => 'النظام';
-	@override String get currency => 'العملة';
-	@override String get app_lock => 'قفل التطبيق';
-	@override String get block_screenshot => 'منع لقطة الشاشة';
+	@override String get title => 'الإعدادات';
+	@override late final _Translations$settings$theme$ar theme = _Translations$settings$theme$ar._(_root);
+	@override late final _Translations$settings$language$ar language = _Translations$settings$language$ar._(_root);
+	@override late final _Translations$settings$currency$ar currency = _Translations$settings$currency$ar._(_root);
+	@override late final _Translations$settings$privacy$ar privacy = _Translations$settings$privacy$ar._(_root);
+	@override late final _Translations$settings$notification$ar notification = _Translations$settings$notification$ar._(_root);
+	@override late final _Translations$settings$data$ar data = _Translations$settings$data$ar._(_root);
+	@override late final _Translations$settings$about$ar about = _Translations$settings$about$ar._(_root);
 }
 
 // Path: setup
@@ -189,6 +187,10 @@ class _Translations$core$timePicker$ar implements Translations$core$timePicker$e
 	@override String get cancel => 'إلغاء';
 	@override String get hour => 'الساعة';
 	@override String get minute => 'الدقيقة';
+	@override String get reminder => 'وقت التنبيه';
+	@override String get reminderSubtitle => 'اضغط لتغيير وقت التنبيه';
+	@override String get repeatDays => 'أيام التكرار';
+	@override String get repeatDaysSubtitle => 'اختار الأيام اللي تحب يوصلك فيها التنبيه';
 }
 
 // Path: failure.drift
@@ -258,6 +260,94 @@ class _Translations$on_boarding$reports$ar implements Translations$on_boarding$r
 	@override String get description => 'تقارير باليوم والأسبوع والشهر، وكل فئة بنسبتها من اللي صرفته.';
 }
 
+// Path: settings.theme
+class _Translations$settings$theme$ar implements Translations$settings$theme$en {
+	_Translations$settings$theme$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get header => 'المظهر';
+	@override String get title => 'الوضع';
+	@override String get subtitle => 'فاتح · غامق · حسب النظام';
+	@override String get light => 'فاتح';
+	@override String get dark => 'غامق';
+	@override String get system => 'النظام';
+}
+
+// Path: settings.language
+class _Translations$settings$language$ar implements Translations$settings$language$en {
+	_Translations$settings$language$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get header => 'اللغة';
+	@override String get title => 'لغة التطبيق';
+	@override String get subtitle => 'عربي مصري · الاتجاه من اليمين';
+}
+
+// Path: settings.currency
+class _Translations$settings$currency$ar implements Translations$settings$currency$en {
+	_Translations$settings$currency$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get header => 'العملة';
+	@override String get title => 'العملة';
+}
+
+// Path: settings.privacy
+class _Translations$settings$privacy$ar implements Translations$settings$privacy$en {
+	_Translations$settings$privacy$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get header => 'الخصوصية';
+	@override late final _Translations$settings$privacy$app_lock$ar app_lock = _Translations$settings$privacy$app_lock$ar._(_root);
+	@override late final _Translations$settings$privacy$screenshot$ar screenshot = _Translations$settings$privacy$screenshot$ar._(_root);
+}
+
+// Path: settings.notification
+class _Translations$settings$notification$ar implements Translations$settings$notification$en {
+	_Translations$settings$notification$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get header => 'التنبيهات';
+	@override late final _Translations$settings$notification$enable$ar enable = _Translations$settings$notification$enable$ar._(_root);
+	@override late final _Translations$settings$notification$schedule$ar schedule = _Translations$settings$notification$schedule$ar._(_root);
+	@override late final _Translations$settings$notification$days$ar days = _Translations$settings$notification$days$ar._(_root);
+}
+
+// Path: settings.data
+class _Translations$settings$data$ar implements Translations$settings$data$en {
+	_Translations$settings$data$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get header => 'بياناتك';
+	@override late final _Translations$settings$data$backup$ar backup = _Translations$settings$data$backup$ar._(_root);
+	@override late final _Translations$settings$data$clear$ar clear = _Translations$settings$data$clear$ar._(_root);
+}
+
+// Path: settings.about
+class _Translations$settings$about$ar implements Translations$settings$about$en {
+	_Translations$settings$about$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get header => 'عن التطبيق';
+	@override String get name => 'صُرّة';
+	@override String version({required Object version}) => 'الإصدار ${version} · من غير إنترنت';
+	@override String get offline_note => 'مفيش أكونت ومفيش تسجيل دخول، كل حاجة على الجهاز.';
+}
+
 // Path: setup.customize
 class _Translations$setup$customize$ar implements Translations$setup$customize$en {
 	_Translations$setup$customize$ar._(this._root);
@@ -305,6 +395,93 @@ class _Translations$setup$balance$ar implements Translations$setup$balance$en {
 	@override String get title => 'رصيدك الحالي';
 	@override String get description => 'اكتب معاك كام دلوقتي، وقدر تسيبه فاضي ويبقى صفر.';
 	@override String get hint => '0';
+}
+
+// Path: settings.privacy.app_lock
+class _Translations$settings$privacy$app_lock$ar implements Translations$settings$privacy$app_lock$en {
+	_Translations$settings$privacy$app_lock$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'قفل التطبيق';
+	@override String get subtitle => 'اطلب البصمة أو رمز القفل عند فتح التطبيق';
+}
+
+// Path: settings.privacy.screenshot
+class _Translations$settings$privacy$screenshot$ar implements Translations$settings$privacy$screenshot$en {
+	_Translations$settings$privacy$screenshot$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'منع لقطة الشاشة';
+	@override String get subtitle => 'منع لقطات الشاشة وتسجيلها وإخفاء التطبيق في المهام';
+}
+
+// Path: settings.notification.enable
+class _Translations$settings$notification$enable$ar implements Translations$settings$notification$enable$en {
+	_Translations$settings$notification$enable$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'التنبيه اليومي';
+	@override String get subtitle => 'بيفكرك تسجل مصاريف اليوم';
+}
+
+// Path: settings.notification.schedule
+class _Translations$settings$notification$schedule$ar implements Translations$settings$notification$schedule$en {
+	_Translations$settings$notification$schedule$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'موعد التنبيه';
+	@override String get subtitle => 'حدد الوقت والأيام';
+	@override String get not_set => 'غير محدد';
+}
+
+// Path: settings.notification.days
+class _Translations$settings$notification$days$ar implements Translations$settings$notification$days$en {
+	_Translations$settings$notification$days$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get every_day => 'كل الأيام';
+	@override String get none => 'مفيش أيام';
+	@override String get separator => '، ';
+	@override String get note => 'التنبيه بيشتغل في الأيام المختارة بس.';
+	@override String get sat => 'سبت';
+	@override String get sun => 'أحد';
+	@override String get mon => 'اثن';
+	@override String get tue => 'ثلا';
+	@override String get wed => 'أرب';
+	@override String get thu => 'خمي';
+	@override String get fri => 'جمع';
+}
+
+// Path: settings.data.backup
+class _Translations$settings$data$backup$ar implements Translations$settings$data$backup$en {
+	_Translations$settings$data$backup$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'نسخة احتياطية';
+	@override String get subtitle => 'ملف على جهازك أو على Drive بتاعك';
+}
+
+// Path: settings.data.clear
+class _Translations$settings$data$clear$ar implements Translations$settings$data$clear$en {
+	_Translations$settings$data$clear$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'مسح كل البيانات';
+	@override String get subtitle => 'بروح خلاص - مفيش رجوع';
 }
 
 // Path: setup.notification.enable
@@ -380,6 +557,10 @@ extension on TranslationsAr {
 			'core.timePicker.cancel' => 'إلغاء',
 			'core.timePicker.hour' => 'الساعة',
 			'core.timePicker.minute' => 'الدقيقة',
+			'core.timePicker.reminder' => 'وقت التنبيه',
+			'core.timePicker.reminderSubtitle' => 'اضغط لتغيير وقت التنبيه',
+			'core.timePicker.repeatDays' => 'أيام التكرار',
+			'core.timePicker.repeatDaysSubtitle' => 'اختار الأيام اللي تحب يوصلك فيها التنبيه',
 			'failure.drift.unique' => 'هذه البيانات موجودة بالفعل',
 			'failure.drift.foreignKey' => 'هذه البيانات مرتبطة بسجلات أخرى',
 			'failure.drift.notNull' => 'يرجى ملء جميع الحقول المطلوبة',
@@ -416,16 +597,49 @@ extension on TranslationsAr {
 			'on_boarding.offline.note' => 'لو مسحت التطبيق، البيانات بتروح معاه.',
 			'on_boarding.reports.title' => 'شوف فلوسك رايحة فين',
 			'on_boarding.reports.description' => 'تقارير باليوم والأسبوع والشهر، وكل فئة بنسبتها من اللي صرفته.',
-			'settings.language' => 'لغة التطبيق',
-			'settings.language_sub' => 'عربي مصري · الاتجاه من اليمين',
-			'settings.theme' => 'الوضع',
-			'settings.theme_sub' => 'فاتح · غامق · حسب النظام',
-			'settings.theme_light' => 'فاتح',
-			'settings.theme_dark' => 'غامق',
-			'settings.theme_system' => 'النظام',
-			'settings.currency' => 'العملة',
-			'settings.app_lock' => 'قفل التطبيق',
-			'settings.block_screenshot' => 'منع لقطة الشاشة',
+			'settings.title' => 'الإعدادات',
+			'settings.theme.header' => 'المظهر',
+			'settings.theme.title' => 'الوضع',
+			'settings.theme.subtitle' => 'فاتح · غامق · حسب النظام',
+			'settings.theme.light' => 'فاتح',
+			'settings.theme.dark' => 'غامق',
+			'settings.theme.system' => 'النظام',
+			'settings.language.header' => 'اللغة',
+			'settings.language.title' => 'لغة التطبيق',
+			'settings.language.subtitle' => 'عربي مصري · الاتجاه من اليمين',
+			'settings.currency.header' => 'العملة',
+			'settings.currency.title' => 'العملة',
+			'settings.privacy.header' => 'الخصوصية',
+			'settings.privacy.app_lock.title' => 'قفل التطبيق',
+			'settings.privacy.app_lock.subtitle' => 'اطلب البصمة أو رمز القفل عند فتح التطبيق',
+			'settings.privacy.screenshot.title' => 'منع لقطة الشاشة',
+			'settings.privacy.screenshot.subtitle' => 'منع لقطات الشاشة وتسجيلها وإخفاء التطبيق في المهام',
+			'settings.notification.header' => 'التنبيهات',
+			'settings.notification.enable.title' => 'التنبيه اليومي',
+			'settings.notification.enable.subtitle' => 'بيفكرك تسجل مصاريف اليوم',
+			'settings.notification.schedule.title' => 'موعد التنبيه',
+			'settings.notification.schedule.subtitle' => 'حدد الوقت والأيام',
+			'settings.notification.schedule.not_set' => 'غير محدد',
+			'settings.notification.days.every_day' => 'كل الأيام',
+			'settings.notification.days.none' => 'مفيش أيام',
+			'settings.notification.days.separator' => '، ',
+			'settings.notification.days.note' => 'التنبيه بيشتغل في الأيام المختارة بس.',
+			'settings.notification.days.sat' => 'سبت',
+			'settings.notification.days.sun' => 'أحد',
+			'settings.notification.days.mon' => 'اثن',
+			'settings.notification.days.tue' => 'ثلا',
+			'settings.notification.days.wed' => 'أرب',
+			'settings.notification.days.thu' => 'خمي',
+			'settings.notification.days.fri' => 'جمع',
+			'settings.data.header' => 'بياناتك',
+			'settings.data.backup.title' => 'نسخة احتياطية',
+			'settings.data.backup.subtitle' => 'ملف على جهازك أو على Drive بتاعك',
+			'settings.data.clear.title' => 'مسح كل البيانات',
+			'settings.data.clear.subtitle' => 'بروح خلاص - مفيش رجوع',
+			'settings.about.header' => 'عن التطبيق',
+			'settings.about.name' => 'صُرّة',
+			'settings.about.version' => ({required Object version}) => 'الإصدار ${version} · من غير إنترنت',
+			'settings.about.offline_note' => 'مفيش أكونت ومفيش تسجيل دخول، كل حاجة على الجهاز.',
 			'setup.customize.title' => 'تخصيص',
 			'setup.customize.description' => 'اللغة، والسمة، والعملة والقفل. يمكنك تغييرها لاحقاً.',
 			'setup.categories.title' => 'الفئات',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../manager/layout_cubit.dart';
 import '../../manager/layout_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../settings/presentation/pages/views/settings_view.dart';
 
 
 
@@ -22,7 +23,7 @@ class LayoutBody extends StatelessWidget {
             Placeholder(),
             Placeholder(),
             Placeholder(),
-            Placeholder(),
+            SettingsView(),
           ],
         );
       },

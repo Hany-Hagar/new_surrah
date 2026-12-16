@@ -1,12 +1,73 @@
 {
-  "language": "App language",
-  "language_sub": "Egyptian Arabic · right-to-left",
-  "theme": "Theme",
-  "theme_sub": "Light · Dark · System",
-  "theme_light": "Light",
-  "theme_dark": "Dark",
-  "theme_system": "System",
-  "currency": "Currency",
-  "app_lock": "App lock",
-  "block_screenshot": "Block screenshots"
+  "title": "Settings",
+  "theme": {
+    "header": "Appearance",
+    "title": "Theme",
+    "subtitle": "Light · Dark · System",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "header": "Language",
+    "title": "App language",
+    "subtitle": "Egyptian Arabic · right-to-left"
+  },
+  "currency": {
+    "header": "Currency",
+    "title": "Currency"
+  },
+  "privacy": {
+    "header": "Privacy",
+    "app_lock": {
+      "title": "App lock",
+      "subtitle": "Require biometrics or a passcode to open the app"
+    },
+    "screenshot": {
+      "title": "Block screenshots",
+      "subtitle": "Blocks screenshots and screen recording, and hides the app in recents"
+    }
+  },
+  "notification": {
+    "header": "Notifications",
+    "enable": {
+      "title": "Daily reminder",
+      "subtitle": "Reminds you to log today's expenses"
+    },
+    "schedule": {
+      "title": "Reminder schedule",
+      "subtitle": "Set reminder time and days",
+      "not_set": "Not set"
+    },
+    "days": {
+      "every_day": "Every day",
+      "none": "No days",
+      "separator": ", ",
+      "note": "Reminders only run on selected days.",
+      "sat": "Sat",
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri"
+    }
+  },
+  "data": {
+    "header": "Your data",
+    "backup": {
+      "title": "Backup",
+      "subtitle": "A file on your device or on your own Drive"
+    },
+    "clear": {
+      "title": "Delete all data",
+      "subtitle": "Gone for good - no undo"
+    }
+  },
+  "about": {
+    "header": "About",
+    "name": "Surra",
+    "version": "Version $version · works offline",
+    "offline_note": "No account, no sign-in. Everything stays on your device."
+  }
 }

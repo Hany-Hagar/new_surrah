@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../models/app_user_pref.dart';
+import '../../../../core/enum/week_days.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:no_screenshot/overlay_mode.dart';
-import '../../models/app_notification_pref.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:currency_picker/currency_picker.dart';
 import 'package:native_theme_mode/native_theme_mode.dart';
@@ -26,9 +26,9 @@ class SettingsCubit extends HydratedCubit<AppUserPref> {
     emit(state.copyWith(isFirstTime: isFirstTime));
   }
 
-void setCurrency(Currency currency) {
-  emit(state.copyWith(currency: currency));
-}
+  void setCurrency(Currency currency) {
+    emit(state.copyWith(currency: currency));
+  }
 
   // Toggle notifications enabled/disabled
   void toggleNotificationsEnabled() {
@@ -47,13 +47,17 @@ void setCurrency(Currency currency) {
 
   // Set notification time
   void setNotificationTime(TimeOfDay? time) {
-    if(time == null) return;
+    if (time == null) return;
     emit(
       state.copyWith(notification: state.notification.copyWith(clock: time)),
     );
   }
 
-  // Toggle notification day
+  // notification day
+  bool isDaySelected(WeekDays day) {
+    return state.notification.days.contains(day);
+  }
+
   void toggleNotificationDay(WeekDays day) {
     final days = List<WeekDays>.of(state.notification.days);
     days.contains(day) ? days.remove(day) : days.add(day);
@@ -72,7 +76,7 @@ void setCurrency(Currency currency) {
   }
 
   // Toggle screenshot protection mode
-  void toggleScreenShotProtectionMode() {
+  void toggleScreenShotMode() {
     final newMode = state.screenShotProtection == OverlayMode.secure
         ? OverlayMode.none
         : OverlayMode.secure;

@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../const/app_design.dart';
 import '../../../core/widgets/custom_text.dart';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 class SetupPage extends StatelessWidget {
   final String title;
   final String description;
@@ -19,14 +17,12 @@ class SetupPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: AppDesign.sScreenH),
+      padding: EdgeInsets.all(AppDesign.sSetupH),
       child: Column(
+        spacing: AppDesign.sSetupH,
         children: [
-          SizedBox(height: 24.h),
           _Title(title: title, description: description),
-          SizedBox(height: 24.h),
-          Column(spacing: 12.h, children: children),
-          SizedBox(height: 16.h),
+          Column(spacing: AppDesign.sGapM, children: children),
         ],
       ),
     );
@@ -43,7 +39,7 @@ class _Title extends StatelessWidget {
     final s = Theme.of(context).colorScheme;
 
     return Column(
-      spacing: 10.h,
+      spacing: AppDesign.sGapBtn,
       children: [
         CustomText(
           title,

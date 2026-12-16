@@ -8,6 +8,10 @@
     "confirm": "تم",
     "cancel": "إلغاء",
     "hour": "الساعة",
-    "minute": "الدقيقة"
-}
+    "minute": "الدقيقة",
+    "reminder": "وقت التنبيه",
+    "reminderSubtitle": "اضغط لتغيير وقت التنبيه",
+    "repeatDays": "أيام التكرار",
+    "repeatDaysSubtitle": "اختار الأيام اللي تحب يوصلك فيها التنبيه"
+  }
 }

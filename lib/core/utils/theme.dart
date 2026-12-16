@@ -42,6 +42,9 @@ class AppColors {
 
   static Color amber(BuildContext context) =>
       Theme.of(context).brightness == Brightness.light ? amberL : amberD;
+
+  static Color accentSoft(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.light ? accentSoftL : accentSoftD;
 }
 
 class AppTheme {
@@ -137,6 +140,32 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: card,
         elevation: AppDesign.elevation,
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: line),
+          borderRadius: BorderRadius.circular(AppDesign.rCard),
+        ),
+      ),
+
+      dialogTheme: DialogThemeData(
+        backgroundColor: card,
+        elevation: AppDesign.elevation,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: line),
+          borderRadius: BorderRadius.circular(AppDesign.rCard),
+        ),
+      ),
+
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: card,
+        dialBackgroundColor: key,
+        hourMinuteColor: key,
+        dayPeriodColor: key,
+        dialHandColor: accent,
+        hourMinuteTextColor: ink,
+        dayPeriodTextColor: ink,
+        dialTextColor: ink,
+        entryModeIconColor: muted,
         shape: RoundedRectangleBorder(
           side: BorderSide(color: line),
           borderRadius: BorderRadius.circular(AppDesign.rCard),

@@ -23,7 +23,7 @@ class CustomStepper extends StatelessWidget {
       child: ListenableBuilder(
         listenable: controller,
         builder: (_, _) => Row(
-          spacing: AppDesign.sScreenH,
+          spacing: AppDesign.sHeaderGap,
           children: List.generate(
             count,
             (i) => Expanded(
@@ -46,7 +46,7 @@ class _Bar extends StatelessWidget {
     final radius = BorderRadius.circular(AppDesign.rTrack);
 
     return Container(
-      height: 3.5.h,
+      height: 4.h,
       decoration: BoxDecoration(color: s.outline, borderRadius: radius),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
@@ -54,7 +54,7 @@ class _Bar extends StatelessWidget {
           widthFactor: fill,
           child: DecoratedBox(
             decoration: BoxDecoration(color: s.primary, borderRadius: radius),
-            child: SizedBox(height: 4.h),
+            child: const SizedBox.expand(),
           ),
         ),
       ),

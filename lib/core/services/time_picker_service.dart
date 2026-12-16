@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../translations/generated/translations.g.dart';
 
 class TimeService {

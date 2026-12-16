@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-
-enum WeekDays { monday, tuesday, wednesday, thursday, friday, saturday, sunday }
+import '../../../core/enum/week_days.dart';
 
 class AppNotificationPref {
   final bool isEnabled;
-  final TimeOfDay? clock; // ساعة ودقيقة
+  final TimeOfDay? clock; 
   final List<WeekDays> days;
 
   const AppNotificationPref({
-    required this.isEnabled,
-    required this.clock,
     required this.days,
+    required this.clock,
+    required this.isEnabled,
   });
 
   factory AppNotificationPref.standard() {

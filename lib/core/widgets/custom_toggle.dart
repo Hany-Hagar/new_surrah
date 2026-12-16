@@ -1,8 +1,6 @@
 import 'custom_text.dart';
 import '../../const/app_design.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomToggle<T> extends StatelessWidget {
   final T selected;
@@ -18,17 +16,17 @@ class CustomToggle<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final w = 54.w;
+    final w = AppDesign.wToggleSegment;
 
     return Container(
-      padding: EdgeInsets.all(3.r),
+      padding: EdgeInsets.all(AppDesign.toggleInset),
       decoration: BoxDecoration(
         color: scheme.outlineVariant,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(AppDesign.rToggle),
       ),
       child: SizedBox(
         width: w * items.length,
-        height: 30.h,
+        height: AppDesign.hToggle,
         child: Stack(
           children: [
             _Thumb(width: w, index: items.keys.toList().indexOf(selected)),
@@ -64,11 +62,11 @@ class _Thumb extends StatelessWidget {
       curve: Curves.easeOutCubic,
       start: index * width,
       width: width,
-      height: 30.h,
+      height: AppDesign.hToggle,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: scheme.surface,
-          borderRadius: BorderRadius.circular(AppDesign.rTile),
+          borderRadius: BorderRadius.circular(AppDesign.rToggleThumb),
           boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 4)],
         ),
       ),
@@ -97,13 +95,21 @@ class _Segment extends StatelessWidget {
       onTap: onTap,
       child: SizedBox(
         width: width,
-        child: Center(
-          child: CustomText(
-            label,
-            type: AppFont.body,
-            size: 13,
-            weight: FontWeight.w600,
-            color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppDesign.toggleSegmentPadH,
+          ),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: CustomText(
+                label,
+                size: 12,
+                type: AppFont.body,
+                weight: FontWeight.w600,
+                color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
+              ),
+            ),
           ),
         ),
       ),

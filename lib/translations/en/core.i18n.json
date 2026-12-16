@@ -2,12 +2,16 @@
   "brand": "Surrah",
   "skip": "Skip",
   "next": "Next",
-  "getStarted": "Get started",
+  "getStarted": "Get Started",
   "timePicker": {
-    "title": "Select time",
-    "confirm": "OK",
+    "title": "Choose Time",
+    "confirm": "Done",
     "cancel": "Cancel",
     "hour": "Hour",
-    "minute": "Minute"
+    "minute": "Minute",
+    "reminder": "Reminder Time",
+    "reminderSubtitle": "Tap to change reminder time",
+    "repeatDays": "Repeat Days",
+    "repeatDaysSubtitle": "Choose when you want to receive reminders"
   }
 }

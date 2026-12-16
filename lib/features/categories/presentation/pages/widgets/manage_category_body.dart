@@ -10,7 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/models/category_icon.dart';
 import '../../../../../core/enum/category_type.dart';
-import '../../../../../core/widgets/custom_item.dart';
+import '../../../../../core/app_widgets/custom_item.dart';
 import '../../../../../core/widgets/custom_list.dart';
 import '../../../../../core/enum/category_color.dart';
 import '../../../../../core/widgets/custom_text.dart';

@@ -88,8 +88,8 @@ class Translations$core$en {
 	/// en: 'Next'
 	String get next => 'Next';
 
-	/// en: 'Get started'
-	String get getStarted => 'Get started';
+	/// en: 'Get Started'
+	String get getStarted => 'Get Started';
 
 	late final Translations$core$timePicker$en timePicker = Translations$core$timePicker$en._(_root);
 }
@@ -148,35 +148,16 @@ class Translations$settings$en {
 
 	// Translations
 
-	/// en: 'App language'
-	String get language => 'App language';
+	/// en: 'Settings'
+	String get title => 'Settings';
 
-	/// en: 'Egyptian Arabic · right-to-left'
-	String get language_sub => 'Egyptian Arabic · right-to-left';
-
-	/// en: 'Theme'
-	String get theme => 'Theme';
-
-	/// en: 'Light · Dark · System'
-	String get theme_sub => 'Light · Dark · System';
-
-	/// en: 'Light'
-	String get theme_light => 'Light';
-
-	/// en: 'Dark'
-	String get theme_dark => 'Dark';
-
-	/// en: 'System'
-	String get theme_system => 'System';
-
-	/// en: 'Currency'
-	String get currency => 'Currency';
-
-	/// en: 'App lock'
-	String get app_lock => 'App lock';
-
-	/// en: 'Block screenshots'
-	String get block_screenshot => 'Block screenshots';
+	late final Translations$settings$theme$en theme = Translations$settings$theme$en._(_root);
+	late final Translations$settings$language$en language = Translations$settings$language$en._(_root);
+	late final Translations$settings$currency$en currency = Translations$settings$currency$en._(_root);
+	late final Translations$settings$privacy$en privacy = Translations$settings$privacy$en._(_root);
+	late final Translations$settings$notification$en notification = Translations$settings$notification$en._(_root);
+	late final Translations$settings$data$en data = Translations$settings$data$en._(_root);
+	late final Translations$settings$about$en about = Translations$settings$about$en._(_root);
 }
 
 // Path: setup
@@ -245,11 +226,11 @@ class Translations$core$timePicker$en {
 
 	// Translations
 
-	/// en: 'Select time'
-	String get title => 'Select time';
+	/// en: 'Choose Time'
+	String get title => 'Choose Time';
 
-	/// en: 'OK'
-	String get confirm => 'OK';
+	/// en: 'Done'
+	String get confirm => 'Done';
 
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
@@ -259,6 +240,18 @@ class Translations$core$timePicker$en {
 
 	/// en: 'Minute'
 	String get minute => 'Minute';
+
+	/// en: 'Reminder Time'
+	String get reminder => 'Reminder Time';
+
+	/// en: 'Tap to change reminder time'
+	String get reminderSubtitle => 'Tap to change reminder time';
+
+	/// en: 'Repeat Days'
+	String get repeatDays => 'Repeat Days';
+
+	/// en: 'Choose when you want to receive reminders'
+	String get repeatDaysSubtitle => 'Choose when you want to receive reminders';
 }
 
 // Path: failure.drift
@@ -390,6 +383,133 @@ class Translations$on_boarding$reports$en {
 	String get description => 'Reports by day, week and month, with every category\'s share of what you spent.';
 }
 
+// Path: settings.theme
+class Translations$settings$theme$en {
+	Translations$settings$theme$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Appearance'
+	String get header => 'Appearance';
+
+	/// en: 'Theme'
+	String get title => 'Theme';
+
+	/// en: 'Light · Dark · System'
+	String get subtitle => 'Light · Dark · System';
+
+	/// en: 'Light'
+	String get light => 'Light';
+
+	/// en: 'Dark'
+	String get dark => 'Dark';
+
+	/// en: 'System'
+	String get system => 'System';
+}
+
+// Path: settings.language
+class Translations$settings$language$en {
+	Translations$settings$language$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Language'
+	String get header => 'Language';
+
+	/// en: 'App language'
+	String get title => 'App language';
+
+	/// en: 'Egyptian Arabic · right-to-left'
+	String get subtitle => 'Egyptian Arabic · right-to-left';
+}
+
+// Path: settings.currency
+class Translations$settings$currency$en {
+	Translations$settings$currency$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Currency'
+	String get header => 'Currency';
+
+	/// en: 'Currency'
+	String get title => 'Currency';
+}
+
+// Path: settings.privacy
+class Translations$settings$privacy$en {
+	Translations$settings$privacy$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Privacy'
+	String get header => 'Privacy';
+
+	late final Translations$settings$privacy$app_lock$en app_lock = Translations$settings$privacy$app_lock$en._(_root);
+	late final Translations$settings$privacy$screenshot$en screenshot = Translations$settings$privacy$screenshot$en._(_root);
+}
+
+// Path: settings.notification
+class Translations$settings$notification$en {
+	Translations$settings$notification$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Notifications'
+	String get header => 'Notifications';
+
+	late final Translations$settings$notification$enable$en enable = Translations$settings$notification$enable$en._(_root);
+	late final Translations$settings$notification$schedule$en schedule = Translations$settings$notification$schedule$en._(_root);
+	late final Translations$settings$notification$days$en days = Translations$settings$notification$days$en._(_root);
+}
+
+// Path: settings.data
+class Translations$settings$data$en {
+	Translations$settings$data$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your data'
+	String get header => 'Your data';
+
+	late final Translations$settings$data$backup$en backup = Translations$settings$data$backup$en._(_root);
+	late final Translations$settings$data$clear$en clear = Translations$settings$data$clear$en._(_root);
+}
+
+// Path: settings.about
+class Translations$settings$about$en {
+	Translations$settings$about$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'About'
+	String get header => 'About';
+
+	/// en: 'Surra'
+	String get name => 'Surra';
+
+	/// en: 'Version $version · works offline'
+	String version({required Object version}) => 'Version ${version} · works offline';
+
+	/// en: 'No account, no sign-in. Everything stays on your device.'
+	String get offline_note => 'No account, no sign-in. Everything stays on your device.';
+}
+
 // Path: setup.customize
 class Translations$setup$customize$en {
 	Translations$setup$customize$en._(this._root);
@@ -458,6 +578,141 @@ class Translations$setup$balance$en {
 
 	/// en: '0'
 	String get hint => '0';
+}
+
+// Path: settings.privacy.app_lock
+class Translations$settings$privacy$app_lock$en {
+	Translations$settings$privacy$app_lock$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'App lock'
+	String get title => 'App lock';
+
+	/// en: 'Require biometrics or a passcode to open the app'
+	String get subtitle => 'Require biometrics or a passcode to open the app';
+}
+
+// Path: settings.privacy.screenshot
+class Translations$settings$privacy$screenshot$en {
+	Translations$settings$privacy$screenshot$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Block screenshots'
+	String get title => 'Block screenshots';
+
+	/// en: 'Blocks screenshots and screen recording, and hides the app in recents'
+	String get subtitle => 'Blocks screenshots and screen recording, and hides the app in recents';
+}
+
+// Path: settings.notification.enable
+class Translations$settings$notification$enable$en {
+	Translations$settings$notification$enable$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Daily reminder'
+	String get title => 'Daily reminder';
+
+	/// en: 'Reminds you to log today's expenses'
+	String get subtitle => 'Reminds you to log today\'s expenses';
+}
+
+// Path: settings.notification.schedule
+class Translations$settings$notification$schedule$en {
+	Translations$settings$notification$schedule$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Reminder schedule'
+	String get title => 'Reminder schedule';
+
+	/// en: 'Set reminder time and days'
+	String get subtitle => 'Set reminder time and days';
+
+	/// en: 'Not set'
+	String get not_set => 'Not set';
+}
+
+// Path: settings.notification.days
+class Translations$settings$notification$days$en {
+	Translations$settings$notification$days$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Every day'
+	String get every_day => 'Every day';
+
+	/// en: 'No days'
+	String get none => 'No days';
+
+	/// en: ', '
+	String get separator => ', ';
+
+	/// en: 'Reminders only run on selected days.'
+	String get note => 'Reminders only run on selected days.';
+
+	/// en: 'Sat'
+	String get sat => 'Sat';
+
+	/// en: 'Sun'
+	String get sun => 'Sun';
+
+	/// en: 'Mon'
+	String get mon => 'Mon';
+
+	/// en: 'Tue'
+	String get tue => 'Tue';
+
+	/// en: 'Wed'
+	String get wed => 'Wed';
+
+	/// en: 'Thu'
+	String get thu => 'Thu';
+
+	/// en: 'Fri'
+	String get fri => 'Fri';
+}
+
+// Path: settings.data.backup
+class Translations$settings$data$backup$en {
+	Translations$settings$data$backup$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Backup'
+	String get title => 'Backup';
+
+	/// en: 'A file on your device or on your own Drive'
+	String get subtitle => 'A file on your device or on your own Drive';
+}
+
+// Path: settings.data.clear
+class Translations$settings$data$clear$en {
+	Translations$settings$data$clear$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Delete all data'
+	String get title => 'Delete all data';
+
+	/// en: 'Gone for good - no undo'
+	String get subtitle => 'Gone for good - no undo';
 }
 
 // Path: setup.notification.enable
@@ -536,12 +791,16 @@ extension on Translations {
 			'core.brand' => 'Surrah',
 			'core.skip' => 'Skip',
 			'core.next' => 'Next',
-			'core.getStarted' => 'Get started',
-			'core.timePicker.title' => 'Select time',
-			'core.timePicker.confirm' => 'OK',
+			'core.getStarted' => 'Get Started',
+			'core.timePicker.title' => 'Choose Time',
+			'core.timePicker.confirm' => 'Done',
 			'core.timePicker.cancel' => 'Cancel',
 			'core.timePicker.hour' => 'Hour',
 			'core.timePicker.minute' => 'Minute',
+			'core.timePicker.reminder' => 'Reminder Time',
+			'core.timePicker.reminderSubtitle' => 'Tap to change reminder time',
+			'core.timePicker.repeatDays' => 'Repeat Days',
+			'core.timePicker.repeatDaysSubtitle' => 'Choose when you want to receive reminders',
 			'failure.drift.unique' => 'This data already exists',
 			'failure.drift.foreignKey' => 'This data is linked to other records',
 			'failure.drift.notNull' => 'Please fill in all required fields',
@@ -578,16 +837,49 @@ extension on Translations {
 			'on_boarding.offline.note' => 'Delete the app and your data goes with it',
 			'on_boarding.reports.title' => 'See where your money goes',
 			'on_boarding.reports.description' => 'Reports by day, week and month, with every category\'s share of what you spent.',
-			'settings.language' => 'App language',
-			'settings.language_sub' => 'Egyptian Arabic · right-to-left',
-			'settings.theme' => 'Theme',
-			'settings.theme_sub' => 'Light · Dark · System',
-			'settings.theme_light' => 'Light',
-			'settings.theme_dark' => 'Dark',
-			'settings.theme_system' => 'System',
-			'settings.currency' => 'Currency',
-			'settings.app_lock' => 'App lock',
-			'settings.block_screenshot' => 'Block screenshots',
+			'settings.title' => 'Settings',
+			'settings.theme.header' => 'Appearance',
+			'settings.theme.title' => 'Theme',
+			'settings.theme.subtitle' => 'Light · Dark · System',
+			'settings.theme.light' => 'Light',
+			'settings.theme.dark' => 'Dark',
+			'settings.theme.system' => 'System',
+			'settings.language.header' => 'Language',
+			'settings.language.title' => 'App language',
+			'settings.language.subtitle' => 'Egyptian Arabic · right-to-left',
+			'settings.currency.header' => 'Currency',
+			'settings.currency.title' => 'Currency',
+			'settings.privacy.header' => 'Privacy',
+			'settings.privacy.app_lock.title' => 'App lock',
+			'settings.privacy.app_lock.subtitle' => 'Require biometrics or a passcode to open the app',
+			'settings.privacy.screenshot.title' => 'Block screenshots',
+			'settings.privacy.screenshot.subtitle' => 'Blocks screenshots and screen recording, and hides the app in recents',
+			'settings.notification.header' => 'Notifications',
+			'settings.notification.enable.title' => 'Daily reminder',
+			'settings.notification.enable.subtitle' => 'Reminds you to log today\'s expenses',
+			'settings.notification.schedule.title' => 'Reminder schedule',
+			'settings.notification.schedule.subtitle' => 'Set reminder time and days',
+			'settings.notification.schedule.not_set' => 'Not set',
+			'settings.notification.days.every_day' => 'Every day',
+			'settings.notification.days.none' => 'No days',
+			'settings.notification.days.separator' => ', ',
+			'settings.notification.days.note' => 'Reminders only run on selected days.',
+			'settings.notification.days.sat' => 'Sat',
+			'settings.notification.days.sun' => 'Sun',
+			'settings.notification.days.mon' => 'Mon',
+			'settings.notification.days.tue' => 'Tue',
+			'settings.notification.days.wed' => 'Wed',
+			'settings.notification.days.thu' => 'Thu',
+			'settings.notification.days.fri' => 'Fri',
+			'settings.data.header' => 'Your data',
+			'settings.data.backup.title' => 'Backup',
+			'settings.data.backup.subtitle' => 'A file on your device or on your own Drive',
+			'settings.data.clear.title' => 'Delete all data',
+			'settings.data.clear.subtitle' => 'Gone for good - no undo',
+			'settings.about.header' => 'About',
+			'settings.about.name' => 'Surra',
+			'settings.about.version' => ({required Object version}) => 'Version ${version} · works offline',
+			'settings.about.offline_note' => 'No account, no sign-in. Everything stays on your device.',
 			'setup.customize.title' => 'Customize',
 			'setup.customize.description' => 'Language, theme, currency and lock. You can change them later.',
 			'setup.categories.title' => 'Categories',
