@@ -500,14 +500,38 @@ class Translations$settings$about$en {
 	/// en: 'About'
 	String get header => 'About';
 
-	/// en: 'Surra'
-	String get name => 'Surra';
+	/// en: 'About Surrah'
+	String get title => 'About Surrah';
+
+	/// en: 'Surrah'
+	String get name => 'Surrah';
+
+	/// en: 'Every pound in its place'
+	String get tagline => 'Every pound in its place';
 
 	/// en: 'Version $version · works offline'
 	String version({required Object version}) => 'Version ${version} · works offline';
 
+	/// en: 'Surrah keeps your spending in one place: log every transaction, sort it into categories, and see your report at the end of the month. No account, no sign-in, and everything stays on your device.'
+	String get description => 'Surrah keeps your spending in one place: log every transaction, sort it into categories, and see your report at the end of the month. No account, no sign-in, and everything stays on your device.';
+
 	/// en: 'No account, no sign-in. Everything stays on your device.'
 	String get offline_note => 'No account, no sign-in. Everything stays on your device.';
+
+	/// en: 'Made by Hany Hagar · Version $version'
+	String made_by({required Object version}) => 'Made by Hany Hagar · Version ${version}';
+
+	/// en: 'Share and rate'
+	String get share_header => 'Share and rate';
+
+	late final Translations$settings$about$rate$en rate = Translations$settings$about$rate$en._(_root);
+	late final Translations$settings$about$share$en share = Translations$settings$about$share$en._(_root);
+
+	/// en: 'Legal'
+	String get legal_header => 'Legal';
+
+	late final Translations$settings$about$privacy$en privacy = Translations$settings$about$privacy$en._(_root);
+	late final Translations$settings$about$terms$en terms = Translations$settings$about$terms$en._(_root);
 }
 
 // Path: setup.customize
@@ -715,6 +739,66 @@ class Translations$settings$data$clear$en {
 	String get subtitle => 'Gone for good - no undo';
 }
 
+// Path: settings.about.rate
+class Translations$settings$about$rate$en {
+	Translations$settings$about$rate$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Rate Surrah on Google Play'
+	String get title => 'Rate Surrah on Google Play';
+
+	/// en: 'A rating helps if you like the app'
+	String get subtitle => 'A rating helps if you like the app';
+}
+
+// Path: settings.about.share
+class Translations$settings$about$share$en {
+	Translations$settings$about$share$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Share the app'
+	String get title => 'Share the app';
+
+	/// en: 'Send the link to your friends'
+	String get subtitle => 'Send the link to your friends';
+}
+
+// Path: settings.about.privacy
+class Translations$settings$about$privacy$en {
+	Translations$settings$about$privacy$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Privacy policy'
+	String get title => 'Privacy policy';
+
+	/// en: 'What is kept and how'
+	String get subtitle => 'What is kept and how';
+}
+
+// Path: settings.about.terms
+class Translations$settings$about$terms$en {
+	Translations$settings$about$terms$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Terms of use'
+	String get title => 'Terms of use';
+
+	/// en: 'Rules for using the app'
+	String get subtitle => 'Rules for using the app';
+}
+
 // Path: setup.notification.enable
 class Translations$setup$notification$enable$en {
 	Translations$setup$notification$enable$en._(this._root);
@@ -877,9 +961,23 @@ extension on Translations {
 			'settings.data.clear.title' => 'Delete all data',
 			'settings.data.clear.subtitle' => 'Gone for good - no undo',
 			'settings.about.header' => 'About',
-			'settings.about.name' => 'Surra',
+			'settings.about.title' => 'About Surrah',
+			'settings.about.name' => 'Surrah',
+			'settings.about.tagline' => 'Every pound in its place',
 			'settings.about.version' => ({required Object version}) => 'Version ${version} · works offline',
+			'settings.about.description' => 'Surrah keeps your spending in one place: log every transaction, sort it into categories, and see your report at the end of the month. No account, no sign-in, and everything stays on your device.',
 			'settings.about.offline_note' => 'No account, no sign-in. Everything stays on your device.',
+			'settings.about.made_by' => ({required Object version}) => 'Made by Hany Hagar · Version ${version}',
+			'settings.about.share_header' => 'Share and rate',
+			'settings.about.rate.title' => 'Rate Surrah on Google Play',
+			'settings.about.rate.subtitle' => 'A rating helps if you like the app',
+			'settings.about.share.title' => 'Share the app',
+			'settings.about.share.subtitle' => 'Send the link to your friends',
+			'settings.about.legal_header' => 'Legal',
+			'settings.about.privacy.title' => 'Privacy policy',
+			'settings.about.privacy.subtitle' => 'What is kept and how',
+			'settings.about.terms.title' => 'Terms of use',
+			'settings.about.terms.subtitle' => 'Rules for using the app',
 			'setup.customize.title' => 'Customize',
 			'setup.customize.description' => 'Language, theme, currency and lock. You can change them later.',
 			'setup.categories.title' => 'Categories',

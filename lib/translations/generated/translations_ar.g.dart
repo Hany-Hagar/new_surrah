@@ -343,9 +343,19 @@ class _Translations$settings$about$ar implements Translations$settings$about$en 
 
 	// Translations
 	@override String get header => 'عن التطبيق';
+	@override String get title => 'عن صُرّة';
 	@override String get name => 'صُرّة';
+	@override String get tagline => 'كل جنيه في مكانه';
 	@override String version({required Object version}) => 'الإصدار ${version} · من غير إنترنت';
+	@override String get description => 'صُرّة بيلمّ مصاريفك في مكان واحد: سجّل كل حركة، قسّمها على الفئات، وشوف تقريرك آخر الشهر. مفيش أكونت ومفيش تسجيل دخول، وكل حاجة بتفضل على جهازك.';
 	@override String get offline_note => 'مفيش أكونت ومفيش تسجيل دخول، كل حاجة على الجهاز.';
+	@override String made_by({required Object version}) => 'صُنع بواسطة Hany Hagar · الإصدار ${version}';
+	@override String get share_header => 'شارك وقيّم';
+	@override late final _Translations$settings$about$rate$ar rate = _Translations$settings$about$rate$ar._(_root);
+	@override late final _Translations$settings$about$share$ar share = _Translations$settings$about$share$ar._(_root);
+	@override String get legal_header => 'قانوني';
+	@override late final _Translations$settings$about$privacy$ar privacy = _Translations$settings$about$privacy$ar._(_root);
+	@override late final _Translations$settings$about$terms$ar terms = _Translations$settings$about$terms$ar._(_root);
 }
 
 // Path: setup.customize
@@ -482,6 +492,50 @@ class _Translations$settings$data$clear$ar implements Translations$settings$data
 	// Translations
 	@override String get title => 'مسح كل البيانات';
 	@override String get subtitle => 'بروح خلاص - مفيش رجوع';
+}
+
+// Path: settings.about.rate
+class _Translations$settings$about$rate$ar implements Translations$settings$about$rate$en {
+	_Translations$settings$about$rate$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'قيّم صُرّة على Google Play';
+	@override String get subtitle => 'لو عجبك التطبيق، التقييم بيساعدنا';
+}
+
+// Path: settings.about.share
+class _Translations$settings$about$share$ar implements Translations$settings$about$share$en {
+	_Translations$settings$about$share$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'شارك التطبيق';
+	@override String get subtitle => 'ابعت اللينك لأصحابك';
+}
+
+// Path: settings.about.privacy
+class _Translations$settings$about$privacy$ar implements Translations$settings$about$privacy$en {
+	_Translations$settings$about$privacy$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'سياسة الخصوصية';
+	@override String get subtitle => 'إيه اللي بنحتفظ بيه وإزاي';
+}
+
+// Path: settings.about.terms
+class _Translations$settings$about$terms$ar implements Translations$settings$about$terms$en {
+	_Translations$settings$about$terms$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'شروط الاستخدام';
+	@override String get subtitle => 'قواعد استخدام التطبيق';
 }
 
 // Path: setup.notification.enable
@@ -637,9 +691,23 @@ extension on TranslationsAr {
 			'settings.data.clear.title' => 'مسح كل البيانات',
 			'settings.data.clear.subtitle' => 'بروح خلاص - مفيش رجوع',
 			'settings.about.header' => 'عن التطبيق',
+			'settings.about.title' => 'عن صُرّة',
 			'settings.about.name' => 'صُرّة',
+			'settings.about.tagline' => 'كل جنيه في مكانه',
 			'settings.about.version' => ({required Object version}) => 'الإصدار ${version} · من غير إنترنت',
+			'settings.about.description' => 'صُرّة بيلمّ مصاريفك في مكان واحد: سجّل كل حركة، قسّمها على الفئات، وشوف تقريرك آخر الشهر. مفيش أكونت ومفيش تسجيل دخول، وكل حاجة بتفضل على جهازك.',
 			'settings.about.offline_note' => 'مفيش أكونت ومفيش تسجيل دخول، كل حاجة على الجهاز.',
+			'settings.about.made_by' => ({required Object version}) => 'صُنع بواسطة Hany Hagar · الإصدار ${version}',
+			'settings.about.share_header' => 'شارك وقيّم',
+			'settings.about.rate.title' => 'قيّم صُرّة على Google Play',
+			'settings.about.rate.subtitle' => 'لو عجبك التطبيق، التقييم بيساعدنا',
+			'settings.about.share.title' => 'شارك التطبيق',
+			'settings.about.share.subtitle' => 'ابعت اللينك لأصحابك',
+			'settings.about.legal_header' => 'قانوني',
+			'settings.about.privacy.title' => 'سياسة الخصوصية',
+			'settings.about.privacy.subtitle' => 'إيه اللي بنحتفظ بيه وإزاي',
+			'settings.about.terms.title' => 'شروط الاستخدام',
+			'settings.about.terms.subtitle' => 'قواعد استخدام التطبيق',
 			'setup.customize.title' => 'تخصيص',
 			'setup.customize.description' => 'اللغة، والسمة، والعملة والقفل. يمكنك تغييرها لاحقاً.',
 			'setup.categories.title' => 'الفئات',

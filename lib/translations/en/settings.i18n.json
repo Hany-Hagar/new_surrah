@@ -66,8 +66,30 @@
   },
   "about": {
     "header": "About",
-    "name": "Surra",
+    "title": "About Surrah",
+    "name": "Surrah",
+    "tagline": "Every pound in its place",
     "version": "Version $version · works offline",
-    "offline_note": "No account, no sign-in. Everything stays on your device."
+    "description": "Surrah keeps your spending in one place: log every transaction, sort it into categories, and see your report at the end of the month. No account, no sign-in, and everything stays on your device.",
+    "offline_note": "No account, no sign-in. Everything stays on your device.",
+    "made_by": "Made by Hany Hagar · Version $version",
+    "share_header": "Share and rate",
+    "rate": {
+      "title": "Rate Surrah on Google Play",
+      "subtitle": "A rating helps if you like the app"
+    },
+    "share": {
+      "title": "Share the app",
+      "subtitle": "Send the link to your friends"
+    },
+    "legal_header": "Legal",
+    "privacy": {
+      "title": "Privacy policy",
+      "subtitle": "What is kept and how"
+    },
+    "terms": {
+      "title": "Terms of use",
+      "subtitle": "Rules for using the app"
+    }
   }
 }

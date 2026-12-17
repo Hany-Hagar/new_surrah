@@ -1,9 +1,11 @@
+import '../views/about_view.dart';
 import 'package:flutter/material.dart';
 import '../../../../../const/app_design.dart';
-import '../../../../../core/utils/theme.dart';
 import '../../../../../core/widgets/custom_text.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import '../../../../../core/app_widgets/custom_card.dart';
 import '../../../../../core/app_widgets/custom_item.dart';
+import '../../../../../core/services/version_service.dart';
+import '../../../../../core/services/navigation_service.dart';
 import '../../../../../core/app_widgets/privacy_settings.dart';
 import '../../../../../core/app_widgets/currency_settings.dart';
 import '../../../../../core/app_widgets/appearance_settings.dart';
@@ -31,7 +33,6 @@ class SettingsBody extends StatelessWidget {
           _Data(),
           _AppInfo(),
           _OfflineNote(),
-          SizedBox(height: 1),
         ],
       ),
     );
@@ -72,18 +73,17 @@ class _AppInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t.settings.about;
-    return FutureBuilder<PackageInfo>(
-      future: PackageInfo.fromPlatform(),
-      builder: (context, snap) => CustomItem(
-        title: t.name,
-        showCard: false,
-        header: t.header,
-        subtitle: CustomText(
-          t.version(version: snap.data?.version ?? ''),
-          size: 11,
-          type: AppFont.body,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
+
+    return CustomItem(
+      title: t.name,
+      showCard: false,
+      header: t.header,
+      onTap: () => NavTo.push(context, const AboutView()),
+      subtitle: CustomText(
+        t.version(version: VersionService.version),
+        size: 11,
+        type: AppFont.body,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     );
   }
@@ -94,23 +94,6 @@ class _OfflineNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsetsDirectional.symmetric(
-        vertical: AppDesign.sGapM,
-        horizontal: AppDesign.sCardPad,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.accentSoft(context),
-        borderRadius: BorderRadius.circular(AppDesign.rButton),
-      ),
-      child: CustomText(
-        context.t.settings.about.offline_note,
-        size: 12,
-        type: AppFont.body,
-        weight: FontWeight.w500,
-        color: Theme.of(context).colorScheme.onSurface,
-      ),
-    );
+    return CustomCard(value: context.t.settings.about.offline_note);
   }
 }

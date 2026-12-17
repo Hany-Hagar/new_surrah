@@ -1,7 +1,6 @@
 import '../widgets/settings_body.dart';
 import 'package:flutter/material.dart';
-import '../../../../../const/app_design.dart';
-import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/app_widgets/custom_top.dart';
 import '../../../../../translations/generated/translations.g.dart';
 
 class SettingsView extends StatelessWidget {
@@ -9,31 +8,12 @@ class SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: Column(
         children: [
-          _Header(),
-          Expanded(child: SettingsBody()),
+          CustomTop(context.t.settings.title, showBack: false),
+          const Expanded(child: SettingsBody()),
         ],
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: AppDesign.barPadding(context),
-      child: Center(
-        child: CustomText(
-          context.t.settings.title,
-          size: 20,
-          type: AppFont.head,
-          weight: FontWeight.w700,
-        ),
       ),
     );
   }

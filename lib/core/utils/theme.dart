@@ -1,13 +1,14 @@
-import '../../const/app_design.dart';
 import '../widgets/custom_text.dart';
+import '../../const/app_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+
 class AppColors {
   AppColors._();
 
-  // ── فاتح ──
+  // ── Light ──
   static const bgL = Color(0xFFFBF6EE);
   static const inkL = Color(0xFF191410);
   static const keyL = Color(0xFFF3EADE);
@@ -21,7 +22,7 @@ class AppColors {
   static const onAccentL = Color(0xFFFFF6EF);
   static const accentSoftL = Color(0xFFF6E3D9);
 
-  // ── غامق ──
+  // ── Dark ──
   static const bgD = Color(0xFF17120E);
   static const inkD = Color(0xFFF6EEE4);
   static const keyD = Color(0xFF241C16);
@@ -35,7 +36,7 @@ class AppColors {
   static const onAccentD = Color(0xFF20130C);
   static const accentSoftD = Color(0x29E07C4F);
 
-  // ── حالات ──
+  // ── States ──
   static const down = Color(0xFFE87A63);
   static const amberL = Color(0xFFD4962F);
   static const amberD = Color(0xFFDFA850);
@@ -44,13 +45,15 @@ class AppColors {
       Theme.of(context).brightness == Brightness.light ? amberL : amberD;
 
   static Color accentSoft(BuildContext context) =>
-    Theme.of(context).brightness == Brightness.light ? accentSoftL : accentSoftD;
+      Theme.of(context).brightness == Brightness.light
+          ? accentSoftL
+          : accentSoftD;
 }
 
 class AppTheme {
   AppTheme._();
 
-  // ── مساعد ──
+  // ── Helpers ──
   static OutlineInputBorder _fieldBorder(
     Color color, [
     double width = AppDesign.borderWidth,
@@ -59,7 +62,7 @@ class AppTheme {
     borderRadius: BorderRadius.circular(AppDesign.rButton),
   );
 
-  // ── الثيمات ──
+  // ── Themes ──
   static ThemeData light() => _build(
     ink: AppColors.inkL,
     key: AppColors.keyL,
@@ -88,7 +91,7 @@ class AppTheme {
     statusBarIcons: Brightness.light,
   );
 
-  // ── البناء ──
+  // ── Build ──
   static ThemeData _build({
     required Color ink,
     required Color key,
@@ -124,7 +127,12 @@ class AppTheme {
       scaffoldBackgroundColor: scaffold,
 
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: muted),
+        style: TextButton.styleFrom(
+          foregroundColor: muted,
+          textStyle: TextStyle(
+            fontFamily: AppFont.body.family(),
+          ),
+        ),
       ),
 
       textSelectionTheme: TextSelectionThemeData(
@@ -166,6 +174,23 @@ class AppTheme {
         dayPeriodTextColor: ink,
         dialTextColor: ink,
         entryModeIconColor: muted,
+        helpTextStyle: TextStyle(
+          fontFamily: AppFont.body.family(),
+        ),
+        dayPeriodTextStyle: TextStyle(
+          fontFamily: AppFont.body.family(),
+          fontSize: 14.sp,
+        ),
+        hourMinuteTextStyle: TextStyle(
+          fontFamily: AppFont.figures.family(),
+          fontSize: 42.sp,
+          fontWeight: FontWeight.w600,
+        ),
+        dialTextStyle: TextStyle(
+          fontFamily: AppFont.figures.family(),
+          fontSize: 16.sp,
+          fontWeight: FontWeight.w500,
+        ),
         shape: RoundedRectangleBorder(
           side: BorderSide(color: line),
           borderRadius: BorderRadius.circular(AppDesign.rCard),
@@ -226,7 +251,7 @@ class AppTheme {
         ),
       ),
 
-      // حقول الإدخال (MTextFormField): الألوان هنا، والأبعاد من AppDesign.
+      // ── Input Fields ──
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         isDense: false,
@@ -238,8 +263,13 @@ class AppTheme {
         hintStyle: TextStyle(color: muted),
         labelStyle: TextStyle(color: muted),
         errorBorder: _fieldBorder(AppColors.down),
-        constraints: BoxConstraints(minHeight: AppDesign.hField),
-        focusedBorder: _fieldBorder(accent, AppDesign.borderWidthFocus),
+        constraints: BoxConstraints(
+          minHeight: AppDesign.hField,
+        ),
+        focusedBorder: _fieldBorder(
+          accent,
+          AppDesign.borderWidthFocus,
+        ),
         contentPadding: EdgeInsetsDirectional.symmetric(
           vertical: AppDesign.fieldPadV,
           horizontal: AppDesign.sCardPad,

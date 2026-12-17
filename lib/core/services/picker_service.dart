@@ -1,17 +1,21 @@
-
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../features/settings/models/app_user_pref.dart';
-import '../../features/settings/presentation/manager/settings_cubit.dart';
-import '../../translations/generated/translations.g.dart';
-import '../app_widgets/custom_item.dart';
 import '../enum/week_days.dart';
-import '../extensions/time_extension.dart';
-import '../extensions/week_day_extensions.dart';
 import '../widgets/custom_chip.dart';
 import '../widgets/custom_text.dart';
+
+import 'package:flutter/material.dart';
+
+import '../app_widgets/custom_item.dart';
+import '../extensions/time_extension.dart';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../extensions/week_day_extensions.dart';
+import '../../translations/generated/translations.g.dart';
+import '../../features/settings/models/app_user_pref.dart';
+
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../features/settings/presentation/manager/settings_cubit.dart';
 
 class PickerService {
   static const _defaultTime = TimeOfDay(hour: 9, minute: 0);
@@ -26,10 +30,10 @@ class PickerService {
     return showTimePicker(
       context: context,
       cancelText: t.cancel,
-      confirmText: t.confirm,
-      helpText: title ?? t.title,
       hourLabelText: t.hour,
+      confirmText: t.confirm,
       minuteLabelText: t.minute,
+      helpText: title ?? t.title,
       initialTime: initial ?? _defaultTime,
       initialEntryMode: TimePickerEntryMode.dial,
     );
@@ -37,9 +41,9 @@ class PickerService {
 
   static Future<TimeOfDay?> repeat(
     BuildContext context, {
-    required SettingsCubit cubit,
     String? title,
     TimeOfDay? initial,
+    required SettingsCubit cubit,
   }) {
     return showDialog<TimeOfDay>(
       context: context,
@@ -53,26 +57,10 @@ class PickerService {
 }
 
 class _RepeatDialog extends StatelessWidget {
-  final SettingsCubit cubit;
   final String? title;
   final TimeOfDay initial;
-
-  const _RepeatDialog({
-    required this.cubit,
-    this.title,
-    required this.initial,
-  });
-
-  Future<void> _pickTime(BuildContext context) async {
-    final selected = await PickerService.time(
-      context,
-      initial: initial,
-    );
-
-    if (selected == null || !context.mounted) return;
-
-    Navigator.pop(context, selected);
-  }
+  final SettingsCubit cubit;
+  const _RepeatDialog({this.title, required this.cubit, required this.initial});
 
   @override
   Widget build(BuildContext context) {
@@ -80,11 +68,7 @@ class _RepeatDialog extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return AlertDialog(
-      title: CustomText(
-        title ?? t.title,
-        size: 18,
-        type: AppFont.body,
-      ),
+      title: CustomText(title ?? t.title, size: 18, type: AppFont.body),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,7 +81,13 @@ class _RepeatDialog extends StatelessWidget {
             subtitle: _Subtitle(t.reminderSubtitle),
             child: _TimeSelector(
               time: initial,
-              onTap: () => _pickTime(context),
+              onTap: () async {
+                final time = await PickerService.time(
+                  context,
+                  initial: initial,
+                );
+                if (time != null) cubit.setNotificationTime(time);
+              },
             ),
           ),
           Divider(
@@ -117,10 +107,7 @@ class _RepeatDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: CustomText(
-            t.confirm,
-            type: AppFont.body,
-          ),
+          child: CustomText(t.confirm, type: AppFont.body),
         ),
       ],
     );
@@ -147,10 +134,7 @@ class _TimeSelector extends StatelessWidget {
   final TimeOfDay time;
   final VoidCallback onTap;
 
-  const _TimeSelector({
-    required this.time,
-    required this.onTap,
-  });
+  const _TimeSelector({required this.time, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -163,10 +147,7 @@ class _TimeSelector extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(16.r),
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 12.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -177,17 +158,9 @@ class _TimeSelector extends StatelessWidget {
                 weight: FontWeight.w600,
               ),
               SizedBox(width: 8.w),
-              CustomText(
-                time.meridiem(context),
-                size: 16,
-                type: AppFont.body,
-              ),
+              CustomText(time.meridiem(context), size: 16, type: AppFont.body),
               SizedBox(width: 10.w),
-              Icon(
-                Icons.edit_rounded,
-                size: 18.r,
-                color: scheme.primary,
-              ),
+              Icon(Icons.edit_rounded, size: 18.r, color: scheme.primary),
             ],
           ),
         ),
@@ -199,9 +172,7 @@ class _TimeSelector extends StatelessWidget {
 class _Days extends StatelessWidget {
   final SettingsCubit cubit;
 
-  const _Days({
-    required this.cubit,
-  });
+  const _Days({required this.cubit});
 
   @override
   Widget build(BuildContext context) {

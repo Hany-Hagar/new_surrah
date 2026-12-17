@@ -34,6 +34,7 @@ dependencies:
   flutter_native_splash: ^2.4.6
 
   # ===== Localization & Countries =====
+  intl: ^0.20.3
   slang_flutter: ^4.19.0
   currency_picker: ^2.0.21
 
@@ -51,7 +52,11 @@ dependencies:
 
   # ===== App Info =====
   package_info_plus: ^8.3.0
-  intl: ^0.20.3
+
+  # ===== Links & Sharing =====
+  url_launcher: ^6.3.1
+  share_plus: ^11.0.0
+  in_app_review: ^2.0.10
 
 dev_dependencies:
   # ===== Testing =====
@@ -129,6 +134,3 @@ flutter_native_splash:
     color_dark: "#17120E"
     image: assets/images/splash/native_splash_logo.png
     image_dark: assets/images/splash/native_splash_logo_dark.png
-
-
-
