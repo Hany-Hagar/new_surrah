@@ -481,6 +481,10 @@ class _Translations$settings$data$backup$ar implements Translations$settings$dat
 	// Translations
 	@override String get title => 'نسخة احتياطية';
 	@override String get subtitle => 'ملف على جهازك أو على Drive بتاعك';
+	@override String get description => 'نسخة واحدة فيها كل الحركات والفئات.';
+	@override late final _Translations$settings$data$backup$device$ar device = _Translations$settings$data$backup$device$ar._(_root);
+	@override late final _Translations$settings$data$backup$drive$ar drive = _Translations$settings$data$backup$drive$ar._(_root);
+	@override String get last => 'آخر نسخة';
 }
 
 // Path: settings.data.clear
@@ -492,6 +496,10 @@ class _Translations$settings$data$clear$ar implements Translations$settings$data
 	// Translations
 	@override String get title => 'مسح كل البيانات';
 	@override String get subtitle => 'بروح خلاص - مفيش رجوع';
+	@override String get confirm_title => 'تمسح كل بياناتك؟';
+	@override String get confirm_description => 'هتتمسح كل الحركات والفئات والإعدادات من الجهاز، ومش هتقدر ترجعها. لو عاوز احتفظ بيها، اعمل نسخة احتياطية الأول.';
+	@override String get confirm => 'امسح كل حاجة';
+	@override String get cancel => 'إلغاء';
 }
 
 // Path: settings.about.rate
@@ -576,6 +584,28 @@ class _Translations$setup$notification$days$ar implements Translations$setup$not
 		'خميس',
 		'جمعة',
 	];
+}
+
+// Path: settings.data.backup.device
+class _Translations$settings$data$backup$device$ar implements Translations$settings$data$backup$device$en {
+	_Translations$settings$data$backup$device$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'حفظ على الجهاز';
+	@override String get subtitle => 'ملف بيتحفظ في الموبايل';
+}
+
+// Path: settings.data.backup.drive
+class _Translations$settings$data$backup$drive$ar implements Translations$settings$data$backup$drive$en {
+	_Translations$settings$data$backup$drive$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'حفظ على Google Drive';
+	@override String get subtitle => 'بيفتح اختيار الحساب';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -688,8 +718,18 @@ extension on TranslationsAr {
 			'settings.data.header' => 'بياناتك',
 			'settings.data.backup.title' => 'نسخة احتياطية',
 			'settings.data.backup.subtitle' => 'ملف على جهازك أو على Drive بتاعك',
+			'settings.data.backup.description' => 'نسخة واحدة فيها كل الحركات والفئات.',
+			'settings.data.backup.device.title' => 'حفظ على الجهاز',
+			'settings.data.backup.device.subtitle' => 'ملف بيتحفظ في الموبايل',
+			'settings.data.backup.drive.title' => 'حفظ على Google Drive',
+			'settings.data.backup.drive.subtitle' => 'بيفتح اختيار الحساب',
+			'settings.data.backup.last' => 'آخر نسخة',
 			'settings.data.clear.title' => 'مسح كل البيانات',
 			'settings.data.clear.subtitle' => 'بروح خلاص - مفيش رجوع',
+			'settings.data.clear.confirm_title' => 'تمسح كل بياناتك؟',
+			'settings.data.clear.confirm_description' => 'هتتمسح كل الحركات والفئات والإعدادات من الجهاز، ومش هتقدر ترجعها. لو عاوز احتفظ بيها، اعمل نسخة احتياطية الأول.',
+			'settings.data.clear.confirm' => 'امسح كل حاجة',
+			'settings.data.clear.cancel' => 'إلغاء',
 			'settings.about.header' => 'عن التطبيق',
 			'settings.about.title' => 'عن صُرّة',
 			'settings.about.name' => 'صُرّة',

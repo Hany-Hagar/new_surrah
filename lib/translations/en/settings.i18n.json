@@ -57,11 +57,25 @@
     "header": "Your data",
     "backup": {
       "title": "Backup",
-      "subtitle": "A file on your device or on your own Drive"
+      "subtitle": "A file on your device or on your own Drive",
+      "description": "One file with every transaction and category.",
+      "device": {
+        "title": "Save on this device",
+        "subtitle": "A file saved on the phone"
+      },
+      "drive": {
+        "title": "Save to Google Drive",
+        "subtitle": "Opens the account picker"
+      },
+      "last": "Last backup"
     },
     "clear": {
       "title": "Delete all data",
-      "subtitle": "Gone for good - no undo"
+      "subtitle": "Gone for good - no undo",
+      "confirm_title": "Delete all your data?",
+      "confirm_description": "All transactions, categories and settings will be removed from this device and can't be recovered. Make a backup first if you want to keep them.",
+      "confirm": "Delete everything",
+      "cancel": "Cancel"
     }
   },
   "about": {

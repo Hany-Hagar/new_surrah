@@ -722,6 +722,15 @@ class Translations$settings$data$backup$en {
 
 	/// en: 'A file on your device or on your own Drive'
 	String get subtitle => 'A file on your device or on your own Drive';
+
+	/// en: 'One file with every transaction and category.'
+	String get description => 'One file with every transaction and category.';
+
+	late final Translations$settings$data$backup$device$en device = Translations$settings$data$backup$device$en._(_root);
+	late final Translations$settings$data$backup$drive$en drive = Translations$settings$data$backup$drive$en._(_root);
+
+	/// en: 'Last backup'
+	String get last => 'Last backup';
 }
 
 // Path: settings.data.clear
@@ -737,6 +746,18 @@ class Translations$settings$data$clear$en {
 
 	/// en: 'Gone for good - no undo'
 	String get subtitle => 'Gone for good - no undo';
+
+	/// en: 'Delete all your data?'
+	String get confirm_title => 'Delete all your data?';
+
+	/// en: 'All transactions, categories and settings will be removed from this device and can't be recovered. Make a backup first if you want to keep them.'
+	String get confirm_description => 'All transactions, categories and settings will be removed from this device and can\'t be recovered. Make a backup first if you want to keep them.';
+
+	/// en: 'Delete everything'
+	String get confirm => 'Delete everything';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
 }
 
 // Path: settings.about.rate
@@ -846,6 +867,36 @@ class Translations$setup$notification$days$en {
 		'Thu',
 		'Fri',
 	];
+}
+
+// Path: settings.data.backup.device
+class Translations$settings$data$backup$device$en {
+	Translations$settings$data$backup$device$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Save on this device'
+	String get title => 'Save on this device';
+
+	/// en: 'A file saved on the phone'
+	String get subtitle => 'A file saved on the phone';
+}
+
+// Path: settings.data.backup.drive
+class Translations$settings$data$backup$drive$en {
+	Translations$settings$data$backup$drive$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Save to Google Drive'
+	String get title => 'Save to Google Drive';
+
+	/// en: 'Opens the account picker'
+	String get subtitle => 'Opens the account picker';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -958,8 +1009,18 @@ extension on Translations {
 			'settings.data.header' => 'Your data',
 			'settings.data.backup.title' => 'Backup',
 			'settings.data.backup.subtitle' => 'A file on your device or on your own Drive',
+			'settings.data.backup.description' => 'One file with every transaction and category.',
+			'settings.data.backup.device.title' => 'Save on this device',
+			'settings.data.backup.device.subtitle' => 'A file saved on the phone',
+			'settings.data.backup.drive.title' => 'Save to Google Drive',
+			'settings.data.backup.drive.subtitle' => 'Opens the account picker',
+			'settings.data.backup.last' => 'Last backup',
 			'settings.data.clear.title' => 'Delete all data',
 			'settings.data.clear.subtitle' => 'Gone for good - no undo',
+			'settings.data.clear.confirm_title' => 'Delete all your data?',
+			'settings.data.clear.confirm_description' => 'All transactions, categories and settings will be removed from this device and can\'t be recovered. Make a backup first if you want to keep them.',
+			'settings.data.clear.confirm' => 'Delete everything',
+			'settings.data.clear.cancel' => 'Cancel',
 			'settings.about.header' => 'About',
 			'settings.about.title' => 'About Surrah',
 			'settings.about.name' => 'Surrah',
