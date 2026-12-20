@@ -57,6 +57,9 @@ abstract class AppDesign {
   static double get sSectionTop => 18.h;
 
   // ── Paddings ───────────────────────────────────────
+  static EdgeInsets get screenPadding =>
+      EdgeInsets.symmetric(horizontal: sScreenH, vertical: sGapM);
+
   static EdgeInsetsDirectional barPadding(BuildContext context) =>
       EdgeInsetsDirectional.only(
         start: sScreenH,

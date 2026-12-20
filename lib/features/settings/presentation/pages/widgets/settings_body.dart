@@ -1,13 +1,17 @@
 import '../views/about_view.dart';
 import '../views/backup_view.dart';
+
 import 'package:flutter/material.dart';
+
 import '../../../../../const/app_design.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/app_widgets/custom_card.dart';
 import '../../../../../core/app_widgets/custom_item.dart';
 import '../../../../../core/services/version_service.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../core/services/navigation_service.dart';
 import '../../../../../core/app_widgets/privacy_settings.dart';
 import '../../../../../core/services/bottom_sheet_service.dart';
@@ -22,10 +26,7 @@ class SettingsBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppDesign.sScreenH,
-        vertical: AppDesign.sGapM,
-      ),
+      padding: AppDesign.screenPadding,
       child: Column(
         spacing: AppDesign.sGapM,
         crossAxisAlignment: CrossAxisAlignment.stretch,

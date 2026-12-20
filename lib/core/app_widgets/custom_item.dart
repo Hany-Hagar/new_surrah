@@ -1,23 +1,26 @@
 import '../widgets/custom_text.dart';
 import '../../const/app_design.dart';
+
 import 'package:flutter/material.dart';
+
 import '../widgets/custom_switch.dart';
 import '../widgets/custom_toggle.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomItem extends StatelessWidget {
+  final bool expand;
   final String title;
+  final Widget? child;
   final bool? selected;
   final IconData? icon;
   final double? height;
   final double spacing;
   final String? header;
-  final Widget? child;
+  final bool showCard;
   final Widget? trailing;
   final Widget? subtitle;
   final VoidCallback? onTap;
-  final bool expand;
-  final bool showCard;
   final Color? iconColor;
   final Color? backgroundColor;
 
@@ -194,7 +197,10 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final padding = item.showCard
-        ? EdgeInsetsDirectional.symmetric(horizontal: AppDesign.sScreenH)
+        ? EdgeInsetsDirectional.symmetric(
+            vertical: AppDesign.sScreenH * 0.2,
+            horizontal: AppDesign.sScreenH * 0.6,
+          )
         : EdgeInsetsDirectional.zero;
 
     return Column(
@@ -261,16 +267,14 @@ class _Child extends StatelessWidget {
 }
 
 class _Leading extends StatelessWidget {
-  final IconData icon;
   final Color? color;
-
-  const _Leading({required this.icon, this.color});
+  final IconData icon;
+  const _Leading({this.color, required this.icon});
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final foreground = color ?? scheme.primary;
-
     return Container(
       width: 40.r,
       height: 40.r,

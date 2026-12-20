@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../../const/app_design.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/services/url_service.dart';
@@ -13,10 +14,7 @@ class AboutBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppDesign.sScreenH,
-        vertical: AppDesign.sGapM,
-      ),
+      padding: AppDesign.screenPadding,
       child: Column(
         spacing: AppDesign.sGapM,
         crossAxisAlignment: CrossAxisAlignment.stretch,

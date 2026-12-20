@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../categories/presentation/pages/views/categories_view.dart';
 import '../../manager/layout_cubit.dart';
 import '../../manager/layout_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,7 +21,7 @@ class LayoutBody extends StatelessWidget {
           onPageChanged: cubit.updateCurrentIndex,
           children: const [
             Placeholder(),
-            Placeholder(),
+            CategoriesView(),
             Placeholder(),
             Placeholder(),
             SettingsView(),

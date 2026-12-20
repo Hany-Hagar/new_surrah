@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+
 import '../../../../core/enum/category_type.dart';
 import '../../../../core/services/drift_service.dart';
 
@@ -19,7 +20,13 @@ class CategoryModel {
     required this.colorKey,
   });
 
-  
+  factory CategoryModel.dummy() => const CategoryModel(
+    id: 0,
+    type: CategoryType.expense,
+    name: 'Loading...',
+    iconKey: 'loading',
+    colorKey: 'loading',
+  );
 
   factory CategoryModel.fromRow(Category row) => CategoryModel(
     id: row.id,

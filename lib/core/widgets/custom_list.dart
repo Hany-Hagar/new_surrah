@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:mosaic_grid/mosaic_grid.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomList<T> extends StatelessWidget {
   final double gap;
   final List<T> items;
+  final T? loadingItem;
   final Widget? header;
+  final bool isLoading;
+  final Widget? separator;
+  final int skeletonCount;
   final EdgeInsets padding;
   final List<int> columnSpans;
   final Widget Function(T item) itemBuilder;
@@ -13,7 +18,11 @@ class CustomList<T> extends StatelessWidget {
     super.key,
     this.header,
     this.gap = 16,
+    this.separator,
+    this.loadingItem,
     required this.items,
+    this.isLoading = false,
+    this.skeletonCount = 6,
     required this.columnSpans,
     required this.itemBuilder,
     this.padding = EdgeInsets.zero,
@@ -21,18 +30,32 @@ class CustomList<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MosaicGrid.builder(
-      rowGap: gap,
-      columnGap: gap,
-      header: header,
-      shrinkWrap: true,
-      padding: padding,
-      itemCount: items.length,
-      columns: const MosaicColumns.count(24),
-      columnSpan: (index) => columnSpans[index],
-      physics: const NeverScrollableScrollPhysics(),
-      layout: const MosaicLayout.rows(fit: MosaicRowFit.stretch),
-      itemBuilder: (context, index) => itemBuilder(items[index]),
+    final data = isLoading && loadingItem != null
+        ? List<T>.filled(skeletonCount, loadingItem as T)
+        : items;
+
+    return Skeletonizer(
+      enabled: isLoading,
+      child: MosaicGrid.builder(
+        rowGap: gap,
+        columnGap: gap,
+        header: header,
+        shrinkWrap: true,
+        padding: padding,
+        itemCount: data.length,
+        columns: const MosaicColumns.count(24),
+        columnSpan: (index) => columnSpans[index % columnSpans.length],
+        physics: const NeverScrollableScrollPhysics(),
+        layout: const MosaicLayout.rows(fit: MosaicRowFit.stretch),
+        itemBuilder: (context, index) {
+          final child = itemBuilder(data[index]);
+          if (separator == null || index == data.length - 1) return child;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [child, separator!],
+          );
+        },
+      ),
     );
   }
 }
