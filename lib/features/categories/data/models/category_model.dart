@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-import '../../../../core/enum/category_type.dart';
+import '../../../../core/enum/type.dart';
 import '../../../../core/services/drift_service.dart';
 
 class CategoryModel {
@@ -9,7 +9,7 @@ class CategoryModel {
   final String iconKey;
   final String colorKey;
   final String? systemKey;
-  final CategoryType type;
+  final Type type;
 
   const CategoryModel({
     this.id = 0,
@@ -22,7 +22,7 @@ class CategoryModel {
 
   factory CategoryModel.dummy() => const CategoryModel(
     id: 0,
-    type: CategoryType.expense,
+    type: Type.expense,
     name: 'Loading...',
     iconKey: 'loading',
     colorKey: 'loading',

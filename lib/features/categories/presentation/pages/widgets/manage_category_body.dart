@@ -9,7 +9,7 @@ import '../../../../../const/app_design.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/models/category_icon.dart';
-import '../../../../../core/enum/category_type.dart';
+import '../../../../../core/enum/type.dart';
 import '../../../../../core/app_widgets/custom_item.dart';
 import '../../../../../core/widgets/custom_list.dart';
 import '../../../../../core/enum/category_color.dart';
@@ -94,13 +94,10 @@ class _Type extends StatelessWidget {
     return CustomItem(
       title: "النوع",
       backgroundColor: context.colors.surface,
-      trailing: CustomToggle<CategoryType>(
+      trailing: CustomToggle<Type>(
         onChanged: cubit.changeCategoryType,
         selected: cubit.type,
-        items: const {
-          CategoryType.income: "دخل",
-          CategoryType.expense: "مصروف",
-        },
+        items: const {Type.income: "دخل", Type.expense: "مصروف"},
       ),
     );
   }

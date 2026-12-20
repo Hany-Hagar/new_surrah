@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-import 'package:new_surrah/core/enum/category_type.dart';
+import 'package:new_surrah/core/enum/type.dart';
 
 import '../../features/categories/data/database/categories_table.dart';
 

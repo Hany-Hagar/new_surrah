@@ -65,14 +65,14 @@ class $CategoriesTable extends Categories
     requiredDuringInsert: false,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<CategoryType, int> type =
+  late final GeneratedColumnWithTypeConverter<Type, int> type =
       GeneratedColumn<int>(
         'type',
         aliasedName,
         false,
         type: DriftSqlType.int,
         requiredDuringInsert: true,
-      ).withConverter<CategoryType>($CategoriesTable.$convertertype);
+      ).withConverter<Type>($CategoriesTable.$convertertype);
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -168,8 +168,8 @@ class $CategoriesTable extends Categories
     return $CategoriesTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<CategoryType, int, int> $convertertype =
-      const EnumIndexConverter<CategoryType>(CategoryType.values);
+  static JsonTypeConverter2<Type, int, int> $convertertype =
+      const EnumIndexConverter<Type>(Type.values);
 }
 
 class Category extends DataClass implements Insertable<Category> {
@@ -178,7 +178,7 @@ class Category extends DataClass implements Insertable<Category> {
   final String iconKey;
   final String colorKey;
   final String? systemKey;
-  final CategoryType type;
+  final Type type;
   const Category({
     required this.id,
     this.name,
@@ -255,7 +255,7 @@ class Category extends DataClass implements Insertable<Category> {
     String? iconKey,
     String? colorKey,
     Value<String?> systemKey = const Value.absent(),
-    CategoryType? type,
+    Type? type,
   }) => Category(
     id: id ?? this.id,
     name: name.present ? name.value : this.name,
@@ -308,7 +308,7 @@ class CategoriesCompanion extends UpdateCompanion<Category> {
   final Value<String> iconKey;
   final Value<String> colorKey;
   final Value<String?> systemKey;
-  final Value<CategoryType> type;
+  final Value<Type> type;
   const CategoriesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -323,7 +323,7 @@ class CategoriesCompanion extends UpdateCompanion<Category> {
     required String iconKey,
     required String colorKey,
     this.systemKey = const Value.absent(),
-    required CategoryType type,
+    required Type type,
   }) : iconKey = Value(iconKey),
        colorKey = Value(colorKey),
        type = Value(type);
@@ -351,7 +351,7 @@ class CategoriesCompanion extends UpdateCompanion<Category> {
     Value<String>? iconKey,
     Value<String>? colorKey,
     Value<String?>? systemKey,
-    Value<CategoryType>? type,
+    Value<Type>? type,
   }) {
     return CategoriesCompanion(
       id: id ?? this.id,
@@ -420,7 +420,7 @@ typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
   required String iconKey,
   required String colorKey,
   Value<String?> systemKey,
-  required CategoryType type,
+  required Type type,
 });
 typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
   Value<int> id,
@@ -428,7 +428,7 @@ typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
   Value<String> iconKey,
   Value<String> colorKey,
   Value<String?> systemKey,
-  Value<CategoryType> type,
+  Value<Type> type,
 });
 
 class $$CategoriesTableFilterComposer
@@ -465,7 +465,7 @@ class $$CategoriesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnWithTypeConverterFilters<CategoryType, CategoryType, int> get type =>
+  ColumnWithTypeConverterFilters<Type, Type, int> get type =>
       $composableBuilder(
         column: $table.type,
         builder: (column) => ColumnWithTypeConverterFilters(column),
@@ -536,7 +536,7 @@ class $$CategoriesTableAnnotationComposer
   GeneratedColumn<String> get systemKey =>
       $composableBuilder(column: $table.systemKey, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<CategoryType, int> get type =>
+  GeneratedColumnWithTypeConverter<Type, int> get type =>
       $composableBuilder(column: $table.type, builder: (column) => column);
 }
 
@@ -576,7 +576,7 @@ class $$CategoriesTableTableManager
                 Value<String> iconKey = const Value.absent(),
                 Value<String> colorKey = const Value.absent(),
                 Value<String?> systemKey = const Value.absent(),
-                Value<CategoryType> type = const Value.absent(),
+                Value<Type> type = const Value.absent(),
               }) => CategoriesCompanion(
                 id: id,
                 name: name,
@@ -592,7 +592,7 @@ class $$CategoriesTableTableManager
                 required String iconKey,
                 required String colorKey,
                 Value<String?> systemKey = const Value.absent(),
-                required CategoryType type,
+                required Type type,
               }) => CategoriesCompanion.insert(
                 id: id,
                 name: name,

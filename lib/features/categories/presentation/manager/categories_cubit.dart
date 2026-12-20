@@ -1,9 +1,13 @@
 import 'categories_states.dart';
+
 import 'package:flutter/material.dart';
+
 import '../../data/repo/categories_repo.dart';
 import '../../data/models/category_model.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/enum/category_type.dart';
+
+import '../../../../core/enum/type.dart';
 import '../../../../core/enum/category_color.dart';
 import '../../data/database/categories_icons.dart';
 import '../../data/database/categories_colors.dart';
@@ -52,7 +56,7 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
 
   // Managing category (add, update, delete)
   var id = 0;
-  var type = CategoryType.income;
+  var type = Type.income;
   var name = TextEditingController();
   var formKey = GlobalKey<FormState>();
   var icon = CategoriesIcons.keys.first;
@@ -64,7 +68,7 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
     if (category == null) {
       id = 0;
       name.text = "";
-      type = CategoryType.income;
+      type = Type.income;
       icon = CategoriesIcons.keys.first;
       color = CategoryColors.data.values.first;
       return;
@@ -94,7 +98,7 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
   }
 
   // Change category type
-  void changeCategoryType(CategoryType type) {
+  void changeCategoryType(Type type) {
     this.type = type;
     emit(ChangeCategoryData());
   }
