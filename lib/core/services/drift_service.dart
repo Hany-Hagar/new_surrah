@@ -1,12 +1,12 @@
 import 'package:drift/drift.dart';
-import 'package:drift_flutter/drift_flutter.dart';
 import 'package:new_surrah/core/enum/type.dart';
-
+import 'package:drift_flutter/drift_flutter.dart';
 import '../../features/categories/data/database/categories_table.dart';
+import '../../features/transactions/data/database/transactions_table.dart';
 
 part 'drift_service.g.dart';
 
-@DriftDatabase(tables: [Categories])
+@DriftDatabase(tables: [Categories, Transactions])
 class DriftService extends _$DriftService {
   DriftService() : super(driftDatabase(name: 'app_db'));
 
