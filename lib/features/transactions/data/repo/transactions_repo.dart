@@ -1,5 +1,4 @@
 import 'package:dartz/dartz.dart';
-
 import '../models/trnsactions_model.dart';
 import '../../../../core/failures/failure.dart';
 

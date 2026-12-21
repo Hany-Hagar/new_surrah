@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../../../../const/app_design.dart';
 import '../widgets/categories_body.dart';
+import '../../../../../const/app_design.dart';
 import '../../../../../core/app_widgets/custom_top.dart';
 
 class CategoriesView extends StatelessWidget {
