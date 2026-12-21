@@ -44,4 +44,13 @@ class CategoryModel {
     colorKey: colorKey,
     systemKey: Value(systemKey),
   );
+
+    CategoriesCompanion toUpdate() => CategoriesCompanion(
+    id: Value(id),
+    type: Value(type),
+    iconKey: Value(iconKey),
+    name: Value(name),
+    colorKey: Value(colorKey),
+    systemKey: Value(systemKey),
+  );
 }

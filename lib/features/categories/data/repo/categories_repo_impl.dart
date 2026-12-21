@@ -1,5 +1,7 @@
 import 'categories_repo.dart';
+
 import 'package:dartz/dartz.dart';
+
 import '../models/category_model.dart';
 import '../database/categories_data.dart';
 import '../../../../core/failures/failure.dart';
@@ -11,7 +13,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
   @override
   Stream<List<CategoryModel>> watch() {
-    return data.watchAllCategories();
+    return data.watch();
   }
 
   @override
@@ -29,7 +31,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
   @override
   Future<Either<Failure, void>> add(CategoryModel category) async {
     try {
-      await data.addCategory(category);
+      await data.add(category);
       return const Right(null);
     } catch (e) {
       return Left(DriftFailure.handle(e));
@@ -39,7 +41,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
   @override
   Future<Either<Failure, void>> update(CategoryModel category) async {
     try {
-      await data.editCategory(category);
+      await data.edit(category);
       return const Right(null);
     } catch (e) {
       return Left(DriftFailure.handle(e));
@@ -49,7 +51,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
   @override
   Future<Either<Failure, void>> delete(int id) async {
     try {
-      await data.removeCategory(id);
+      await data.remove(id);
       return const Right(null);
     } catch (e) {
       return Left(DriftFailure.handle(e));
