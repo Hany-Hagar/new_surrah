@@ -30,7 +30,6 @@ class _Categories extends StatelessWidget {
           separator: CustomDivider(),
           loadingItem: CategoryModel.dummy(),
           isLoading: state is CategoriesLoading,
-          columnSpans: List.filled(data.length, 24),
           itemBuilder: (item) => CustomItem(
             showCard: false,
             icon: item.icon,

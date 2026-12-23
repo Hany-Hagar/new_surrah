@@ -17,7 +17,7 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
   List<TransactionModel> transactions = [];
 
   // Watching categories
-  void watchCategories() async {
+  void watchTransactions() async {
     emit(TransactionsLoading());
     repo.watch().listen(
       (data) {
@@ -42,7 +42,12 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
   // Change Type
   void changeType(Type type) {
     this.type = type;
-    category = getIt<CategoriesCubit>().categories.first;
+    var categoriesCubit = getIt<CategoriesCubit>();
+    if (type == Type.income) {
+      category = categoriesCubit.incomeCategories.first;
+    } else {
+      category = categoriesCubit.expenseCategories.first;
+    }
     emit(ChangeTransactionData());
   }
 
@@ -71,7 +76,7 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
       id = 0;
       type = Type.income;
       date = DateTime.now();
-      category = getIt<CategoriesCubit>().categories.first;
+      category = getIt<CategoriesCubit>().incomeCategories.first;
       description.clear();
       amount.clear();
     }
