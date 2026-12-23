@@ -1,3 +1,4 @@
+import '../enum/type.dart';
 import '../enum/category_color.dart';
 import 'package:flutter/material.dart';
 import '../services/service_locator.dart';
@@ -31,8 +32,12 @@ extension CategoriesContext on BuildContext {
   ColorScheme get colors => Theme.of(this).colorScheme;
 }
 
-
 extension CategoryX on String {
   CategoryIcon toIcon() => CategoriesIcons.fromKey(this);
   CategoryColor toColor() => CategoryColors.fromKey(this);
+}
+
+extension CategoryListX on List<CategoryModel> {
+  List<CategoryModel> ofType(Type type) =>
+      where((c) => c.type == type).toList();
 }

@@ -1,7 +1,5 @@
 import 'categories_repo.dart';
-
 import 'package:dartz/dartz.dart';
-
 import '../models/category_model.dart';
 import '../database/categories_data.dart';
 import '../../../../core/failures/failure.dart';

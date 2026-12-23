@@ -23,8 +23,10 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
   void watchCategories() async {
     emit(CategoriesLoading());
     repo.watch().listen(
-      (categories) {
-        this.categories = categories;
+      (data) {
+        categories = data;
+        incomeCategories = data.ofType(Type.income);
+        expenseCategories = data.ofType(Type.expense);
         emit(CategoriesSuccess());
       },
       onError: (error) {
