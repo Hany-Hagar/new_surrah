@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../manager/categories_cubit.dart';
 import '../../manager/categories_states.dart';
-import '../../../../../const/app_design.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../data/models/category_model.dart';
 import '../../../../../core/widgets/custom_list.dart';
+import '../../../../../core/widgets/custom_divider.dart';
 import '../../../../../core/app_widgets/custom_item.dart';
 import '../../../../../core/extensions/category_extensions.dart';
 
@@ -27,7 +27,7 @@ class _Categories extends StatelessWidget {
         final data = context.cubit.categories;
         return CustomList<CategoryModel>(
           items: data,
-          gap: AppDesign.sGapS,
+          separator: CustomDivider(),
           loadingItem: CategoryModel.dummy(),
           isLoading: state is CategoriesLoading,
           columnSpans: List.filled(data.length, 24),

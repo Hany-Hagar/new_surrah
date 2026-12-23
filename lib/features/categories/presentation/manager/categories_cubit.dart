@@ -1,13 +1,9 @@
 import 'categories_states.dart';
-
 import 'package:flutter/material.dart';
-
+import '../../../../core/enum/type.dart';
 import '../../data/repo/categories_repo.dart';
 import '../../data/models/category_model.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/enum/type.dart';
 import '../../../../core/enum/category_color.dart';
 import '../../data/database/categories_icons.dart';
 import '../../data/database/categories_colors.dart';
@@ -20,6 +16,8 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
 
   List<CategoryModel> categories = [];
   List<CategoryModel> selectedDefault = [];
+  List<CategoryModel> incomeCategories = [];
+  List<CategoryModel> expenseCategories = [];
 
   // Watching categories
   void watchCategories() async {

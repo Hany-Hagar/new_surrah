@@ -17,7 +17,7 @@ class CustomList<T> extends StatelessWidget {
   const CustomList({
     super.key,
     this.header,
-    this.gap = 16,
+    this.gap = 0,
     this.separator,
     this.loadingItem,
     required this.items,
@@ -44,9 +44,9 @@ class CustomList<T> extends StatelessWidget {
         padding: padding,
         itemCount: data.length,
         columns: const MosaicColumns.count(24),
-        columnSpan: (index) => columnSpans[index % columnSpans.length],
         physics: const NeverScrollableScrollPhysics(),
         layout: const MosaicLayout.rows(fit: MosaicRowFit.stretch),
+        columnSpan: (index) => columnSpans[index % columnSpans.length],
         itemBuilder: (context, index) {
           final child = itemBuilder(data[index]);
           if (separator == null || index == data.length - 1) return child;

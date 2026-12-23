@@ -1,28 +1,21 @@
 import 'core/utils/theme.dart';
-
 import 'package:flutter/material.dart';
-
 import 'core/utils/my_bloc_observer.dart';
 import 'core/services/version_service.dart';
 import 'core/services/service_locator.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'features/splash/views/splash_view.dart';
-
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
-
 import 'features/layout/manager/layout_cubit.dart';
 import 'translations/generated/translations.g.dart';
 import 'features/settings/models/app_user_pref.dart';
-
 import 'package:native_theme_mode/native_theme_mode.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
 import 'features/settings/presentation/manager/settings_cubit.dart';
 import 'features/categories/presentation/manager/categories_cubit.dart';
+import 'features/transactions/presentation/manager/transactions_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -61,15 +54,15 @@ class MyApp extends StatelessWidget {
               title: 'Surrah App',
               themeMode: state.theme,
               theme: AppTheme.light(),
+              home: const SplashView(),
               darkTheme: AppTheme.dark(),
               locale: Locale(state.lang),
+              supportedLocales: AppLocaleUtils.supportedLocales,
               localizationsDelegates: [
                 GlobalWidgetsLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              supportedLocales: AppLocaleUtils.supportedLocales,
-              home: const SplashView(),
             );
           },
         ),
