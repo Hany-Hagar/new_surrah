@@ -5,6 +5,7 @@ class DefaultCategories {
   const DefaultCategories._();
 
   static const List<CategoryModel> data = [
+    // Expenses
     CategoryModel(
       name: null,
       systemKey: 'food',
@@ -14,52 +15,67 @@ class DefaultCategories {
     ),
     CategoryModel(
       name: null,
+      systemKey: 'transport',
       iconKey: 'car',
       colorKey: 'blue',
-      systemKey: 'transport',
       type: Type.expense,
     ),
     CategoryModel(
       name: null,
-      colorKey: 'mustard',
-      systemKey: 'shopping',
-      iconKey: 'shopping_cart',
+      systemKey: 'bills',
+      iconKey: 'receipt',
+      colorKey: 'mauve',
       type: Type.expense,
     ),
     CategoryModel(
       name: null,
-      colorKey: 'dusty_rose',
-      systemKey: 'entertainment',
-      iconKey: 'game_controller',
-      type: Type.expense,
-    ),
-    CategoryModel(
-      name: null,
-      iconKey: 'house',
       systemKey: 'home',
+      iconKey: 'house',
       colorKey: 'brown',
       type: Type.expense,
     ),
     CategoryModel(
       name: null,
-      iconKey: 'heart',
       systemKey: 'health',
+      iconKey: 'heart',
       colorKey: 'forest_green',
       type: Type.expense,
     ),
     CategoryModel(
       name: null,
-      colorKey: 'mauve',
-      systemKey: 'bills',
-      iconKey: 'receipt',
+      systemKey: 'shopping',
+      iconKey: 'shopping_cart',
+      colorKey: 'mustard',
       type: Type.expense,
     ),
     CategoryModel(
       name: null,
-      colorKey: 'teal',
-      systemKey: 'education',
-      iconKey: 'graduation_cap',
+      systemKey: 'entertainment',
+      iconKey: 'game_controller',
+      colorKey: 'dusty_rose',
       type: Type.expense,
+    ),
+    // Income
+    CategoryModel(
+      name: null,
+      systemKey: 'salary',
+      iconKey: 'money',
+      colorKey: 'forest_green',
+      type: Type.income,
+    ),
+    CategoryModel(
+      name: null,
+      systemKey: 'business',
+      iconKey: 'storefront',
+      colorKey: 'mustard',
+      type: Type.income,
+    ),
+    CategoryModel(
+      name: null,
+      systemKey: 'gift',
+      iconKey: 'gift',
+      colorKey: 'dusty_rose',
+      type: Type.income,
     ),
   ];
 }

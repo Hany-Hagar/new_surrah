@@ -1,17 +1,29 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter/material.dart';
 
-extension TimeOfDayX on TimeOfDay? {
-  DateTime get _date {
-    final time = this ?? const TimeOfDay(hour: 9, minute: 0);
-    return DateTime(2000, 1, 1, time.hour, time.minute);
-  }
+extension LocaleContext on BuildContext {
+  bool get isAr => Localizations.localeOf(this).languageCode == 'ar';
+}
 
-  String clock(BuildContext context) => DateFormat(
-    'h:mm',
-    Localizations.localeOf(context).toString(),
-  ).format(_date);
+extension DateTimeFormatting on DateTime {
+  String clock(BuildContext context) => _format(context, 'h:mm');
 
-  String meridiem(BuildContext context) =>
-      DateFormat('a', Localizations.localeOf(context).toString()).format(_date);
+  String meridiem(BuildContext context) => _format(context, 'a');
+
+  String dayDateTime(BuildContext context) => _format(
+    context,
+    context.isAr ? 'EEEE d MMMM · h:mm a' : 'EEE, d MMM · h:mm a',
+  );
+
+  String _format(BuildContext context, String pattern) =>
+      DateFormat(pattern, context.isAr ? 'ar_EG' : 'en_US').format(this);
+}
+
+extension TimeOfDayFormatting on TimeOfDay? {
+  DateTime get _date =>
+      DateTime(2000, 1, 1, this?.hour ?? 9, this?.minute ?? 0);
+
+  String clock(BuildContext context) => _date.clock(context);
+
+  String meridiem(BuildContext context) => _date.meridiem(context);
 }

@@ -2,12 +2,14 @@
   "categories(map)": {
     "home": "بيت",
     "food": "طعام",
+    "gift": "هدايا",
     "health": "صحة",
     "bills": "فواتير",
+    "salary": "راتب",
     "shopping": "تسوق",
-    "education": "تعليم",
     "transport": "مواصلات",
-    "entertainment": "ترفيه"
+    "entertainment": "ترفيه",
+    "business": "تجارة"
   },
   "iconSections": {
     "home": "بيت",

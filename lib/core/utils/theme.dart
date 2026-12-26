@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class AppColors {
   AppColors._();
 
@@ -37,6 +36,7 @@ class AppColors {
   static const accentSoftD = Color(0x29E07C4F);
 
   // ── States ──
+  static const up = Color(0xFF6FC79B);
   static const down = Color(0xFFE87A63);
   static const amberL = Color(0xFFD4962F);
   static const amberD = Color(0xFFDFA850);
@@ -46,14 +46,17 @@ class AppColors {
 
   static Color accentSoft(BuildContext context) =>
       Theme.of(context).brightness == Brightness.light
-          ? accentSoftL
-          : accentSoftD;
+      ? accentSoftL
+      : accentSoftD;
 }
 
 class AppTheme {
   AppTheme._();
 
   // ── Helpers ──
+  static double get scrollGap => 6.w;
+  static double get scrollWidth => 5.w;
+
   static OutlineInputBorder _fieldBorder(
     Color color, [
     double width = AppDesign.borderWidth,
@@ -113,9 +116,11 @@ class AppTheme {
       secondary: accent,
       onError: onAccent,
       onPrimary: onAccent,
+      onTertiary: onAccent,
       onSecondary: onAccent,
       error: AppColors.down,
       brightness: brightness,
+      tertiary: AppColors.up,
       onSurfaceVariant: muted,
       outlineVariant: keyLine,
     );
@@ -125,26 +130,20 @@ class AppTheme {
       colorScheme: scheme,
       brightness: brightness,
       scaffoldBackgroundColor: scaffold,
-
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: muted,
-          textStyle: TextStyle(
-            fontFamily: AppFont.body.family(),
-          ),
+          textStyle: TextStyle(fontFamily: AppFont.body.family()),
         ),
       ),
-
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: accent,
         selectionHandleColor: accent,
       ),
-
       dividerTheme: DividerThemeData(
         color: line,
         thickness: AppDesign.dividerThickness,
       ),
-
       cardTheme: CardThemeData(
         color: card,
         elevation: AppDesign.elevation,
@@ -153,7 +152,6 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppDesign.rCard),
         ),
       ),
-
       dialogTheme: DialogThemeData(
         backgroundColor: card,
         elevation: AppDesign.elevation,
@@ -163,40 +161,36 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppDesign.rCard),
         ),
       ),
-
       timePickerTheme: TimePickerThemeData(
-        backgroundColor: card,
-        dialBackgroundColor: key,
-        hourMinuteColor: key,
-        dayPeriodColor: key,
-        dialHandColor: accent,
-        hourMinuteTextColor: ink,
-        dayPeriodTextColor: ink,
         dialTextColor: ink,
+        dayPeriodColor: key,
+        hourMinuteColor: key,
+        backgroundColor: card,
+        dialHandColor: accent,
+        dayPeriodTextColor: ink,
+        dialBackgroundColor: key,
+        hourMinuteTextColor: ink,
         entryModeIconColor: muted,
-        helpTextStyle: TextStyle(
-          fontFamily: AppFont.body.family(),
-        ),
+        helpTextStyle: TextStyle(fontFamily: AppFont.body.family()),
         dayPeriodTextStyle: TextStyle(
-          fontFamily: AppFont.body.family(),
           fontSize: 14.sp,
-        ),
-        hourMinuteTextStyle: TextStyle(
-          fontFamily: AppFont.figures.family(),
-          fontSize: 42.sp,
-          fontWeight: FontWeight.w600,
+          fontFamily: AppFont.body.family(),
         ),
         dialTextStyle: TextStyle(
-          fontFamily: AppFont.figures.family(),
           fontSize: 16.sp,
           fontWeight: FontWeight.w500,
+          fontFamily: AppFont.figures.family(),
+        ),
+        hourMinuteTextStyle: TextStyle(
+          fontSize: 42.sp,
+          fontWeight: FontWeight.w600,
+          fontFamily: AppFont.figures.family(),
         ),
         shape: RoundedRectangleBorder(
           side: BorderSide(color: line),
           borderRadius: BorderRadius.circular(AppDesign.rCard),
         ),
       ),
-
       appBarTheme: AppBarTheme(
         foregroundColor: ink,
         backgroundColor: scaffold,
@@ -208,7 +202,6 @@ class AppTheme {
           statusBarIconBrightness: statusBarIcons,
         ),
       ),
-
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: accent,
@@ -220,7 +213,19 @@ class AppTheme {
           ),
         ),
       ),
-
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        iconSize: 26.r,
+        backgroundColor: accent,
+        foregroundColor: onAccent,
+        elevation: AppDesign.elevation,
+        focusElevation: AppDesign.elevation,
+        hoverElevation: AppDesign.elevation,
+        highlightElevation: AppDesign.elevation,
+        sizeConstraints: BoxConstraints.tightFor(width: 56.r, height: 56.r),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDesign.rButton),
+        ),
+      ),
       chipTheme: ChipThemeData(
         backgroundColor: key,
         side: BorderSide(color: keyLine),
@@ -232,7 +237,6 @@ class AppTheme {
           horizontal: AppDesign.chipPadH,
         ),
       ),
-
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: scaffold,
         selectedItemColor: accent,
@@ -250,7 +254,33 @@ class AppTheme {
           fontFamily: AppFont.body.family(),
         ),
       ),
-
+      tabBarTheme: TabBarThemeData(
+        labelColor: ink,
+        dividerColor: line,
+        dividerHeight: 1.h,
+        indicatorColor: accent,
+        unselectedLabelColor: muted,
+        indicatorSize: TabBarIndicatorSize.tab,
+        labelStyle: TextStyle(
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w600,
+          fontFamily: AppFont.body.family(),
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w500,
+          fontFamily: AppFont.body.family(),
+        ),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        mainAxisMargin: 12.h,
+        crossAxisMargin: scrollGap,
+        radius: Radius.circular(scrollWidth / 2),
+        trackColor: WidgetStatePropertyAll(key),
+        thumbColor: WidgetStatePropertyAll(muted),
+        thickness: WidgetStatePropertyAll(scrollWidth),
+        trackBorderColor: const WidgetStatePropertyAll(Colors.transparent),
+      ),
       // ── Input Fields ──
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -263,20 +293,15 @@ class AppTheme {
         hintStyle: TextStyle(color: muted),
         labelStyle: TextStyle(color: muted),
         errorBorder: _fieldBorder(AppColors.down),
-        constraints: BoxConstraints(
-          minHeight: AppDesign.hField,
-        ),
-        focusedBorder: _fieldBorder(
-          accent,
+        constraints: BoxConstraints(minHeight: AppDesign.hField),
+        focusedBorder: _fieldBorder(accent, AppDesign.borderWidthFocus),
+        focusedErrorBorder: _fieldBorder(
+          AppColors.down,
           AppDesign.borderWidthFocus,
         ),
         contentPadding: EdgeInsetsDirectional.symmetric(
           vertical: AppDesign.fieldPadV,
           horizontal: AppDesign.sCardPad,
-        ),
-        focusedErrorBorder: _fieldBorder(
-          AppColors.down,
-          AppDesign.borderWidthFocus,
         ),
       ),
     );

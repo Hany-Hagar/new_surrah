@@ -61,10 +61,12 @@ class Translations$categories$en {
 	Map<String, String> get categories => {
 		'home': 'Home',
 		'food': 'Food',
+		'gift': 'Gifts',
 		'bills': 'Bills',
 		'health': 'Health',
+		'salary': 'Salary',
 		'shopping': 'Shopping',
-		'education': 'Education',
+		'business': 'Business',
 		'transport': 'Transport',
 		'entertainment': 'Entertainment',
 	};
@@ -909,10 +911,12 @@ extension on Translations {
 		return switch (path) {
 			'categories.categories.home' => 'Home',
 			'categories.categories.food' => 'Food',
+			'categories.categories.gift' => 'Gifts',
 			'categories.categories.bills' => 'Bills',
 			'categories.categories.health' => 'Health',
+			'categories.categories.salary' => 'Salary',
 			'categories.categories.shopping' => 'Shopping',
-			'categories.categories.education' => 'Education',
+			'categories.categories.business' => 'Business',
 			'categories.categories.transport' => 'Transport',
 			'categories.categories.entertainment' => 'Entertainment',
 			'categories.iconSections.home' => 'Home',

@@ -1,11 +1,8 @@
 import '../widgets/custom_text.dart';
 import '../../const/app_design.dart';
-
 import 'package:flutter/material.dart';
-
 import '../widgets/custom_switch.dart';
 import '../widgets/custom_toggle.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomItem extends StatelessWidget {
@@ -54,8 +51,8 @@ class CustomItem extends StatelessWidget {
          title: title,
          onTap: onTap,
          selected: selected,
-         subtitle: subtitle == null ? null : _Subtitle(subtitle),
          backgroundColor: backgroundColor,
+         subtitle: subtitle == null ? null : _Subtitle(subtitle),
        );
 
   CustomItem.arrow({
@@ -74,18 +71,18 @@ class CustomItem extends StatelessWidget {
     required String title,
   }) : this(
          key: key,
-         title: title,
          icon: icon,
-         child: child,
+         title: title,
          onTap: onTap,
          header: header,
          height: height,
-         spacing: spacing,
          expand: expand,
+         spacing: spacing,
          showCard: showCard,
          iconColor: iconColor,
          trailing: _Arrow(value),
          subtitle: subtitle == null ? null : _Subtitle(subtitle),
+         child: child,
        );
 
   CustomItem.switcher({
@@ -101,14 +98,14 @@ class CustomItem extends StatelessWidget {
     required ValueChanged<bool> onChanged,
   }) : this(
          key: key,
-         title: title,
          icon: icon,
+         title: title,
          header: header,
          height: height,
          showCard: showCard,
          iconColor: iconColor,
-         trailing: CustomSwitch(value: value, onChanged: onChanged),
          subtitle: subtitle == null ? null : _Subtitle(subtitle),
+         trailing: CustomSwitch(value: value, onChanged: onChanged),
        );
 
   CustomItem.toggle({
@@ -125,8 +122,8 @@ class CustomItem extends StatelessWidget {
     required ValueChanged<dynamic> onChanged,
   }) : this(
          key: key,
-         title: title,
          icon: icon,
+         title: title,
          header: header,
          height: height,
          showCard: showCard,
@@ -166,16 +163,16 @@ class _Card extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return Material(
+      clipBehavior: Clip.antiAlias,
       color: item.showCard
           ? item.backgroundColor ?? scheme.surface
           : Colors.transparent,
       shape: item.showCard
           ? RoundedRectangleBorder(
-              side: BorderSide(color: _borderColor(scheme), width: 1.5),
               borderRadius: BorderRadius.circular(AppDesign.rTile),
+              side: BorderSide(width: 1.5, color: _borderColor(scheme)),
             )
           : null,
-      clipBehavior: Clip.antiAlias,
       child: _Content(item: item),
     );
   }
@@ -205,12 +202,12 @@ class _Content extends StatelessWidget {
 
     return Column(
       spacing: item.spacing.h,
-      mainAxisSize: item.expand ? MainAxisSize.max : MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: item.expand ? MainAxisSize.max : MainAxisSize.min,
       children: [
         _Tile(item: item, padding: padding),
         if (item.child != null)
-          _Child(expand: item.expand, padding: padding, child: item.child!),
+          _Child(padding: padding, expand: item.expand, child: item.child!),
       ],
     );
   }
@@ -225,21 +222,21 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: item.onTap,
+      subtitle: item.subtitle,
+      trailing: item.trailing,
+      contentPadding: padding,
+      horizontalTitleGap: 12.w,
+      minTileHeight: item.height ?? AppDesign.hItem,
+      leading: item.icon == null
+          ? null
+          : _Leading(icon: item.icon!, color: item.iconColor),
       title: CustomText(
         item.title,
         size: 15,
         type: AppFont.body,
         weight: FontWeight.w600,
       ),
-      leading: item.icon == null
-          ? null
-          : _Leading(icon: item.icon!, color: item.iconColor),
-      onTap: item.onTap,
-      subtitle: item.subtitle,
-      trailing: item.trailing,
-      contentPadding: padding,
-      minTileHeight: item.height ?? AppDesign.hItem,
-      horizontalTitleGap: 12.w,
     );
   }
 }
@@ -338,9 +335,9 @@ class _Arrow extends StatelessWidget {
           CustomText(
             value!,
             size: 13,
+            color: color,
             type: AppFont.body,
             weight: FontWeight.w600,
-            color: color,
           ),
         Icon(Icons.chevron_right, size: 20.sp, color: color),
       ],

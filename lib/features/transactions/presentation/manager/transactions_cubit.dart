@@ -4,13 +4,14 @@ import '../../../../core/enum/type.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/repo/transactions_repo.dart';
 import '../../data/models/trnsactions_model.dart';
-import '../../../../core/services/service_locator.dart';
 import '../../../categories/data/models/category_model.dart';
 import '../../../categories/presentation/manager/categories_cubit.dart';
 
 class TransactionsCubit extends Cubit<TransactionsStates> {
   final TransactionsRepo repo;
-  TransactionsCubit({required this.repo}) : super(TransactionsInitial());
+  final CategoriesCubit categoriesCubit;
+  TransactionsCubit({required this.repo, required this.categoriesCubit})
+    : super(TransactionsInitial());
   static TransactionsCubit get(BuildContext context) =>
       BlocProvider.of(context);
 
@@ -37,12 +38,11 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
   var amount = TextEditingController();
   var formKey = GlobalKey<FormState>();
   var description = TextEditingController();
-  CategoryModel category = getIt<CategoriesCubit>().categories.first;
+  CategoryModel category = CategoryModel.dummy();
 
   // Change Type
   void changeType(Type type) {
     this.type = type;
-    var categoriesCubit = getIt<CategoriesCubit>();
     if (type == Type.income) {
       category = categoriesCubit.incomeCategories.first;
     } else {
@@ -76,7 +76,7 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
       id = 0;
       type = Type.income;
       date = DateTime.now();
-      category = getIt<CategoriesCubit>().incomeCategories.first;
+      category = categoriesCubit.incomeCategories.first;
       description.clear();
       amount.clear();
     }
@@ -92,6 +92,30 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
       category: category,
       note: description.text,
       amount: double.tryParse(amount.text) ?? 0.0,
+    );
+  }
+
+  // Add Test Transaction
+  void addTestTransaction() async {
+    emit(ManageTransactionLoading());
+    var transaction = TransactionModel(
+      id: 0,
+      amount: 100.0,
+      type: Type.income,
+      date: DateTime.now(),
+      note: 'Test Transaction',
+      category: CategoryModel(
+        id: 1,
+        type: Type.income,
+        iconKey: 'test_icon',
+        name: 'Test Category',
+        colorKey: 'test_color',
+      ),
+    );
+    var result = await repo.add(transaction);
+    result.fold(
+      (failure) => emit(ManageTransactionFailure(message: failure.message)),
+      (success) => emit(ManageTransactionSuccess()),
     );
   }
 

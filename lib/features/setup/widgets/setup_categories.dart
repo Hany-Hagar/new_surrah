@@ -1,10 +1,10 @@
 import 'setup_page.dart';
 import 'package:flutter/material.dart';
 import '../../../const/app_design.dart';
-import '../../../core/app_widgets/custom_item.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/widgets/custom_list.dart';
 import '../../../core/widgets/custom_button.dart';
+import '../../../core/app_widgets/custom_item.dart';
 import '../../../core/services/navigation_service.dart';
 import '../../../core/extensions/category_extensions.dart';
 import '../../../translations/generated/translations.g.dart';

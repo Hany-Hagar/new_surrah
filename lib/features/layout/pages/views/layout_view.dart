@@ -10,10 +10,7 @@ class LayoutView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: const LayoutBody(),
-      bottomNavigationBar: _Bottom(),
-    );
+    return Scaffold(body: const LayoutBody(), bottomNavigationBar: _Bottom());
   }
 }
 
@@ -27,6 +24,7 @@ class _Bottom extends StatelessWidget {
       builder: (context, state) {
         var cubit = LayoutCubit.get(context);
         return BottomNavigationBar(
+          elevation: 1,
           currentIndex: cubit.currentIndex,
           onTap: (index) => cubit.changeBottomNavBarIndex(index),
           items: [

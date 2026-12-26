@@ -1,6 +1,5 @@
 import 'custom_text.dart';
 import '../utils/validators.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,6 +32,9 @@ class MTextFormField extends StatelessWidget {
 
   // Style
   final bool bordered;
+  final AppFont fontType;
+  final bool dense; // من غير padding ولا ارتفاع أدنى
+  final double? letterSpacing;
 
   // Icons
   final IconData? prefixIcon;
@@ -80,6 +82,9 @@ class MTextFormField extends StatelessWidget {
 
     // Style
     this.bordered = true,
+    this.fontType = AppFont.body,
+    this.dense = false,
+    this.letterSpacing,
 
     // Icons
     this.prefixTap,
@@ -107,7 +112,6 @@ class MTextFormField extends StatelessWidget {
       // Data
       controller: controller,
       initialValue: initialValue,
-
       // Input behavior
       readOnly: readOnly,
       autocorrect: autocorrect,
@@ -116,55 +120,56 @@ class MTextFormField extends StatelessWidget {
       autofillHints: autofillHints,
       textInputAction: textInputAction,
       inputFormatters: inputFormatters,
-
       // Size
       minLines: minLines,
       maxLines: maxLines,
       maxLength: maxLength,
-
       // Text: الخط والحجم بس، واللون والباقي من الثيم (الـ hint بيورث الخط ده)
       textAlign: textAlign ?? TextAlign.start,
       textAlignVertical: TextAlignVertical.center,
       style: TextStyle(
-        fontFamily: family,
         fontSize: fontSize.sp,
         fontWeight: FontWeight.w600,
+        fontFamily: fontType.family(),
+        letterSpacing: letterSpacing?.sp,
       ),
-
       // Events
       onTap: onTap,
       onSaved: onSaved,
       onChanged: onChanged,
       onFieldSubmitted: onFieldSubmitted,
       onTapOutside: (_) => FocusScope.of(context).unfocus(),
-
       // Focus & validation
       focusNode: focusNode,
       validator:
           validator ??
           (value) => Validators.validate(
-            keyboardType: keyboardType,
             value: value,
+            keyboardType: keyboardType,
             confirmPasswordController: passwordController,
           ),
-
       decoration: InputDecoration(
         // من غير حدود وخلفية لما bordered = false (زي رقم الرصيد)
         hintText: hintText,
+        isCollapsed: dense,
         labelText: labelText,
         filled: bordered ? null : false,
         border: bordered ? null : InputBorder.none,
+        contentPadding: dense ? EdgeInsets.zero : null,
+        errorBorder: bordered ? null : InputBorder.none,
         enabledBorder: bordered ? null : InputBorder.none,
         focusedBorder: bordered ? null : InputBorder.none,
+        constraints: dense ? const BoxConstraints() : null,
+        focusedErrorBorder: bordered ? null : InputBorder.none,
         prefixIcon: _icon(prefixIcon, prefixTap, isPrefix: true),
         suffixIcon: _icon(suffixIcon, suffixTap, isPrefix: false),
-        prefixIconConstraints: BoxConstraints(minWidth: 30.w, minHeight: 0),
-        suffixIconConstraints: BoxConstraints(minWidth: 30.w, minHeight: 0),
+        prefixIconConstraints: BoxConstraints(minHeight: 0, minWidth: 30.w),
+        suffixIconConstraints: BoxConstraints(minHeight: 0, minWidth: 30.w),
         errorStyle: TextStyle(
-          fontFamily: family,
           fontSize: 12.sp,
-          fontWeight: FontWeight.w500,
+          fontFamily: family,
           color: scheme.error,
+          fontWeight: FontWeight.w500,
         ),
       ),
     );
@@ -178,8 +183,8 @@ class MTextFormField extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Padding(
         padding: EdgeInsetsDirectional.only(
-          start: isPrefix ? 8.w : 4.w,
           end: isPrefix ? 4.w : 8.w,
+          start: isPrefix ? 8.w : 4.w,
         ),
         child: Icon(icon, size: 22.sp),
       ),

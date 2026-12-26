@@ -13,7 +13,7 @@ import '../../features/transactions/presentation/manager/transactions_cubit.dart
 
 final getIt = GetIt.instance;
 
-void setupServiceLocator() {
+void serviceLocator() {
   // DriftService
   getIt.registerLazySingleton<DriftService>(() => DriftService());
 
@@ -42,7 +42,9 @@ void setupServiceLocator() {
     () => TransactionsRepoImpl(data: getIt<TransactionsData>()),
   );
   getIt.registerLazySingleton<TransactionsCubit>(
-    () =>
-        TransactionsCubit(repo: getIt<TransactionsRepo>())..watchTransactions(),
+    () => TransactionsCubit(
+      repo: getIt<TransactionsRepo>(),
+      categoriesCubit: getIt<CategoriesCubit>(),
+    )..watchTransactions(),
   );
 }

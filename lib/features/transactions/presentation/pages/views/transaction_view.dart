@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-
+import 'manager_transaction_view.dart';
 import '../widgets/transaction_body.dart';
 import '../../../../../const/app_design.dart';
 import '../../../../../core/app_widgets/custom_top.dart';
+import '../../../../../core/widgets/custom_add_button.dart';
+import '../../../../../core/services/navigation_service.dart';
 
 class TransactionView extends StatelessWidget {
   const TransactionView({super.key});
@@ -10,6 +12,9 @@ class TransactionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: CustomAddButton(
+        onPressed: () => NavTo.push(context, ManagerTransactionView()),
+      ),
       body: Column(
         children: [
           CustomTop('Transactions', showBack: false),

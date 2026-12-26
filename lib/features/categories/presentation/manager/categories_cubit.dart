@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'categories_states.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/enum/type.dart';
@@ -27,6 +28,8 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
         categories = data;
         incomeCategories = data.ofType(Type.income);
         expenseCategories = data.ofType(Type.expense);
+        log("Income Length:${incomeCategories.length}");
+        log("Expanse Length:${expenseCategories.length}");
         emit(CategoriesSuccess());
       },
       onError: (error) {

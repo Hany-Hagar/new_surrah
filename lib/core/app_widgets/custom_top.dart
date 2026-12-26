@@ -5,8 +5,15 @@ import 'package:flutter/material.dart';
 class CustomTop extends StatelessWidget {
   final String title;
   final bool showBack;
-
-  const CustomTop(this.title, {super.key, this.showBack = true});
+  final String? subtitle;
+  final MainAxisAlignment alignment;
+  const CustomTop(
+    this.title, {
+    super.key,
+    this.subtitle,
+    this.showBack = true,
+    this.alignment = MainAxisAlignment.center,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,35 +21,79 @@ class CustomTop extends StatelessWidget {
       padding: AppDesign.barPadding(context),
       child: Row(
         children: [
-          if (showBack)
-            GestureDetector(
-              onTap: () => Navigator.maybePop(context),
-              child: const Icon(Icons.arrow_back, size: 20),
+          if (showBack) const _Arrow(),
+          Expanded(
+            child: Row(
+              mainAxisAlignment: alignment,
+              children: [_Body(title: title, subtitle: subtitle)],
             ),
-
-          Expanded(child: _Row(title: title)),
+          ),
         ],
       ),
     );
   }
 }
 
-class _Row extends StatelessWidget {
-  final String title;
-  const _Row({required this.title});
+class _Arrow extends StatelessWidget {
+  const _Arrow();
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return GestureDetector(
+      onTap: () => Navigator.maybePop(context),
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(end: AppDesign.sScreenH),
+        child: const Icon(Icons.arrow_back_ios_new, size: 20),
+      ),
+    );
+  }
+}
+
+class _Body extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  const new({required this.title, this.subtitle});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomText(
-          title,
-          size: 20,
-          type: AppFont.head,
-          weight: FontWeight.w700,
-        ),
+        _Title(title: title),
+        if (subtitle != null) _Subtitle(subtitle: subtitle!),
       ],
+    );
+  }
+}
+
+class _Title extends StatelessWidget {
+  final String title;
+  const _Title({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomText(
+      title,
+      size: 20,
+      type: AppFont.head,
+      weight: FontWeight.w700,
+    );
+  }
+}
+
+class _Subtitle extends StatelessWidget {
+  final String subtitle;
+  const _Subtitle({required this.subtitle});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomText(
+      subtitle,
+      size: 11,
+      type: AppFont.body,
+      weight: FontWeight.w400,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
   }
 }

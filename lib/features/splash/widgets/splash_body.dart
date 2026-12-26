@@ -1,14 +1,9 @@
 import 'dart:math' as math;
-
 import '../../../const/assets.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import '../../../core/widgets/custom_text.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../translations/generated/translations.g.dart';
 
 double _seg(double t, double from, double to, [Curve curve = Curves.easeOut]) =>
@@ -25,14 +20,14 @@ class SplashBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: const Duration(milliseconds: 2000),
         onEnd: onFinished,
+        tween: Tween(end: 1, begin: 0),
+        duration: const Duration(milliseconds: 2000),
         builder: (context, t, _) {
           final reveal = _seg(t, 0.25, 0.70, Curves.easeInOutCubic);
           return Row(
-            textDirection: TextDirection.ltr,
             mainAxisSize: MainAxisSize.min,
+            textDirection: TextDirection.ltr,
             children: [
               Transform.scale(
                 scale:
@@ -43,8 +38,8 @@ class SplashBody extends StatelessWidget {
               SizedBox(width: 17.w * reveal),
               ClipRect(
                 child: Align(
-                  alignment: Alignment.centerLeft,
                   widthFactor: reveal,
+                  alignment: Alignment.centerLeft,
                   child: _TextBlock(t: t),
                 ),
               ),

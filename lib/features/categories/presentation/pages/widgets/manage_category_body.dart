@@ -1,25 +1,19 @@
 import 'custom_selectable.dart';
-
 import 'package:flutter/material.dart';
-
+import '../../../../../core/enum/type.dart';
 import '../../manager/categories_cubit.dart';
 import '../../manager/categories_states.dart';
 import '../../../../../const/app_design.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../data/models/category_icon.dart';
-import '../../../../../core/enum/type.dart';
-import '../../../../../core/app_widgets/custom_item.dart';
 import '../../../../../core/widgets/custom_list.dart';
 import '../../../../../core/enum/category_color.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../data/database/categories_icons.dart';
 import '../../../data/database/categories_colors.dart';
 import '../../../../../core/widgets/custom_toggle.dart';
-
+import '../../../../../core/app_widgets/custom_item.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../../core/extensions/category_extensions.dart';
 import '../../../../../core/widgets/custom_text_form_field.dart';
 
@@ -95,8 +89,8 @@ class _Type extends StatelessWidget {
       title: "النوع",
       backgroundColor: context.colors.surface,
       trailing: CustomToggle<Type>(
-        onChanged: cubit.changeCategoryType,
         selected: cubit.type,
+        onChanged: cubit.changeCategoryType,
         items: const {Type.income: "دخل", Type.expense: "مصروف"},
       ),
     );
@@ -114,16 +108,16 @@ class _Icons extends StatelessWidget {
     final color = cubit.color.adaptive(context);
 
     return CustomItem(
-      title: "الأيقونة",
       expand: true,
+      title: "الأيقونة",
       child: Scrollbar(
-        controller: cubit.iconsController,
         thumbVisibility: true,
         radius: Radius.circular(8.r),
+        controller: cubit.iconsController,
         child: ListView.separated(
+          itemCount: _sections.length,
           controller: cubit.iconsController,
           separatorBuilder: (_, _) => const Divider(),
-          itemCount: _sections.length,
           itemBuilder: (context, index) {
             final icons = _sections[index];
             return CustomList<CategoryIcon>(
@@ -157,8 +151,8 @@ class _Colors extends StatelessWidget {
       title: "اللون",
       child: CustomList<CategoryColor>(
         gap: 0,
-        padding: EdgeInsets.zero,
         items: _colors,
+        padding: EdgeInsets.zero,
         columnSpans: List.filled(_colors.length, 3),
         itemBuilder: (color) => CustomSelectable(
           color: color.adaptive(context),

@@ -2,10 +2,12 @@
   "categories(map)": {
     "home": "Home",
     "food": "Food",
+    "gift": "Gifts",
     "bills": "Bills",
     "health": "Health",
+    "salary": "Salary",
     "shopping": "Shopping",
-    "education": "Education",
+    "business": "Business",
     "transport": "Transport",
     "entertainment": "Entertainment"
   },

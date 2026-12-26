@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-
 import '../services/service_locator.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../features/settings/presentation/manager/settings_cubit.dart';
 
 enum AppFont {
-  head(ar: 'NotoNaskh', en: 'Fraunces'),
-  body(ar: 'IBMPlexArabic', en: 'Inter'),
+  head(en: 'Fraunces', ar: 'NotoNaskh'),
+  body(en: 'Inter', ar: 'IBMPlexArabic'),
   figures(ar: 'Fraunces', en: 'Fraunces');
 
   const AppFont({required this.ar, required this.en});

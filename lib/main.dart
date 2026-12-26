@@ -26,7 +26,7 @@ Future<void> main() async {
   HydratedBloc.storage = await HydratedStorage.build(
     storageDirectory: HydratedStorageDirectory(dir.path),
   );
-  setupServiceLocator();
+  serviceLocator();
   await VersionService.init();
   runApp(TranslationProvider(child: const MyApp()));
 }
@@ -40,7 +40,10 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => getIt<SettingsCubit>()),
         BlocProvider(create: (context) => getIt<LayoutCubit>()),
-        BlocProvider(create: (context) => getIt<CategoriesCubit>()),
+        BlocProvider(
+          lazy: false,
+          create: (context) => getIt<CategoriesCubit>(),
+        ),
         BlocProvider(create: (context) => getIt<TransactionsCubit>()),
       ],
       child: BlocBuilder<SettingsCubit, AppUserPref>(

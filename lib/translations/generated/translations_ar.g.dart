@@ -58,12 +58,14 @@ class _Translations$categories$ar implements Translations$categories$en {
 	@override Map<String, String> get categories => {
 		'home': 'بيت',
 		'food': 'طعام',
+		'gift': 'هدايا',
 		'health': 'صحة',
 		'bills': 'فواتير',
+		'salary': 'راتب',
 		'shopping': 'تسوق',
-		'education': 'تعليم',
 		'transport': 'مواصلات',
 		'entertainment': 'ترفيه',
+		'business': 'تجارة',
 	};
 	@override late final _Translations$categories$iconSections$ar iconSections = _Translations$categories$iconSections$ar._(_root);
 }
@@ -618,12 +620,14 @@ extension on TranslationsAr {
 		return switch (path) {
 			'categories.categories.home' => 'بيت',
 			'categories.categories.food' => 'طعام',
+			'categories.categories.gift' => 'هدايا',
 			'categories.categories.health' => 'صحة',
 			'categories.categories.bills' => 'فواتير',
+			'categories.categories.salary' => 'راتب',
 			'categories.categories.shopping' => 'تسوق',
-			'categories.categories.education' => 'تعليم',
 			'categories.categories.transport' => 'مواصلات',
 			'categories.categories.entertainment' => 'ترفيه',
+			'categories.categories.business' => 'تجارة',
 			'categories.iconSections.home' => 'بيت',
 			'categories.iconSections.income' => 'دخل',
 			'categories.iconSections.shopping' => 'تسوق',

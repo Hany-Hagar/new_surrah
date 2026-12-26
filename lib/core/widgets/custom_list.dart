@@ -23,8 +23,8 @@ class CustomList<T> extends StatelessWidget {
     required this.items,
     this.isLoading = false,
     this.skeletonCount = 6,
-    this.columnSpans = const [24],
     required this.itemBuilder,
+    this.columnSpans = const [24],
     this.padding = EdgeInsets.zero,
   });
 
