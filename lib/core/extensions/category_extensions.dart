@@ -28,7 +28,7 @@ extension CategoryIconX on CategoryIcon {
 }
 
 extension CategoriesContext on BuildContext {
-  CategoriesCubit get cubit => getIt<CategoriesCubit>();
+  CategoriesCubit get categoriesCubit => getIt<CategoriesCubit>();
   ColorScheme get colors => Theme.of(this).colorScheme;
 }
 

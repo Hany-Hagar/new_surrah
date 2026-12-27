@@ -1,21 +1,21 @@
-import 'custom_selectable.dart';
+import 'category_icons.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/enum/type.dart';
 import '../../manager/categories_cubit.dart';
 import '../../manager/categories_states.dart';
 import '../../../../../const/app_design.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../data/models/category_icon.dart';
 import '../../../../../core/widgets/custom_list.dart';
 import '../../../../../core/enum/category_color.dart';
 import '../../../../../core/widgets/custom_text.dart';
-import '../../../data/database/categories_icons.dart';
 import '../../../data/database/categories_colors.dart';
 import '../../../../../core/widgets/custom_toggle.dart';
 import '../../../../../core/app_widgets/custom_item.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:new_surrah/core/app_widgets/custom_card.dart';
 import '../../../../../core/extensions/category_extensions.dart';
 import '../../../../../core/widgets/custom_text_form_field.dart';
+import '../../../../../translations/generated/translations.g.dart';
 
 class ManageCategoryBody extends StatelessWidget {
   const ManageCategoryBody({super.key});
@@ -24,7 +24,7 @@ class ManageCategoryBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CategoriesCubit, CategoriesStates>(
       builder: (context, state) => Form(
-        key: context.cubit.formKey,
+        key: context.categoriesCubit.formKey,
         child: Column(
           spacing: AppDesign.sGapS,
           children: [
@@ -45,13 +45,14 @@ class _Preview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.cubit;
+    final cubit = context.categoriesCubit;
     return CustomItem(
+      showIconCard: true,
       title: cubit.name.text,
       icon: cubit.icon.toIcon().icon,
       iconColor: cubit.color.adaptive(context),
       subtitle: CustomText(
-        "هكذا هتظهر في الفئات",
+        context.t.categories.manageCategory.previewHint,
         size: 11,
         type: AppFont.body,
         weight: FontWeight.w500,
@@ -66,14 +67,12 @@ class _Name extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.cubit;
-    return CustomItem(
-      spacing: 8,
-      title: "الاسم",
+    return CustomCard(
+      title: context.t.categories.manageCategory.name,
       child: MTextFormField(
-        controller: cubit.name,
-        hintText: "أدخل اسم الفئة",
-        onChanged: cubit.changeCategoryName,
+        controller: context.categoriesCubit.name,
+        onChanged: context.categoriesCubit.changeCategoryName,
+        hintText: context.t.categories.manageCategory.nameHint,
       ),
     );
   }
@@ -84,14 +83,15 @@ class _Type extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.cubit;
+    final cubit = context.categoriesCubit;
+    final strings = context.t.categories.manageCategory;
     return CustomItem(
-      title: "النوع",
+      title: strings.type,
       backgroundColor: context.colors.surface,
       trailing: CustomToggle<Type>(
         selected: cubit.type,
         onChanged: cubit.changeCategoryType,
-        items: const {Type.income: "دخل", Type.expense: "مصروف"},
+        items: {Type.income: strings.income, Type.expense: strings.expense},
       ),
     );
   }
@@ -100,40 +100,12 @@ class _Type extends StatelessWidget {
 class _Icons extends StatelessWidget {
   const _Icons();
 
-  static final _sections = CategoriesIcons.sections.values.toList();
-
   @override
   Widget build(BuildContext context) {
-    final cubit = context.cubit;
-    final color = cubit.color.adaptive(context);
-
-    return CustomItem(
-      expand: true,
-      title: "الأيقونة",
-      child: Scrollbar(
-        thumbVisibility: true,
-        radius: Radius.circular(8.r),
-        controller: cubit.iconsController,
-        child: ListView.separated(
-          itemCount: _sections.length,
-          controller: cubit.iconsController,
-          separatorBuilder: (_, _) => const Divider(),
-          itemBuilder: (context, index) {
-            final icons = _sections[index];
-            return CustomList<CategoryIcon>(
-              gap: 0,
-              items: icons,
-              columnSpans: List.filled(icons.length, 3),
-              itemBuilder: (icon) => CustomSelectable(
-                color: color,
-                icon: icon.icon,
-                isSelected: cubit.icon == icon.key,
-                onTap: () => cubit.changeCategoryIcon(icon.key),
-              ),
-            );
-          },
-        ),
-      ),
+    return CustomCard(
+      title: context.t.categories.manageCategory.icon,
+      scrollController: PrimaryScrollController.of(context),
+      child: const PrimaryScrollController.none(child: CategoryIcons()),
     );
   }
 }
@@ -145,19 +117,57 @@ class _Colors extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.cubit;
+    final cubit = context.categoriesCubit;
 
-    return CustomItem(
-      title: "اللون",
+    return CustomCard(
+      title: context.t.categories.manageCategory.color,
       child: CustomList<CategoryColor>(
         gap: 0,
         items: _colors,
         padding: EdgeInsets.zero,
         columnSpans: List.filled(_colors.length, 3),
-        itemBuilder: (color) => CustomSelectable(
+        itemBuilder: (color) => _ColorDot(
           color: color.adaptive(context),
           isSelected: cubit.color == color,
           onTap: () => cubit.changeCategoryColor(color),
+        ),
+      ),
+    );
+  }
+}
+
+class _ColorDot extends StatelessWidget {
+  final Color color;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _ColorDot({
+    required this.color,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: AnimatedContainer(
+          width: 36.r,
+          height: 36.r,
+          padding: EdgeInsets.all(4.r),
+          duration: const Duration(milliseconds: 250),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              width: 2,
+              color: color.withValues(alpha: isSelected ? 1 : 0),
+            ),
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
         ),
       ),
     );

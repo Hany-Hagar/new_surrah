@@ -1,16 +1,4 @@
 {
-  "categories(map)": {
-    "home": "بيت",
-    "food": "طعام",
-    "gift": "هدايا",
-    "health": "صحة",
-    "bills": "فواتير",
-    "salary": "راتب",
-    "shopping": "تسوق",
-    "transport": "مواصلات",
-    "entertainment": "ترفيه",
-    "business": "تجارة"
-  },
   "iconSections": {
     "home": "بيت",
     "income": "دخل",
@@ -20,5 +8,34 @@
     "healthFitness": "صحة ولياقة",
     "billsServices": "فواتير وخدمات",
     "entertainmentLearning": "ترفيه وتعلّم"
+  },
+  "title": "الفئات",
+  "manageCategory": {
+    "save": "حفظ",
+    "name": "الاسم",
+    "type": "النوع",
+    "income": "دخل",
+    "color": "اللون",
+    "update": "تحديث",
+    "expense": "مصروف",
+    "icon": "الأيقونة",
+    "newTitle": "فئة جديدة",
+    "editTitle": "تعديل الفئة",
+    "nameHint": "أدخل اسم الفئة",
+    "saved": "تم حفظ الفئة بنجاح",
+    "previewHint": "هكذا هتظهر في الفئات",
+    "subtitle": "سمّها واختار شكلها ولونها"
+  },
+  "categories(map)": {
+    "home": "بيت",
+    "food": "طعام",
+    "gift": "هدايا",
+    "health": "صحة",
+    "salary": "راتب",
+    "bills": "فواتير",
+    "shopping": "تسوق",
+    "business": "تجارة",
+    "transport": "مواصلات",
+    "entertainment": "ترفيه"
   }
 }

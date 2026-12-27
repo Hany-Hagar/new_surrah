@@ -58,6 +58,8 @@ class Translations$categories$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+	late final Translations$categories$iconSections$en iconSections = Translations$categories$iconSections$en._(_root);
+	late final Translations$categories$manageCategory$en manageCategory = Translations$categories$manageCategory$en._(_root);
 	Map<String, String> get categories => {
 		'home': 'Home',
 		'food': 'Food',
@@ -70,7 +72,9 @@ class Translations$categories$en {
 		'transport': 'Transport',
 		'entertainment': 'Entertainment',
 	};
-	late final Translations$categories$iconSections$en iconSections = Translations$categories$iconSections$en._(_root);
+
+	/// en: 'Categories'
+	String get title => 'Categories';
 }
 
 // Path: core
@@ -218,6 +222,57 @@ class Translations$categories$iconSections$en {
 
 	/// en: 'Entertainment & Learning'
 	String get entertainmentLearning => 'Entertainment & Learning';
+}
+
+// Path: categories.manageCategory
+class Translations$categories$manageCategory$en {
+	Translations$categories$manageCategory$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'Type'
+	String get type => 'Type';
+
+	/// en: 'Icon'
+	String get icon => 'Icon';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Color'
+	String get color => 'Color';
+
+	/// en: 'Income'
+	String get income => 'Income';
+
+	/// en: 'Update'
+	String get update => 'Update';
+
+	/// en: 'Expense'
+	String get expense => 'Expense';
+
+	/// en: 'New category'
+	String get newTitle => 'New category';
+
+	/// en: 'Edit category'
+	String get editTitle => 'Edit category';
+
+	/// en: 'Enter category name'
+	String get nameHint => 'Enter category name';
+
+	/// en: 'Category saved successfully'
+	String get saved => 'Category saved successfully';
+
+	/// en: 'Name it and pick its icon and color'
+	String get subtitle => 'Name it and pick its icon and color';
+
+	/// en: 'This is how it'll appear in categories'
+	String get previewHint => 'This is how it\'ll appear in categories';
 }
 
 // Path: core.timePicker
@@ -909,6 +964,28 @@ class Translations$settings$data$backup$drive$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'categories.iconSections.home' => 'Home',
+			'categories.iconSections.income' => 'Income',
+			'categories.iconSections.shopping' => 'Shopping',
+			'categories.iconSections.transport' => 'Transport',
+			'categories.iconSections.foodDrink' => 'Food & Drink',
+			'categories.iconSections.healthFitness' => 'Health & Fitness',
+			'categories.iconSections.billsServices' => 'Bills & Services',
+			'categories.iconSections.entertainmentLearning' => 'Entertainment & Learning',
+			'categories.manageCategory.name' => 'Name',
+			'categories.manageCategory.type' => 'Type',
+			'categories.manageCategory.icon' => 'Icon',
+			'categories.manageCategory.save' => 'Save',
+			'categories.manageCategory.color' => 'Color',
+			'categories.manageCategory.income' => 'Income',
+			'categories.manageCategory.update' => 'Update',
+			'categories.manageCategory.expense' => 'Expense',
+			'categories.manageCategory.newTitle' => 'New category',
+			'categories.manageCategory.editTitle' => 'Edit category',
+			'categories.manageCategory.nameHint' => 'Enter category name',
+			'categories.manageCategory.saved' => 'Category saved successfully',
+			'categories.manageCategory.subtitle' => 'Name it and pick its icon and color',
+			'categories.manageCategory.previewHint' => 'This is how it\'ll appear in categories',
 			'categories.categories.home' => 'Home',
 			'categories.categories.food' => 'Food',
 			'categories.categories.gift' => 'Gifts',
@@ -919,14 +996,7 @@ extension on Translations {
 			'categories.categories.business' => 'Business',
 			'categories.categories.transport' => 'Transport',
 			'categories.categories.entertainment' => 'Entertainment',
-			'categories.iconSections.home' => 'Home',
-			'categories.iconSections.income' => 'Income',
-			'categories.iconSections.shopping' => 'Shopping',
-			'categories.iconSections.transport' => 'Transport',
-			'categories.iconSections.foodDrink' => 'Food & Drink',
-			'categories.iconSections.healthFitness' => 'Health & Fitness',
-			'categories.iconSections.billsServices' => 'Bills & Services',
-			'categories.iconSections.entertainmentLearning' => 'Entertainment & Learning',
+			'categories.title' => 'Categories',
 			'core.brand' => 'Surrah',
 			'core.skip' => 'Skip',
 			'core.next' => 'Next',

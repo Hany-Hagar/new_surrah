@@ -1,4 +1,3 @@
-import '../utils/theme.dart';
 import '../../const/app_design.dart';
 import '../widgets/custom_text.dart';
 import 'package:flutter/material.dart';
@@ -10,11 +9,11 @@ class CustomCard extends StatelessWidget {
   final String? value;
   final double? radius;
   final double? elevation;
-  final Color? borderColor;
-  final Color? backgroundColor;
   final Clip? clipBehavior;
+  final Color? backgroundColor;
   final bool semanticContainer;
   final EdgeInsetsGeometry? padding;
+  final ScrollController? scrollController;
 
   const CustomCard({
     super.key,
@@ -24,16 +23,16 @@ class CustomCard extends StatelessWidget {
     this.radius,
     this.padding,
     this.elevation,
-    this.borderColor,
     this.clipBehavior,
     this.backgroundColor,
     this.semanticContainer = true,
+    this.scrollController,
   });
 
   EdgeInsetsGeometry get _defaultPadding => EdgeInsetsDirectional.symmetric(
     vertical: AppDesign.sGapM,
     horizontal: AppDesign.sCardPad,
-  );
+  ).copyWith(end: scrollController != null ? 0 : AppDesign.sCardPad);
 
   @override
   Widget build(BuildContext context) {
@@ -42,16 +41,18 @@ class CustomCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       clipBehavior: clipBehavior,
       semanticContainer: semanticContainer,
-      color: backgroundColor ?? AppColors.accentSoft(context),
+      color: backgroundColor ?? Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius ?? AppDesign.rCard),
-        side: borderColor == null
-            ? BorderSide.none
-            : BorderSide(width: 1.5, color: borderColor!),
       ),
       child: Padding(
         padding: padding ?? _defaultPadding,
-        child: _Body(title: title, value: value, child: child),
+        child: _Body(
+          title: title,
+          value: value,
+          scrollController: scrollController,
+          child: child,
+        ),
       ),
     );
   }
@@ -61,19 +62,51 @@ class _Body extends StatelessWidget {
   final String? title;
   final String? value;
   final Widget? child;
-  const _Body({this.title, this.value, this.child});
+  final ScrollController? scrollController;
+
+  const _Body({this.title, this.value, this.child, this.scrollController});
 
   @override
   Widget build(BuildContext context) {
-    final content = child ?? _Value(value: value ?? '');
-
+    Widget content = child ?? _Value(value: value ?? '');
+    if (scrollController != null) {
+      content = _Scroll(controller: scrollController!, child: content);
+    }
     if (title == null) return content;
 
     return Column(
       spacing: 8.h,
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_Title(title!), if (child != null || value != null) content],
+      children: [
+        _Title(title!),
+        if (child != null || value != null)
+          if (scrollController != null) Flexible(child: content) else content,
+      ],
+    );
+  }
+}
+
+class _Scroll extends StatelessWidget {
+  final Widget child;
+  final ScrollController controller;
+  const _Scroll({required this.child, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scrollbar(
+      thickness: 4.w,
+      thumbVisibility: true,
+      controller: controller,
+      radius: Radius.circular(4.r),
+      child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+        child: SingleChildScrollView(
+          controller: controller,
+          padding: EdgeInsetsDirectional.only(end: AppDesign.sCardPad),
+          child: child,
+        ),
+      ),
     );
   }
 }

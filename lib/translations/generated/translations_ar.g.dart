@@ -55,19 +55,21 @@ class _Translations$categories$ar implements Translations$categories$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$categories$iconSections$ar iconSections = _Translations$categories$iconSections$ar._(_root);
+	@override String get title => 'الفئات';
+	@override late final _Translations$categories$manageCategory$ar manageCategory = _Translations$categories$manageCategory$ar._(_root);
 	@override Map<String, String> get categories => {
 		'home': 'بيت',
 		'food': 'طعام',
 		'gift': 'هدايا',
 		'health': 'صحة',
-		'bills': 'فواتير',
 		'salary': 'راتب',
+		'bills': 'فواتير',
 		'shopping': 'تسوق',
+		'business': 'تجارة',
 		'transport': 'مواصلات',
 		'entertainment': 'ترفيه',
-		'business': 'تجارة',
 	};
-	@override late final _Translations$categories$iconSections$ar iconSections = _Translations$categories$iconSections$ar._(_root);
 }
 
 // Path: core
@@ -175,6 +177,29 @@ class _Translations$categories$iconSections$ar implements Translations$categorie
 	@override String get healthFitness => 'صحة ولياقة';
 	@override String get billsServices => 'فواتير وخدمات';
 	@override String get entertainmentLearning => 'ترفيه وتعلّم';
+}
+
+// Path: categories.manageCategory
+class _Translations$categories$manageCategory$ar implements Translations$categories$manageCategory$en {
+	_Translations$categories$manageCategory$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get save => 'حفظ';
+	@override String get name => 'الاسم';
+	@override String get type => 'النوع';
+	@override String get income => 'دخل';
+	@override String get color => 'اللون';
+	@override String get update => 'تحديث';
+	@override String get expense => 'مصروف';
+	@override String get icon => 'الأيقونة';
+	@override String get newTitle => 'فئة جديدة';
+	@override String get editTitle => 'تعديل الفئة';
+	@override String get nameHint => 'أدخل اسم الفئة';
+	@override String get saved => 'تم حفظ الفئة بنجاح';
+	@override String get previewHint => 'هكذا هتظهر في الفئات';
+	@override String get subtitle => 'سمّها واختار شكلها ولونها';
 }
 
 // Path: core.timePicker
@@ -618,16 +643,6 @@ class _Translations$settings$data$backup$drive$ar implements Translations$settin
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'categories.categories.home' => 'بيت',
-			'categories.categories.food' => 'طعام',
-			'categories.categories.gift' => 'هدايا',
-			'categories.categories.health' => 'صحة',
-			'categories.categories.bills' => 'فواتير',
-			'categories.categories.salary' => 'راتب',
-			'categories.categories.shopping' => 'تسوق',
-			'categories.categories.transport' => 'مواصلات',
-			'categories.categories.entertainment' => 'ترفيه',
-			'categories.categories.business' => 'تجارة',
 			'categories.iconSections.home' => 'بيت',
 			'categories.iconSections.income' => 'دخل',
 			'categories.iconSections.shopping' => 'تسوق',
@@ -636,6 +651,31 @@ extension on TranslationsAr {
 			'categories.iconSections.healthFitness' => 'صحة ولياقة',
 			'categories.iconSections.billsServices' => 'فواتير وخدمات',
 			'categories.iconSections.entertainmentLearning' => 'ترفيه وتعلّم',
+			'categories.title' => 'الفئات',
+			'categories.manageCategory.save' => 'حفظ',
+			'categories.manageCategory.name' => 'الاسم',
+			'categories.manageCategory.type' => 'النوع',
+			'categories.manageCategory.income' => 'دخل',
+			'categories.manageCategory.color' => 'اللون',
+			'categories.manageCategory.update' => 'تحديث',
+			'categories.manageCategory.expense' => 'مصروف',
+			'categories.manageCategory.icon' => 'الأيقونة',
+			'categories.manageCategory.newTitle' => 'فئة جديدة',
+			'categories.manageCategory.editTitle' => 'تعديل الفئة',
+			'categories.manageCategory.nameHint' => 'أدخل اسم الفئة',
+			'categories.manageCategory.saved' => 'تم حفظ الفئة بنجاح',
+			'categories.manageCategory.previewHint' => 'هكذا هتظهر في الفئات',
+			'categories.manageCategory.subtitle' => 'سمّها واختار شكلها ولونها',
+			'categories.categories.home' => 'بيت',
+			'categories.categories.food' => 'طعام',
+			'categories.categories.gift' => 'هدايا',
+			'categories.categories.health' => 'صحة',
+			'categories.categories.salary' => 'راتب',
+			'categories.categories.bills' => 'فواتير',
+			'categories.categories.shopping' => 'تسوق',
+			'categories.categories.business' => 'تجارة',
+			'categories.categories.transport' => 'مواصلات',
+			'categories.categories.entertainment' => 'ترفيه',
 			'core.brand' => 'صُرَّة',
 			'core.skip' => 'تخطي',
 			'core.next' => 'التالي',

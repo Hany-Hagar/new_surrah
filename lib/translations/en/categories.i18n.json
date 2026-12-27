@@ -1,4 +1,30 @@
 {
+  "iconSections": {
+    "home": "Home",
+    "income": "Income",
+    "shopping": "Shopping",
+    "transport": "Transport",
+    "foodDrink": "Food & Drink",
+    "healthFitness": "Health & Fitness",
+    "billsServices": "Bills & Services",
+    "entertainmentLearning": "Entertainment & Learning"
+  },
+  "manageCategory": {
+    "name": "Name",
+    "type": "Type",
+    "icon": "Icon",
+    "save": "Save",
+    "color": "Color",
+    "income": "Income",
+    "update": "Update",
+    "expense": "Expense",
+    "newTitle": "New category",
+    "editTitle": "Edit category",
+    "nameHint": "Enter category name",
+    "saved": "Category saved successfully",
+    "subtitle": "Name it and pick its icon and color",
+    "previewHint": "This is how it'll appear in categories"
+  },
   "categories(map)": {
     "home": "Home",
     "food": "Food",
@@ -11,14 +37,5 @@
     "transport": "Transport",
     "entertainment": "Entertainment"
   },
-  "iconSections": {
-    "home": "Home",
-    "income": "Income",
-    "shopping": "Shopping",
-    "transport": "Transport",
-    "foodDrink": "Food & Drink",
-    "healthFitness": "Health & Fitness",
-    "billsServices": "Bills & Services",
-    "entertainmentLearning": "Entertainment & Learning"
-  }
+  "title": "Categories"
 }

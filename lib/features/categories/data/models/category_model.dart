@@ -1,5 +1,4 @@
 import 'package:drift/drift.dart';
-
 import '../../../../core/enum/type.dart';
 import '../../../../core/services/drift_service.dart';
 
@@ -32,8 +31,8 @@ class CategoryModel {
     id: row.id,
     type: row.type,
     name: row.name,
-    colorKey: row.colorKey,
     iconKey: row.iconKey,
+    colorKey: row.colorKey,
     systemKey: row.systemKey,
   );
 
@@ -45,11 +44,11 @@ class CategoryModel {
     systemKey: Value(systemKey),
   );
 
-    CategoriesCompanion toUpdate() => CategoriesCompanion(
+  CategoriesCompanion toUpdate() => CategoriesCompanion(
     id: Value(id),
     type: Value(type),
-    iconKey: Value(iconKey),
     name: Value(name),
+    iconKey: Value(iconKey),
     colorKey: Value(colorKey),
     systemKey: Value(systemKey),
   );

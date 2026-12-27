@@ -1,3 +1,4 @@
+import 'custom_icon.dart';
 import '../widgets/custom_text.dart';
 import '../../const/app_design.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,7 @@ class CustomItem extends StatelessWidget {
   final double spacing;
   final String? header;
   final bool showCard;
+  final bool showIconCard;
   final Widget? trailing;
   final Widget? subtitle;
   final VoidCallback? onTap;
@@ -35,6 +37,7 @@ class CustomItem extends StatelessWidget {
     this.iconColor,
     this.expand = false,
     this.showCard = true,
+    this.showIconCard = false,
     this.backgroundColor,
     required this.title,
   });
@@ -140,14 +143,22 @@ class CustomItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       spacing: AppDesign.sHeaderGap,
-      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       children: [
         if (header != null) _Header(header!),
-        Semantics(
-          selected: selected,
-          child: _Card(item: this),
-        ),
+        if (expand)
+          Expanded(
+            child: Semantics(
+              selected: selected,
+              child: _Card(item: this),
+            ),
+          )
+        else
+          Semantics(
+            selected: selected,
+            child: _Card(item: this),
+          ),
       ],
     );
   }
@@ -228,15 +239,19 @@ class _Tile extends StatelessWidget {
       contentPadding: padding,
       horizontalTitleGap: 12.w,
       minTileHeight: item.height ?? AppDesign.hItem,
-      leading: item.icon == null
-          ? null
-          : _Leading(icon: item.icon!, color: item.iconColor),
       title: CustomText(
         item.title,
         size: 15,
         type: AppFont.body,
         weight: FontWeight.w600,
       ),
+      leading: item.icon == null
+          ? null
+          : CustomIcon(
+              icon: item.icon!,
+              color: item.iconColor,
+              isSelected: item.showIconCard,
+            ),
     );
   }
 }
@@ -260,28 +275,6 @@ class _Child extends StatelessWidget {
     );
 
     return expand ? Expanded(child: content) : content;
-  }
-}
-
-class _Leading extends StatelessWidget {
-  final Color? color;
-  final IconData icon;
-  const _Leading({this.color, required this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final foreground = color ?? scheme.primary;
-    return Container(
-      width: 40.r,
-      height: 40.r,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: foreground.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(AppDesign.rTile),
-      ),
-      child: Icon(icon, size: 23.sp, color: foreground),
-    );
   }
 }
 

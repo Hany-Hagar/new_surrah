@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart';
-
 import '../../manager/categories_cubit.dart';
 import '../../../../../const/app_design.dart';
 import '../../manager/categories_states.dart';
 import '../widgets/manage_category_body.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../data/models/category_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/services/service_locator.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../../core/services/snack_bar_service.dart';
 import '../../../../../core/extensions/category_extensions.dart';
+import '../../../../../translations/generated/translations.g.dart';
 
 class ManageCategoryView extends StatelessWidget {
   final CategoryModel? category;
@@ -30,7 +26,7 @@ class ManageCategoryView extends StatelessWidget {
           if (state is ManageCategorySuccess) {
             SnackBarService.success(
               context: context,
-              message: "تم حفظ الفئة بنجاح",
+              message: context.t.categories.manageCategory.saved,
             );
             Navigator.pop(context);
           } else if (state is ManageCategoryFailure) {
@@ -46,9 +42,9 @@ class ManageCategoryView extends StatelessWidget {
                 spacing: AppDesign.sGapS,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _Title(),
+                  _Title(isEditing: category != null),
                   Expanded(child: ManageCategoryBody()),
-                  _Button(isLoading: false),
+                  _Button(isEditing: category != null),
                 ],
               ),
             ),
@@ -60,23 +56,25 @@ class ManageCategoryView extends StatelessWidget {
 }
 
 class _Title extends StatelessWidget {
-  const _Title();
+  final bool isEditing;
+  const _Title({this.isEditing = false});
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.t.categories.manageCategory;
     return Column(
       spacing: 4.h,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          "فئة جديدة",
-          height: 1,
+          isEditing ? strings.editTitle : strings.newTitle,
           size: 30,
+          height: 1,
           type: AppFont.body,
           weight: FontWeight.w700,
         ),
         CustomText(
-          "سمّها واختار شكلها ولونها",
+          strings.subtitle,
           size: 13.5,
           type: AppFont.body,
           weight: FontWeight.w400,
@@ -88,15 +86,23 @@ class _Title extends StatelessWidget {
 }
 
 class _Button extends StatelessWidget {
-  final bool isLoading;
-  const _Button({required this.isLoading});
+  final bool isEditing;
+  const _Button({this.isEditing = false});
 
   @override
   Widget build(BuildContext context) {
-    return CustomButton(
-      "حفظ",
-      isLoading: isLoading,
-      onPressed: context.cubit.addCategory,
+    return BlocBuilder<CategoriesCubit, CategoriesStates>(
+      builder: (context, state) {
+        var c = context.categoriesCubit;
+        final isLoading = state is ManageCategoryLoading;
+        return CustomButton(
+          isLoading: isLoading,
+          isEditing
+              ? context.t.categories.manageCategory.update
+              : context.t.categories.manageCategory.save,
+          onPressed: isEditing ? c.updateCategory : c.addCategory,
+        );
+      },
     );
   }
 }

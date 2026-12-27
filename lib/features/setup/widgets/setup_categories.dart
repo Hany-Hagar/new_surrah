@@ -34,17 +34,19 @@ class _Categories extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CategoriesCubit, CategoriesStates>(
       builder: (context, state) {
-        final data = DefaultCategories.data + context.cubit.categories;
+        final data =
+            DefaultCategories.data + context.categoriesCubit.categories;
         return CustomList(
           items: data,
           gap: AppDesign.sGapS,
           columnSpans: List.filled(data.length, 12),
           itemBuilder: (item) => CustomItem(
             icon: item.icon,
+            showIconCard: true,
             iconColor: item.color(context),
             title: item.displayName(context),
-            onTap: () => context.cubit.toggleDefault(item),
-            selected: context.cubit.selectedDefault.contains(item),
+            onTap: () => context.categoriesCubit.toggleDefault(item),
+            selected: context.categoriesCubit.selectedDefault.contains(item),
           ),
         );
       },

@@ -12,13 +12,17 @@ class CustomList<T> extends StatelessWidget {
   final int skeletonCount;
   final EdgeInsets padding;
   final List<int> columnSpans;
+  final ScrollPhysics? physics;
+  final ScrollController? controller;
   final Widget Function(T item) itemBuilder;
 
   const CustomList({
     super.key,
     this.header,
+    this.physics,
     this.gap = 0,
     this.separator,
+    this.controller,
     this.loadingItem,
     required this.items,
     this.isLoading = false,
@@ -43,8 +47,9 @@ class CustomList<T> extends StatelessWidget {
         shrinkWrap: true,
         padding: padding,
         itemCount: data.length,
+        scrollController: controller,
         columns: const MosaicColumns.count(24),
-        physics: const NeverScrollableScrollPhysics(),
+        physics: physics ?? const AlwaysScrollableScrollPhysics(),
         layout: const MosaicLayout.rows(fit: MosaicRowFit.stretch),
         columnSpan: (index) => columnSpans[index % columnSpans.length],
         itemBuilder: (context, index) {

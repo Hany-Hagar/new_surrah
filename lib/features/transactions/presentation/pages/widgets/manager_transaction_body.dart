@@ -88,11 +88,6 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-
-    return CustomCard(
-      title: title,
-      borderColor: scheme.outline,
-      backgroundColor: scheme.surface,
-    );
+    return CustomCard(title: title, backgroundColor: scheme.surface);
   }
 }

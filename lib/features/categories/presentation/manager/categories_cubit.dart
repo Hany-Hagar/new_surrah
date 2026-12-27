@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'categories_states.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/enum/type.dart';
@@ -28,8 +27,6 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
         categories = data;
         incomeCategories = data.ofType(Type.income);
         expenseCategories = data.ofType(Type.expense);
-        log("Income Length:${incomeCategories.length}");
-        log("Expanse Length:${expenseCategories.length}");
         emit(CategoriesSuccess());
       },
       onError: (error) {
@@ -63,7 +60,6 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
   var name = TextEditingController();
   var formKey = GlobalKey<FormState>();
   var icon = CategoriesIcons.keys.first;
-  final iconsController = ScrollController();
   var color = CategoryColors.data.values.first;
 
   // Initialization Data
@@ -86,6 +82,7 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
   // Initializing the category
   CategoryModel initCategory() {
     return CategoryModel(
+      id: id,
       type: type,
       iconKey: icon,
       systemKey: null,
@@ -131,6 +128,7 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
 
   // Updating category
   void updateCategory() async {
+    if (!formKey.currentState!.validate()) return;
     emit(ManageCategoryLoading());
     var result = await repo.update(initCategory());
     result.fold(
