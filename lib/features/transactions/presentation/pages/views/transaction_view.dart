@@ -5,6 +5,7 @@ import '../../../../../const/app_design.dart';
 import '../../../../../core/app_widgets/custom_top.dart';
 import '../../../../../core/widgets/custom_add_button.dart';
 import '../../../../../core/services/navigation_service.dart';
+import '../../../../../translations/generated/translations.g.dart';
 
 class TransactionView extends StatelessWidget {
   const TransactionView({super.key});
@@ -17,7 +18,7 @@ class TransactionView extends StatelessWidget {
       ),
       body: Column(
         children: [
-          CustomTop('Transactions', showBack: false),
+          CustomTop(context.t.transactions.title, showBack: false),
           Expanded(
             child: Padding(
               padding: AppDesign.screenPadding,

@@ -1,6 +1,8 @@
+import '../../const/app_design.dart';
 import 'package:flutter/material.dart';
 import 'package:mosaic_grid/mosaic_grid.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomList<T> extends StatelessWidget {
   final double gap;
@@ -11,6 +13,7 @@ class CustomList<T> extends StatelessWidget {
   final Widget? separator;
   final int skeletonCount;
   final EdgeInsets padding;
+  final bool useScrollbar;
   final List<int> columnSpans;
   final ScrollPhysics? physics;
   final ScrollController? controller;
@@ -27,6 +30,7 @@ class CustomList<T> extends StatelessWidget {
     required this.items,
     this.isLoading = false,
     this.skeletonCount = 6,
+    this.useScrollbar = false,
     required this.itemBuilder,
     this.columnSpans = const [24],
     this.padding = EdgeInsets.zero,
@@ -34,30 +38,71 @@ class CustomList<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final data = isLoading && loadingItem != null
-        ? List<T>.filled(skeletonCount, loadingItem as T)
-        : items;
+    final list = _List<T>(list: this);
+    if (!useScrollbar) return list;
+    return _Scroll(physics: physics, controller: controller, child: list);
+  }
+}
+
+class _Scroll extends StatelessWidget {
+  final Widget child;
+  final ScrollPhysics? physics;
+  final ScrollController? controller;
+  const _Scroll({required this.child, this.controller, this.physics});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scrollbar(
+      thickness: 4.w,
+      controller: controller,
+      radius: Radius.circular(4.r),
+      thumbVisibility: controller != null,
+      child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+        child: SingleChildScrollView(
+          physics: physics,
+          controller: controller,
+          padding: EdgeInsetsDirectional.only(end: AppDesign.sCardPad),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _List<T> extends StatelessWidget {
+  final CustomList<T> list;
+  const _List({required this.list});
+
+  @override
+  Widget build(BuildContext context) {
+    final data = list.isLoading && list.loadingItem != null
+        ? List<T>.filled(list.skeletonCount, list.loadingItem as T)
+        : list.items;
 
     return Skeletonizer(
-      enabled: isLoading,
+      enabled: list.isLoading,
       child: MosaicGrid.builder(
-        rowGap: gap,
-        columnGap: gap,
-        header: header,
+        rowGap: list.gap,
         shrinkWrap: true,
-        padding: padding,
+        columnGap: list.gap,
+        header: list.header,
+        padding: list.padding,
         itemCount: data.length,
-        scrollController: controller,
         columns: const MosaicColumns.count(24),
-        physics: physics ?? const AlwaysScrollableScrollPhysics(),
+        scrollController: list.useScrollbar ? null : list.controller,
         layout: const MosaicLayout.rows(fit: MosaicRowFit.stretch),
-        columnSpan: (index) => columnSpans[index % columnSpans.length],
+        columnSpan: (index) =>
+            list.columnSpans[index % list.columnSpans.length],
+        physics: list.useScrollbar
+            ? const NeverScrollableScrollPhysics()
+            : list.physics ?? const AlwaysScrollableScrollPhysics(),
         itemBuilder: (context, index) {
-          final child = itemBuilder(data[index]);
-          if (separator == null || index == data.length - 1) return child;
+          final child = list.itemBuilder(data[index]);
+          if (list.separator == null || index == data.length - 1) return child;
           return Column(
             mainAxisSize: MainAxisSize.min,
-            children: [child, separator!],
+            children: [child, list.separator!],
           );
         },
       ),

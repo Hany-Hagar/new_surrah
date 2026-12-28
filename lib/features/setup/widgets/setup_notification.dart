@@ -7,6 +7,7 @@ import '../../../core/widgets/custom_text.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../settings/models/app_user_pref.dart';
 import '../../../core/app_widgets/custom_item.dart';
+import '../../../core/extensions/time_extension.dart';
 import '../../../core/services/time_picker_service.dart';
 import '../../../core/extensions/week_day_extensions.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,20 +61,20 @@ class _Time extends StatelessWidget {
       builder: (context, clock) {
         var cubit = SettingsCubit.get(context);
         return CustomItem(
+          title: t.title,
           onTap: () {
             TimeService.pick(
               context,
               title: t.title,
             ).then((time) => cubit.setNotificationTime(time));
           },
-          title: t.title,
           trailing: CustomText(
-            height: 2,
             size: 17,
+            height: 2,
             type: AppFont.body,
             weight: FontWeight.w600,
             color: theme.colorScheme.primary,
-            clock?.format(context) ?? "--:--",
+            clock.clock(context),
           ),
         );
       },

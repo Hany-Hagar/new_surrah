@@ -6,7 +6,7 @@ extension LocaleContext on BuildContext {
 }
 
 extension DateTimeFormatting on DateTime {
-  String clock(BuildContext context) => _format(context, 'h:mm');
+  String clock(BuildContext context) => _format(context, 'h:mm a');
 
   String meridiem(BuildContext context) => _format(context, 'a');
 

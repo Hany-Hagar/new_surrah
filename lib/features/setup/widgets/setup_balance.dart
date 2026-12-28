@@ -1,20 +1,16 @@
 import 'setup_page.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
 import '../../../core/utils/validators.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/widgets/custom_text.dart';
 import '../../settings/models/app_user_pref.dart';
+import '../../../core/app_widgets/amount_input.dart';
+import '../../../core/extensions/number_extensions.dart';
 import '../../../core/widgets/custom_text_form_field.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../translations/generated/translations.g.dart';
 import '../../settings/presentation/manager/settings_cubit.dart';
+import '../../../core/extensions/localized_number_formatter.dart';
 
 class SetupBalance extends StatelessWidget {
   const SetupBalance({super.key});
@@ -22,10 +18,11 @@ class SetupBalance extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t.setup.balance;
+
     return SetupPage(
       title: t.title,
       description: t.description,
-      children: const [_Balance()],
+      children: const [_Balance(), AmountInput()],
     );
   }
 }
@@ -58,16 +55,14 @@ class _Balance extends StatelessWidget {
                 hintText: t.hint,
                 textAlign: TextAlign.center,
                 validator: Validators.decimal,
-                initialValue: initial == 0 ? '' : initial.toString(),
+                inputFormatters: [LocalizedNumberFormatter()],
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-                ],
-                onChanged: (v) =>
-                    SettingsCubit.get(context)
-                        .setOpeningBalance(double.tryParse(v ?? '') ?? 0),
+                onChanged: (v) {
+                  SettingsCubit.get(context)
+                      .setOpeningBalance((v ?? '').parsedLocalizedNumber ?? 0);
+                },
               ),
             ),
           ),

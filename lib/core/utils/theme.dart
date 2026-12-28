@@ -258,9 +258,13 @@ class AppTheme {
         labelColor: ink,
         dividerColor: line,
         dividerHeight: 1.h,
-        indicatorColor: accent,
         unselectedLabelColor: muted,
+        splashFactory: NoSplash.splashFactory,
         indicatorSize: TabBarIndicatorSize.tab,
+        overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+        indicator: UnderlineTabIndicator(
+          borderSide: BorderSide(width: 2.h, color: accent),
+        ),
         labelStyle: TextStyle(
           fontSize: 14.sp,
           fontWeight: FontWeight.w600,

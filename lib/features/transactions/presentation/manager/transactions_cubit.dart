@@ -33,21 +33,26 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
 
   // Managing category (add, update, delete)
   var id = 0;
-  var type = Type.income;
+  var type = Type.expense;
   var date = DateTime.now();
   var amount = TextEditingController();
   var formKey = GlobalKey<FormState>();
   var description = TextEditingController();
   CategoryModel category = CategoryModel.dummy();
 
+  // First category of a type
+  CategoryModel _firstCategory(Type type) {
+    final categories = type == Type.income
+        ? categoriesCubit.incomeCategories
+        : categoriesCubit.expenseCategories;
+    return categories.firstOrNull ?? CategoryModel.dummy();
+  }
+
   // Change Type
   void changeType(Type type) {
+    if (this.type == type) return;
     this.type = type;
-    if (type == Type.income) {
-      category = categoriesCubit.incomeCategories.first;
-    } else {
-      category = categoriesCubit.expenseCategories.first;
-    }
+    category = _firstCategory(type);
     emit(ChangeTransactionData());
   }
 
@@ -74,9 +79,9 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
       amount.text = transaction.amount.toString();
     } else {
       id = 0;
-      type = Type.income;
+      type = Type.expense;
       date = DateTime.now();
-      category = categoriesCubit.incomeCategories.first;
+      category = _firstCategory(type);
       description.clear();
       amount.clear();
     }

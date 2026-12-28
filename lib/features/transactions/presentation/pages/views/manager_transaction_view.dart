@@ -7,6 +7,7 @@ import '../../../data/models/trnsactions_model.dart';
 import '../../../../../core/app_widgets/custom_top.dart';
 import '../../../../../core/extensions/time_extension.dart';
 import 'package:new_surrah/core/services/service_locator.dart';
+import '../../../../../translations/generated/translations.g.dart';
 
 class ManagerTransactionView extends StatelessWidget {
   final TransactionModel? transaction;
@@ -39,7 +40,8 @@ class _Top extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var title = transaction == null ? 'New Transaction' : 'Edit Transaction';
+    final t = context.t.transactions.manage;
+    final title = transaction == null ? t.newTransaction : t.editTransaction;
     return CustomTop(
       title,
       showBack: true,

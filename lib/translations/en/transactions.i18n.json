@@ -1,0 +1,9 @@
+{
+    "title": "Transactions",
+    "manage": {
+        "newTransaction": "New transaction",
+        "editTransaction": "Edit transaction",
+        "expense": "Expense",
+        "income": "Income"
+    }
+}

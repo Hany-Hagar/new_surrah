@@ -3,6 +3,7 @@
   "skip": "تخطي",
   "next": "التالي",
   "getStarted": "ابدأ",
+  "amountHint": "٠",
   "timePicker": {
     "title": "اختر الوقت",
     "confirm": "تم",

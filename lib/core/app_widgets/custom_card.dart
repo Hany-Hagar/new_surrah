@@ -13,7 +13,6 @@ class CustomCard extends StatelessWidget {
   final Color? backgroundColor;
   final bool semanticContainer;
   final EdgeInsetsGeometry? padding;
-  final ScrollController? scrollController;
 
   const CustomCard({
     super.key,
@@ -26,13 +25,12 @@ class CustomCard extends StatelessWidget {
     this.clipBehavior,
     this.backgroundColor,
     this.semanticContainer = true,
-    this.scrollController,
   });
 
   EdgeInsetsGeometry get _defaultPadding => EdgeInsetsDirectional.symmetric(
     vertical: AppDesign.sGapM,
     horizontal: AppDesign.sCardPad,
-  ).copyWith(end: scrollController != null ? 0 : AppDesign.sCardPad);
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -47,12 +45,7 @@ class CustomCard extends StatelessWidget {
       ),
       child: Padding(
         padding: padding ?? _defaultPadding,
-        child: _Body(
-          title: title,
-          value: value,
-          scrollController: scrollController,
-          child: child,
-        ),
+        child: _Body(title: title, value: value, child: child),
       ),
     );
   }
@@ -62,51 +55,19 @@ class _Body extends StatelessWidget {
   final String? title;
   final String? value;
   final Widget? child;
-  final ScrollController? scrollController;
 
-  const _Body({this.title, this.value, this.child, this.scrollController});
+  const _Body({this.title, this.value, this.child});
 
   @override
   Widget build(BuildContext context) {
-    Widget content = child ?? _Value(value: value ?? '');
-    if (scrollController != null) {
-      content = _Scroll(controller: scrollController!, child: content);
-    }
+    final content = child ?? _Value(value: value ?? '');
     if (title == null) return content;
 
     return Column(
       spacing: 8.h,
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _Title(title!),
-        if (child != null || value != null)
-          if (scrollController != null) Flexible(child: content) else content,
-      ],
-    );
-  }
-}
-
-class _Scroll extends StatelessWidget {
-  final Widget child;
-  final ScrollController controller;
-  const _Scroll({required this.child, required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scrollbar(
-      thickness: 4.w,
-      thumbVisibility: true,
-      controller: controller,
-      radius: Radius.circular(4.r),
-      child: ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
-        child: SingleChildScrollView(
-          controller: controller,
-          padding: EdgeInsetsDirectional.only(end: AppDesign.sCardPad),
-          child: child,
-        ),
-      ),
+      children: [_Title(title!), if (child != null || value != null) content],
     );
   }
 }

@@ -1,0 +1,9 @@
+{
+    "title": "الحركات",
+    "manage": {
+        "newTransaction": "حركة جديدة",
+        "editTransaction": "تعديل الحركة",
+        "expense": "مصروف",
+        "income": "دخل"
+    }
+}

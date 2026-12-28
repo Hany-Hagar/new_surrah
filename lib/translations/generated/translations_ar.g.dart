@@ -46,6 +46,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$settings$ar settings = _Translations$settings$ar._(_root);
 	@override late final _Translations$setup$ar setup = _Translations$setup$ar._(_root);
 	@override late final _Translations$splash$ar splash = _Translations$splash$ar._(_root);
+	@override late final _Translations$transactions$ar transactions = _Translations$transactions$ar._(_root);
 }
 
 // Path: categories
@@ -160,6 +161,17 @@ class _Translations$splash$ar implements Translations$splash$en {
 
 	// Translations
 	@override String get tagline => 'كل جنيه في مكانه';
+}
+
+// Path: transactions
+class _Translations$transactions$ar implements Translations$transactions$en {
+	_Translations$transactions$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الحركات';
+	@override late final _Translations$transactions$manage$ar manage = _Translations$transactions$manage$ar._(_root);
 }
 
 // Path: categories.iconSections
@@ -432,6 +444,19 @@ class _Translations$setup$balance$ar implements Translations$setup$balance$en {
 	@override String get title => 'رصيدك الحالي';
 	@override String get description => 'اكتب معاك كام دلوقتي، وقدر تسيبه فاضي ويبقى صفر.';
 	@override String get hint => '0';
+}
+
+// Path: transactions.manage
+class _Translations$transactions$manage$ar implements Translations$transactions$manage$en {
+	_Translations$transactions$manage$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get newTransaction => 'حركة جديدة';
+	@override String get editTransaction => 'تعديل الحركة';
+	@override String get expense => 'مصروف';
+	@override String get income => 'دخل';
 }
 
 // Path: settings.privacy.app_lock
@@ -814,6 +839,11 @@ extension on TranslationsAr {
 			'setup.balance.description' => 'اكتب معاك كام دلوقتي، وقدر تسيبه فاضي ويبقى صفر.',
 			'setup.balance.hint' => '0',
 			'splash.tagline' => 'كل جنيه في مكانه',
+			'transactions.title' => 'الحركات',
+			'transactions.manage.newTransaction' => 'حركة جديدة',
+			'transactions.manage.editTransaction' => 'تعديل الحركة',
+			'transactions.manage.expense' => 'مصروف',
+			'transactions.manage.income' => 'دخل',
 			_ => null,
 		};
 	}

@@ -20,9 +20,9 @@ class CategoryIcons extends StatelessWidget {
         gap: 0,
         items: data,
         separator: CustomDivider(),
+        physics: AlwaysScrollableScrollPhysics(),
         columnSpans: List.filled(data.length, 24),
         itemBuilder: (item) => _IconsRow(icons: item),
-        physics: const NeverScrollableScrollPhysics(),
       ),
     );
   }

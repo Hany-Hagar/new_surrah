@@ -3,6 +3,7 @@
   "skip": "Skip",
   "next": "Next",
   "getStarted": "Get Started",
+"amountHint": "0",
   "timePicker": {
     "title": "Choose Time",
     "confirm": "Done",

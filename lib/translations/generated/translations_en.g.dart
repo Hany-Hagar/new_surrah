@@ -49,6 +49,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$settings$en settings = Translations$settings$en._(_root);
 	late final Translations$setup$en setup = Translations$setup$en._(_root);
 	late final Translations$splash$en splash = Translations$splash$en._(_root);
+	late final Translations$transactions$en transactions = Translations$transactions$en._(_root);
 }
 
 // Path: categories
@@ -189,6 +190,20 @@ class Translations$splash$en {
 
 	/// en: 'Every pound in its place'
 	String get tagline => 'Every pound in its place';
+}
+
+// Path: transactions
+class Translations$transactions$en {
+	Translations$transactions$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Transactions'
+	String get title => 'Transactions';
+
+	late final Translations$transactions$manage$en manage = Translations$transactions$manage$en._(_root);
 }
 
 // Path: categories.iconSections
@@ -659,6 +674,27 @@ class Translations$setup$balance$en {
 
 	/// en: '0'
 	String get hint => '0';
+}
+
+// Path: transactions.manage
+class Translations$transactions$manage$en {
+	Translations$transactions$manage$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'New transaction'
+	String get newTransaction => 'New transaction';
+
+	/// en: 'Edit transaction'
+	String get editTransaction => 'Edit transaction';
+
+	/// en: 'Expense'
+	String get expense => 'Expense';
+
+	/// en: 'Income'
+	String get income => 'Income';
 }
 
 // Path: settings.privacy.app_lock
@@ -1135,6 +1171,11 @@ extension on Translations {
 			'setup.balance.description' => 'Enter how much you have now, or leave it empty to start at zero.',
 			'setup.balance.hint' => '0',
 			'splash.tagline' => 'Every pound in its place',
+			'transactions.title' => 'Transactions',
+			'transactions.manage.newTransaction' => 'New transaction',
+			'transactions.manage.editTransaction' => 'Edit transaction',
+			'transactions.manage.expense' => 'Expense',
+			'transactions.manage.income' => 'Income',
 			_ => null,
 		};
 	}

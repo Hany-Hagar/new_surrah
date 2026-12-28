@@ -104,8 +104,7 @@ class _Icons extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomCard(
       title: context.t.categories.manageCategory.icon,
-      scrollController: PrimaryScrollController.of(context),
-      child: const PrimaryScrollController.none(child: CategoryIcons()),
+      child: CategoryIcons(),
     );
   }
 }

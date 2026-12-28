@@ -3,6 +3,7 @@ import '../../../../../core/enum/type.dart';
 import '../../manager/transactions_cubit.dart';
 import '../../../../../core/app_widgets/custom_card.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../translations/generated/translations.g.dart';
 
 class ManagerTransactionBody extends StatelessWidget {
   const ManagerTransactionBody({super.key});
@@ -25,20 +26,18 @@ class ManagerTransactionBody extends StatelessWidget {
 class _Type extends StatelessWidget {
   const _Type();
 
-  static const _types = [Type.expense, Type.income];
-
   @override
   Widget build(BuildContext context) {
     final cubit = TransactionsCubit.get(context);
-
+    final t = context.t.transactions.manage;
     return DefaultTabController(
-      length: _types.length,
-      initialIndex: _types.indexOf(cubit.type),
+      length: Type.values.length,
+      initialIndex: cubit.type.index,
       child: TabBar(
-        onTap: (index) => cubit.changeType(_types[index]),
+        onTap: (index) => cubit.changeType(Type.values[index]),
         tabs: [
-          Tab(height: 44.h, text: 'Expense'),
-          Tab(height: 44.h, text: 'Income'),
+          Tab(height: 42.h, text: t.expense),
+          Tab(height: 42.h, text: t.income),
         ],
       ),
     );
