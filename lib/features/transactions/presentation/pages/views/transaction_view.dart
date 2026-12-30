@@ -18,7 +18,7 @@ class TransactionView extends StatelessWidget {
       ),
       body: Column(
         children: [
-          CustomTop(context.t.transactions.title, showBack: false),
+          CustomTop(showBack: false, title: context.t.transactions.title),
           Expanded(
             child: Padding(
               padding: AppDesign.screenPadding,

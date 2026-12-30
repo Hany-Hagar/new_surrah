@@ -44,6 +44,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$categories$en categories = Translations$categories$en._(_root);
 	late final Translations$core$en core = Translations$core$en._(_root);
 	late final Translations$failure$en failure = Translations$failure$en._(_root);
+	late final Translations$home$en home = Translations$home$en._(_root);
 	late final Translations$layout$en layout = Translations$layout$en._(_root);
 	late final Translations$on_boarding$en on_boarding = Translations$on_boarding$en._(_root);
 	late final Translations$settings$en settings = Translations$settings$en._(_root);
@@ -112,6 +113,48 @@ class Translations$failure$en {
 
 	// Translations
 	late final Translations$failure$drift$en drift = Translations$failure$drift$en._(_root);
+}
+
+// Path: home
+class Translations$home$en {
+	Translations$home$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Surrah'
+	String get appName => 'Surrah';
+
+	/// en: 'Current balance'
+	String get currentBalance => 'Current balance';
+
+	/// en: 'EGP'
+	String get currency => 'EGP';
+
+	/// en: 'vs last month'
+	String get vsLastMonth => 'vs last month';
+
+	/// en: 'Income'
+	String get income => 'Income';
+
+	/// en: 'Expenses'
+	String get expense => 'Expenses';
+
+	/// en: 'Expense'
+	String get addExpense => 'Expense';
+
+	/// en: 'Income'
+	String get addIncome => 'Income';
+
+	/// en: 'Recent transactions'
+	String get recentTransactions => 'Recent transactions';
+
+	/// en: 'All'
+	String get viewAll => 'All';
+
+	/// en: 'Everything is saved on your device. The app works offline.'
+	String get offlineNote => 'Everything is saved on your device. The app works offline.';
 }
 
 // Path: layout
@@ -1104,6 +1147,17 @@ extension on Translations {
 			'failure.drift.notFound' => 'Data not found',
 			'failure.drift.invalidData' => 'The entered data is not valid',
 			'failure.drift.rollback' => 'Failed to roll back the operation',
+			'home.appName' => 'Surrah',
+			'home.currentBalance' => 'Current balance',
+			'home.currency' => 'EGP',
+			'home.vsLastMonth' => 'vs last month',
+			'home.income' => 'Income',
+			'home.expense' => 'Expenses',
+			'home.addExpense' => 'Expense',
+			'home.addIncome' => 'Income',
+			'home.recentTransactions' => 'Recent transactions',
+			'home.viewAll' => 'All',
+			'home.offlineNote' => 'Everything is saved on your device. The app works offline.',
 			'layout.home' => 'Home',
 			'layout.categories' => 'Categories',
 			'layout.transactions' => 'Transactions',

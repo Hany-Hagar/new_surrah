@@ -11,7 +11,7 @@ class AboutView extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          CustomTop(context.t.settings.about.header),
+          CustomTop(title: context.t.settings.about.header),
           const Expanded(child: AboutBody()),
         ],
       ),

@@ -15,6 +15,9 @@ extension DateTimeFormatting on DateTime {
     context.isAr ? 'EEEE d MMMM · h:mm a' : 'EEE, d MMM · h:mm a',
   );
 
+  String dayMonth(BuildContext context) =>
+      _format(context, context.isAr ? 'EEEE d MMMM' : 'EEE, d MMM');
+
   String _format(BuildContext context, String pattern) =>
       DateFormat(pattern, context.isAr ? 'ar_EG' : 'en_US').format(this);
 }

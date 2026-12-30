@@ -11,7 +11,7 @@ class SettingsView extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          CustomTop(context.t.settings.title, showBack: false),
+          CustomTop(showBack: false, title: context.t.settings.title),
           const Expanded(child: SettingsBody()),
         ],
       ),

@@ -16,7 +16,7 @@ class CategoriesView extends StatelessWidget {
       floatingActionButton: _Floating(),
       body: Column(
         children: [
-          CustomTop(context.t.categories.title, showBack: false),
+          CustomTop(showBack: false, title: context.t.categories.title),
           Expanded(
             child: Padding(
               padding: AppDesign.screenPadding,

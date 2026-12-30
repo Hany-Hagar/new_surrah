@@ -41,6 +41,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$categories$ar categories = _Translations$categories$ar._(_root);
 	@override late final _Translations$core$ar core = _Translations$core$ar._(_root);
 	@override late final _Translations$failure$ar failure = _Translations$failure$ar._(_root);
+	@override late final _Translations$home$ar home = _Translations$home$ar._(_root);
 	@override late final _Translations$layout$ar layout = _Translations$layout$ar._(_root);
 	@override late final _Translations$on_boarding$ar on_boarding = _Translations$on_boarding$ar._(_root);
 	@override late final _Translations$settings$ar settings = _Translations$settings$ar._(_root);
@@ -96,6 +97,26 @@ class _Translations$failure$ar implements Translations$failure$en {
 
 	// Translations
 	@override late final _Translations$failure$drift$ar drift = _Translations$failure$drift$ar._(_root);
+}
+
+// Path: home
+class _Translations$home$ar implements Translations$home$en {
+	_Translations$home$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get appName => 'صُرّة';
+	@override String get currentBalance => 'الرصيد الحالي';
+	@override String get currency => 'ج.م';
+	@override String get vsLastMonth => 'عن الشهر اللي فات';
+	@override String get income => 'الدخل';
+	@override String get expense => 'المصروف';
+	@override String get addExpense => 'مصروف';
+	@override String get addIncome => 'دخل';
+	@override String get recentTransactions => 'آخر الحركات';
+	@override String get viewAll => 'الكل';
+	@override String get offlineNote => 'كل حاجة محفوظة على جهازك — التطبيق شغال من غير إنترنت';
 }
 
 // Path: layout
@@ -750,6 +771,17 @@ extension on TranslationsAr {
 			'failure.drift.notFound' => 'البيانات غير موجودة',
 			'failure.drift.invalidData' => 'البيانات المدخلة غير صالحة',
 			'failure.drift.rollback' => 'تعذر التراجع عن العملية',
+			'home.appName' => 'صُرّة',
+			'home.currentBalance' => 'الرصيد الحالي',
+			'home.currency' => 'ج.م',
+			'home.vsLastMonth' => 'عن الشهر اللي فات',
+			'home.income' => 'الدخل',
+			'home.expense' => 'المصروف',
+			'home.addExpense' => 'مصروف',
+			'home.addIncome' => 'دخل',
+			'home.recentTransactions' => 'آخر الحركات',
+			'home.viewAll' => 'الكل',
+			'home.offlineNote' => 'كل حاجة محفوظة على جهازك — التطبيق شغال من غير إنترنت',
 			'layout.home' => 'الرئيسية',
 			'layout.categories' => 'الفئات',
 			'layout.transactions' => 'الحركات',

@@ -12,7 +12,7 @@ class BackupView extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            CustomTop(context.t.settings.data.backup.title),
+            CustomTop(title: context.t.settings.data.backup.title),
             const Expanded(child: BackupBody()),
           ],
         ),

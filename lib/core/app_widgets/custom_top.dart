@@ -1,18 +1,32 @@
 import '../../const/app_design.dart';
 import '../widgets/custom_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class TopAction {
+  final IconData icon;
+  final VoidCallback onTap;
+  const TopAction({required this.icon, required this.onTap});
+}
 
 class CustomTop extends StatelessWidget {
-  final String title;
-  final bool showBack;
+  final String? title;
+  final Widget? top;
   final String? subtitle;
-  final MainAxisAlignment alignment;
-  const CustomTop(
-    this.title, {
+  final Widget? bottom;
+  final CrossAxisAlignment align;
+  final bool showBack;
+  final List<TopAction> actions;
+
+  const CustomTop({
     super.key,
+    this.title,
+    this.top,
     this.subtitle,
-    this.showBack = true,
-    this.alignment = MainAxisAlignment.center,
+    this.bottom,
+    this.align = CrossAxisAlignment.center,
+    this.showBack = false,
+    this.actions = const [],
   });
 
   @override
@@ -23,12 +37,81 @@ class CustomTop extends StatelessWidget {
         children: [
           if (showBack) const _Arrow(),
           Expanded(
-            child: Row(
-              mainAxisAlignment: alignment,
-              children: [_Body(title: title, subtitle: subtitle)],
+            child: Column(
+              crossAxisAlignment: align,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _Top(title: title, child: top),
+                _Bottom(subtitle: subtitle, child: bottom),
+              ],
             ),
           ),
+          for (final action in actions)
+            Padding(
+              padding: EdgeInsetsDirectional.only(start: 8.w),
+              child: _ActionButton(action),
+            ),
         ],
+      ),
+    );
+  }
+}
+
+class _Top extends StatelessWidget {
+  final String? title;
+  final Widget? child;
+  const _Top({this.title, this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (child != null) return child!;
+    if (title == null) return const SizedBox.shrink();
+
+    return CustomText(
+      title!,
+      size: 20,
+      type: AppFont.head,
+      weight: FontWeight.w700,
+    );
+  }
+}
+
+class _Bottom extends StatelessWidget {
+  final String? subtitle;
+  final Widget? child;
+  const _Bottom({this.subtitle, this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (child != null) return child!;
+    if (subtitle == null) return const SizedBox.shrink();
+
+    return CustomText(
+      subtitle!,
+      size: 10.5,
+      type: AppFont.body,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  final TopAction action;
+  const _ActionButton(this.action);
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: CircleBorder(side: BorderSide(color: scheme.outline)),
+      child: InkWell(
+        onTap: action.onTap,
+        child: SizedBox.square(
+          dimension: 38.r,
+          child: Icon(action.icon, size: 16.r, color: scheme.onSurface),
+        ),
       ),
     );
   }
@@ -45,55 +128,6 @@ class _Arrow extends StatelessWidget {
         padding: EdgeInsetsDirectional.only(end: AppDesign.sScreenH),
         child: const Icon(Icons.arrow_back_ios_new, size: 20),
       ),
-    );
-  }
-}
-
-class _Body extends StatelessWidget {
-  final String title;
-  final String? subtitle;
-  const new({required this.title, this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _Title(title: title),
-        if (subtitle != null) _Subtitle(subtitle: subtitle!),
-      ],
-    );
-  }
-}
-
-class _Title extends StatelessWidget {
-  final String title;
-  const _Title({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomText(
-      title,
-      size: 20,
-      type: AppFont.head,
-      weight: FontWeight.w700,
-    );
-  }
-}
-
-class _Subtitle extends StatelessWidget {
-  final String subtitle;
-  const _Subtitle({required this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomText(
-      subtitle,
-      size: 11,
-      type: AppFont.body,
-      weight: FontWeight.w400,
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
   }
 }

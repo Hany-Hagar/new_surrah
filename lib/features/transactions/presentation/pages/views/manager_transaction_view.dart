@@ -43,9 +43,9 @@ class _Top extends StatelessWidget {
     final t = context.t.transactions.manage;
     final title = transaction == null ? t.newTransaction : t.editTransaction;
     return CustomTop(
-      title,
+      title: title,
       showBack: true,
-      alignment: MainAxisAlignment.start,
+      align: CrossAxisAlignment.start,
       subtitle: DateTime.now().dayDateTime(context),
     );
   }
