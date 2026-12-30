@@ -20,7 +20,7 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
   List<CategoryModel> expenseCategories = [];
 
   // Watching categories
-  void watchCategories() async {
+  void watch() async {
     emit(CategoriesLoading());
     repo.watch().listen(
       (data) {

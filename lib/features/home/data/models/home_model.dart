@@ -14,6 +14,10 @@ class HomeModel {
     this.lastMonthNet,
   });
 
+  // Dummy
+  factory HomeModel.dummy() =>
+      const HomeModel(net: 0, income: 0, expense: 0, lastMonthNet: null);
+
   double get balance => getIt<SettingsCubit>().state.openingBalance + net;
 
   double get monthNet => income - expense;

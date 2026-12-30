@@ -20,7 +20,7 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
   List<TransactionModel> transactions = [];
 
   // Watching categories
-  void watchTransactions() async {
+  void watch() async {
     emit(TransactionsLoading());
     repo.watch().listen(
       (data) {
