@@ -98,6 +98,9 @@ class Translations$core$en {
 	/// en: 'Get Started'
 	String get getStarted => 'Get Started';
 
+	/// en: '0'
+	String get amountHint => '0';
+
 	late final Translations$core$timePicker$en timePicker = Translations$core$timePicker$en._(_root);
 }
 
@@ -695,6 +698,36 @@ class Translations$transactions$manage$en {
 
 	/// en: 'Income'
 	String get income => 'Income';
+
+	/// en: 'Amount'
+	String get amount => 'Amount';
+
+	/// en: 'Category'
+	String get category => 'Category';
+
+	/// en: 'Date'
+	String get date => 'Date';
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Note'
+	String get note => 'Note';
+
+	/// en: 'Optional'
+	String get optional => 'Optional';
+
+	/// en: 'Add a note (optional)'
+	String get noteHint => 'Add a note (optional)';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Enter an amount greater than zero'
+	String get amountRequired => 'Enter an amount greater than zero';
+
+	/// en: 'Choose a category'
+	String get categoryRequired => 'Choose a category';
 }
 
 // Path: settings.privacy.app_lock
@@ -1037,6 +1070,7 @@ extension on Translations {
 			'core.skip' => 'Skip',
 			'core.next' => 'Next',
 			'core.getStarted' => 'Get Started',
+			'core.amountHint' => '0',
 			'core.timePicker.title' => 'Choose Time',
 			'core.timePicker.confirm' => 'Done',
 			'core.timePicker.cancel' => 'Cancel',
@@ -1176,6 +1210,16 @@ extension on Translations {
 			'transactions.manage.editTransaction' => 'Edit transaction',
 			'transactions.manage.expense' => 'Expense',
 			'transactions.manage.income' => 'Income',
+			'transactions.manage.amount' => 'Amount',
+			'transactions.manage.category' => 'Category',
+			'transactions.manage.date' => 'Date',
+			'transactions.manage.today' => 'Today',
+			'transactions.manage.note' => 'Note',
+			'transactions.manage.optional' => 'Optional',
+			'transactions.manage.noteHint' => 'Add a note (optional)',
+			'transactions.manage.save' => 'Save',
+			'transactions.manage.amountRequired' => 'Enter an amount greater than zero',
+			'transactions.manage.categoryRequired' => 'Choose a category',
 			_ => null,
 		};
 	}

@@ -10,6 +10,7 @@ class CustomCard extends StatelessWidget {
   final double? radius;
   final double? elevation;
   final Clip? clipBehavior;
+  final Color? borderColor;
   final Color? backgroundColor;
   final bool semanticContainer;
   final EdgeInsetsGeometry? padding;
@@ -22,6 +23,7 @@ class CustomCard extends StatelessWidget {
     this.radius,
     this.padding,
     this.elevation,
+    this.borderColor,
     this.clipBehavior,
     this.backgroundColor,
     this.semanticContainer = true,
@@ -42,6 +44,9 @@ class CustomCard extends StatelessWidget {
       color: backgroundColor ?? Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius ?? AppDesign.rCard),
+        side: borderColor == null
+            ? BorderSide.none
+            : BorderSide(color: borderColor!),
       ),
       child: Padding(
         padding: padding ?? _defaultPadding,

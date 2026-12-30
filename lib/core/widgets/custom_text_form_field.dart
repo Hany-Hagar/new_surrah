@@ -26,14 +26,15 @@ class MTextFormField extends StatelessWidget {
 
   // Text
   final double fontSize;
+  final double? height;
   final String? hintText;
   final String? labelText;
   final TextAlign? textAlign;
 
   // Style
+  final bool dense;
   final bool bordered;
   final AppFont fontType;
-  final bool dense; // من غير padding ولا ارتفاع أدنى
   final double? letterSpacing;
 
   // Icons
@@ -79,6 +80,7 @@ class MTextFormField extends StatelessWidget {
     this.textAlign,
     this.labelText,
     this.fontSize = 15,
+    this.height,
 
     // Style
     this.bordered = true,
@@ -128,6 +130,7 @@ class MTextFormField extends StatelessWidget {
       textAlign: textAlign ?? TextAlign.start,
       textAlignVertical: TextAlignVertical.center,
       style: TextStyle(
+        height: height,
         fontSize: fontSize.sp,
         fontWeight: FontWeight.w600,
         fontFamily: fontType.family(),

@@ -1,13 +1,13 @@
 import 'app_notification_pref.dart';
 import 'package:flutter/material.dart';
 import 'package:no_screenshot/overlay_mode.dart';
-import 'package:currency_picker/currency_picker.dart';
+import 'package:world_countries/world_countries.dart';
 
 class AppUserPref {
   final String lang;
   final ThemeMode theme;
   final bool isFirstTime;
-  final Currency currency;
+  final FiatCurrency currency;
   final bool appLockEnabled;
   final bool appLockSupported;
   final double openingBalance;
@@ -27,7 +27,8 @@ class AppUserPref {
     required this.screenShotProtection,
   });
 
-  static Currency get _defaultCurrency => CurrencyService().findByCode('EGP')!;
+  static FiatCurrency get _defaultCurrency =>
+      FiatCurrency.maybeFromCode('EGP')!;
 
   factory AppUserPref.standard() {
     return AppUserPref(
@@ -46,7 +47,7 @@ class AppUserPref {
   AppUserPref copyWith({
     String? lang,
     ThemeMode? theme,
-    Currency? currency,
+    FiatCurrency? currency,
     bool? isFirstTime,
     bool? appLockEnabled,
     bool? appLockSupported,
@@ -79,7 +80,7 @@ class AppUserPref {
       ),
       appLockEnabled: json['appLockEnabled'] ?? false,
       appLockSupported: json['appLockSupported'] ?? true,
-      currency: CurrencyService().findByCode(code) ?? _defaultCurrency,
+      currency: FiatCurrency.maybeFromCode(code) ?? _defaultCurrency,
       openingBalance: (json['openingBalance'] as num?)?.toDouble() ?? 0.0,
       screenShotProtection: OverlayMode.values[json['secureMode'] ?? 0],
     );

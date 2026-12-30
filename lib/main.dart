@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'features/layout/manager/layout_cubit.dart';
 import 'translations/generated/translations.g.dart';
 import 'features/settings/models/app_user_pref.dart';
+import 'package:world_countries/world_countries.dart';
 import 'package:native_theme_mode/native_theme_mode.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -65,6 +66,7 @@ class MyApp extends StatelessWidget {
                 GlobalWidgetsLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
+                const TypedLocaleDelegate(),
               ],
             );
           },

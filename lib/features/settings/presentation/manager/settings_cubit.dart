@@ -4,7 +4,7 @@ import '../../../../core/enum/week_days.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:no_screenshot/overlay_mode.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:currency_picker/currency_picker.dart';
+import 'package:world_countries/world_countries.dart';
 import 'package:native_theme_mode/native_theme_mode.dart';
 
 class SettingsCubit extends HydratedCubit<AppUserPref> {
@@ -26,7 +26,7 @@ class SettingsCubit extends HydratedCubit<AppUserPref> {
     emit(state.copyWith(isFirstTime: isFirstTime));
   }
 
-  void setCurrency(Currency currency) {
+  void setCurrency(FiatCurrency currency) {
     emit(state.copyWith(currency: currency));
   }
 

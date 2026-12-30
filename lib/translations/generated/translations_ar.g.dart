@@ -84,6 +84,7 @@ class _Translations$core$ar implements Translations$core$en {
 	@override String get skip => 'تخطي';
 	@override String get next => 'التالي';
 	@override String get getStarted => 'ابدأ';
+	@override String get amountHint => '٠';
 	@override late final _Translations$core$timePicker$ar timePicker = _Translations$core$timePicker$ar._(_root);
 }
 
@@ -457,6 +458,16 @@ class _Translations$transactions$manage$ar implements Translations$transactions$
 	@override String get editTransaction => 'تعديل الحركة';
 	@override String get expense => 'مصروف';
 	@override String get income => 'دخل';
+	@override String get amount => 'المبلغ';
+	@override String get category => 'الفئة';
+	@override String get date => 'التاريخ';
+	@override String get today => 'اليوم';
+	@override String get note => 'ملاحظة';
+	@override String get optional => 'اختياري';
+	@override String get noteHint => 'أضف ملاحظة (اختياري)';
+	@override String get save => 'حفظ';
+	@override String get amountRequired => 'أدخل مبلغًا أكبر من صفر';
+	@override String get categoryRequired => 'اختر فئة';
 }
 
 // Path: settings.privacy.app_lock
@@ -705,6 +716,7 @@ extension on TranslationsAr {
 			'core.skip' => 'تخطي',
 			'core.next' => 'التالي',
 			'core.getStarted' => 'ابدأ',
+			'core.amountHint' => '٠',
 			'core.timePicker.title' => 'اختر الوقت',
 			'core.timePicker.confirm' => 'تم',
 			'core.timePicker.cancel' => 'إلغاء',
@@ -844,6 +856,16 @@ extension on TranslationsAr {
 			'transactions.manage.editTransaction' => 'تعديل الحركة',
 			'transactions.manage.expense' => 'مصروف',
 			'transactions.manage.income' => 'دخل',
+			'transactions.manage.amount' => 'المبلغ',
+			'transactions.manage.category' => 'الفئة',
+			'transactions.manage.date' => 'التاريخ',
+			'transactions.manage.today' => 'اليوم',
+			'transactions.manage.note' => 'ملاحظة',
+			'transactions.manage.optional' => 'اختياري',
+			'transactions.manage.noteHint' => 'أضف ملاحظة (اختياري)',
+			'transactions.manage.save' => 'حفظ',
+			'transactions.manage.amountRequired' => 'أدخل مبلغًا أكبر من صفر',
+			'transactions.manage.categoryRequired' => 'اختر فئة',
 			_ => null,
 		};
 	}

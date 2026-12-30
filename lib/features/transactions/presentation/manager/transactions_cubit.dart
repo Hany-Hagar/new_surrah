@@ -4,7 +4,9 @@ import '../../../../core/enum/type.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/repo/transactions_repo.dart';
 import '../../data/models/trnsactions_model.dart';
+import '../../../../core/extensions/amount_formatter.dart';
 import '../../../categories/data/models/category_model.dart';
+import '../../../../translations/generated/translations.g.dart';
 import '../../../categories/presentation/manager/categories_cubit.dart';
 
 class TransactionsCubit extends Cubit<TransactionsStates> {
@@ -39,6 +41,8 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
   var formKey = GlobalKey<FormState>();
   var description = TextEditingController();
   CategoryModel category = CategoryModel.dummy();
+  final categoriesScroll = ScrollController();
+  final noteFocus = FocusNode();
 
   // First category of a type
   CategoryModel _firstCategory(Type type) {
@@ -76,7 +80,7 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
       date = transaction.date;
       category = transaction.category;
       description.text = transaction.note ?? '';
-      amount.text = transaction.amount.toString();
+      amount.text = transaction.amount.toLocalizedString();
     } else {
       id = 0;
       type = Type.expense;
@@ -96,7 +100,7 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
       date: date,
       category: category,
       note: description.text,
-      amount: double.tryParse(amount.text) ?? 0.0,
+      amount: amount.text.parsedLocalizedNumber ?? 0,
     );
   }
 
@@ -124,9 +128,30 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
     );
   }
 
+  // Save (add or update)
+  void saveTransaction() => id == 0 ? addTransaction() : updateTransaction();
+
+  // Validation before saving
+  bool _isValid() {
+    if (!formKey.currentState!.validate()) return false;
+
+    final hasCategory = categoriesCubit.categories.any(
+      (c) => c.id == category.id && c.type == type,
+    );
+    final message = (amount.text.parsedLocalizedNumber ?? 0) <= 0
+        ? t.transactions.manage.amountRequired
+        : !hasCategory
+        ? t.transactions.manage.categoryRequired
+        : null;
+
+    if (message == null) return true;
+    emit(ManageTransactionFailure(message: message));
+    return false;
+  }
+
   // Add Transaction
   void addTransaction() async {
-    if (!formKey.currentState!.validate()) return;
+    if (!_isValid()) return;
     emit(ManageTransactionLoading());
     var transaction = initTransaction();
     var result = await repo.add(transaction);
@@ -138,7 +163,7 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
 
   // Update Transaction
   void updateTransaction() async {
-    if (!formKey.currentState!.validate()) return;
+    if (!_isValid()) return;
     emit(ManageTransactionLoading());
     var transaction = initTransaction();
     var result = await repo.update(transaction);
@@ -156,5 +181,14 @@ class TransactionsCubit extends Cubit<TransactionsStates> {
       (failure) => emit(ManageTransactionFailure(message: failure.message)),
       (success) => emit(ManageTransactionSuccess()),
     );
+  }
+
+  @override
+  Future<void> close() {
+    amount.dispose();
+    description.dispose();
+    categoriesScroll.dispose();
+    noteFocus.dispose();
+    return super.close();
   }
 }

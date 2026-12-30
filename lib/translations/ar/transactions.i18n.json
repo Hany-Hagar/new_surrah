@@ -4,6 +4,16 @@
         "newTransaction": "حركة جديدة",
         "editTransaction": "تعديل الحركة",
         "expense": "مصروف",
-        "income": "دخل"
+        "income": "دخل",
+        "amount": "المبلغ",
+        "category": "الفئة",
+        "date": "التاريخ",
+        "today": "اليوم",
+        "note": "ملاحظة",
+        "optional": "اختياري",
+        "noteHint": "أضف ملاحظة (اختياري)",
+        "save": "حفظ",
+        "amountRequired": "أدخل مبلغًا أكبر من صفر",
+        "categoryRequired": "اختر فئة"
     }
 }

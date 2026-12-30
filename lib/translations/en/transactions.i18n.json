@@ -4,6 +4,16 @@
         "newTransaction": "New transaction",
         "editTransaction": "Edit transaction",
         "expense": "Expense",
-        "income": "Income"
+        "income": "Income",
+        "amount": "Amount",
+        "category": "Category",
+        "date": "Date",
+        "today": "Today",
+        "note": "Note",
+        "optional": "Optional",
+        "noteHint": "Add a note (optional)",
+        "save": "Save",
+        "amountRequired": "Enter an amount greater than zero",
+        "categoryRequired": "Choose a category"
     }
 }
