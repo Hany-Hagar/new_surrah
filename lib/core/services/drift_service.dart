@@ -1,8 +1,6 @@
 import '../enum/type.dart';
-
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-
 import '../../features/categories/data/database/categories_table.dart';
 import '../../features/transactions/data/database/transactions_table.dart';
 
@@ -56,6 +54,41 @@ class DriftService extends _$DriftService {
   Future<List<D>> getAll<T extends Table, D>(TableInfo<T, D> table) =>
       select(table).get();
 
-  Stream<List<D>> watchAll<T extends Table, D>(TableInfo<T, D> table) =>
-      select(table).watch();
+  Stream<List<D>> watchAll<T extends Table, D>(
+    TableInfo<T, D> table, {
+    int? limit,
+  }) {
+    final query = select(table);
+    if (limit != null) query.limit(limit);
+    return query.watch();
+  }
+
+  // Home
+  Stream<QueryRow> watchHomeSummary(DateTime now) {
+    final start = DateTime(now.year, now.month);
+    final prevStart = DateTime(now.year, now.month - 1);
+    final end = DateTime(now.year, now.month + 1);
+
+    return customSelect(
+      '''
+      SELECT
+        COALESCE(SUM(CASE WHEN type = ?1 THEN amount ELSE -amount END), 0.0) AS net,
+        COALESCE(SUM(CASE WHEN type = ?1 AND date >= ?3 AND date < ?4
+                          THEN amount END), 0.0) AS income,
+        COALESCE(SUM(CASE WHEN type <> ?1 AND date >= ?3 AND date < ?4
+                          THEN amount END), 0.0) AS expense,
+        SUM(CASE WHEN date >= ?2 AND date < ?3
+                 THEN CASE WHEN type = ?1 THEN amount ELSE -amount END
+            END) AS last_month_net
+      FROM transactions
+      ''',
+      variables: [
+        Variable.withInt(Type.income.index), // ?1
+        Variable.withDateTime(prevStart), // ?2
+        Variable.withDateTime(start), // ?3
+        Variable.withDateTime(end), // ?4
+      ],
+      readsFrom: {transactions},
+    ).watchSingle();
+  }
 }

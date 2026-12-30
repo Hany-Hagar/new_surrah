@@ -1,7 +1,5 @@
 import 'transactions_repo.dart';
-
 import 'package:dartz/dartz.dart';
-
 import '../models/trnsactions_model.dart';
 import '../database/transactions_data.dart';
 import '../../../../core/failures/failure.dart';
@@ -12,7 +10,7 @@ class TransactionsRepoImpl extends TransactionsRepo {
   TransactionsRepoImpl({required this.data});
 
   @override
-  Stream<List<TransactionModel>> watch() {
+  Stream<List<TransactionModel>> watch({int? limit}) {
     return data.watch();
   }
 

@@ -3,7 +3,7 @@ import '../models/trnsactions_model.dart';
 import '../../../../core/failures/failure.dart';
 
 abstract class TransactionsRepo {
-  Stream<List<TransactionModel>> watch();
+  Stream<List<TransactionModel>> watch({int? limit});
 
   Future<Either<Failure, void>> add(TransactionModel transaction);
 
