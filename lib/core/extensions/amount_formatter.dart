@@ -66,9 +66,11 @@ extension AmountString on String {
 }
 
 extension AmountNum on num {
-  String toLocalizedString({int decimals = 2}) {
+  String toLocalizedString({int decimals = 2, bool trim = true}) {
     var value = toStringAsFixed(decimals);
-    if (value.contains('.')) value = value.replaceFirst(RegExp(r'\.?0+$'), '');
+    if (trim && value.contains('.')) {
+      value = value.replaceFirst(RegExp(r'\.?0+$'), '');
+    }
     return _localize(value);
   }
 }

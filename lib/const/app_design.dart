@@ -63,6 +63,7 @@ abstract class AppDesign {
   static EdgeInsetsDirectional barPadding(BuildContext context) =>
       EdgeInsetsDirectional.only(
         end: sScreenH,
+        bottom: sGapS,
         start: sScreenH,
         top: MediaQuery.paddingOf(context).top - 5.h,
       );

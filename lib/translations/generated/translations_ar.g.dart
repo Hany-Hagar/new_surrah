@@ -86,6 +86,7 @@ class _Translations$core$ar implements Translations$core$en {
 	@override String get next => 'التالي';
 	@override String get getStarted => 'ابدأ';
 	@override String get amountHint => '٠';
+	@override late final _Translations$core$date$ar date = _Translations$core$date$ar._(_root);
 	@override late final _Translations$core$timePicker$ar timePicker = _Translations$core$timePicker$ar._(_root);
 }
 
@@ -107,15 +108,10 @@ class _Translations$home$ar implements Translations$home$en {
 
 	// Translations
 	@override String get appName => 'صُرّة';
-	@override String get currentBalance => 'الرصيد الحالي';
-	@override String get currency => 'ج.م';
-	@override String get vsLastMonth => 'عن الشهر اللي فات';
-	@override String get income => 'الدخل';
-	@override String get expense => 'المصروف';
-	@override String get addExpense => 'مصروف';
-	@override String get addIncome => 'دخل';
-	@override String get recentTransactions => 'آخر الحركات';
-	@override String get viewAll => 'الكل';
+	@override late final _Translations$home$balance$ar balance = _Translations$home$balance$ar._(_root);
+	@override late final _Translations$home$totals$ar totals = _Translations$home$totals$ar._(_root);
+	@override late final _Translations$home$actions$ar actions = _Translations$home$actions$ar._(_root);
+	@override late final _Translations$home$recent$ar recent = _Translations$home$recent$ar._(_root);
 	@override String get offlineNote => 'كل حاجة محفوظة على جهازك — التطبيق شغال من غير إنترنت';
 }
 
@@ -236,6 +232,17 @@ class _Translations$categories$manageCategory$ar implements Translations$categor
 	@override String get subtitle => 'سمّها واختار شكلها ولونها';
 }
 
+// Path: core.date
+class _Translations$core$date$ar implements Translations$core$date$en {
+	_Translations$core$date$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => 'اليوم';
+	@override String get yesterday => 'أمس';
+}
+
 // Path: core.timePicker
 class _Translations$core$timePicker$ar implements Translations$core$timePicker$en {
 	_Translations$core$timePicker$ar._(this._root);
@@ -285,6 +292,50 @@ class _Translations$failure$drift$ar implements Translations$failure$drift$en {
 	@override String get notFound => 'البيانات غير موجودة';
 	@override String get invalidData => 'البيانات المدخلة غير صالحة';
 	@override String get rollback => 'تعذر التراجع عن العملية';
+}
+
+// Path: home.balance
+class _Translations$home$balance$ar implements Translations$home$balance$en {
+	_Translations$home$balance$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get currentBalance => 'الرصيد الحالي';
+	@override String get vsLastMonth => 'عن الشهر اللي فات';
+}
+
+// Path: home.totals
+class _Translations$home$totals$ar implements Translations$home$totals$en {
+	_Translations$home$totals$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'الدخل';
+	@override String get expense => 'المصروف';
+}
+
+// Path: home.actions
+class _Translations$home$actions$ar implements Translations$home$actions$en {
+	_Translations$home$actions$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get addExpense => 'مصروف';
+	@override String get addIncome => 'دخل';
+}
+
+// Path: home.recent
+class _Translations$home$recent$ar implements Translations$home$recent$en {
+	_Translations$home$recent$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'آخر الحركات';
+	@override String get viewAll => 'الكل';
 }
 
 // Path: on_boarding.welcome
@@ -738,6 +789,8 @@ extension on TranslationsAr {
 			'core.next' => 'التالي',
 			'core.getStarted' => 'ابدأ',
 			'core.amountHint' => '٠',
+			'core.date.today' => 'اليوم',
+			'core.date.yesterday' => 'أمس',
 			'core.timePicker.title' => 'اختر الوقت',
 			'core.timePicker.confirm' => 'تم',
 			'core.timePicker.cancel' => 'إلغاء',
@@ -772,15 +825,14 @@ extension on TranslationsAr {
 			'failure.drift.invalidData' => 'البيانات المدخلة غير صالحة',
 			'failure.drift.rollback' => 'تعذر التراجع عن العملية',
 			'home.appName' => 'صُرّة',
-			'home.currentBalance' => 'الرصيد الحالي',
-			'home.currency' => 'ج.م',
-			'home.vsLastMonth' => 'عن الشهر اللي فات',
-			'home.income' => 'الدخل',
-			'home.expense' => 'المصروف',
-			'home.addExpense' => 'مصروف',
-			'home.addIncome' => 'دخل',
-			'home.recentTransactions' => 'آخر الحركات',
-			'home.viewAll' => 'الكل',
+			'home.balance.currentBalance' => 'الرصيد الحالي',
+			'home.balance.vsLastMonth' => 'عن الشهر اللي فات',
+			'home.totals.income' => 'الدخل',
+			'home.totals.expense' => 'المصروف',
+			'home.actions.addExpense' => 'مصروف',
+			'home.actions.addIncome' => 'دخل',
+			'home.recent.title' => 'آخر الحركات',
+			'home.recent.viewAll' => 'الكل',
 			'home.offlineNote' => 'كل حاجة محفوظة على جهازك — التطبيق شغال من غير إنترنت',
 			'layout.home' => 'الرئيسية',
 			'layout.categories' => 'الفئات',

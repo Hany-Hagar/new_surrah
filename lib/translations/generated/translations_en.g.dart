@@ -102,6 +102,7 @@ class Translations$core$en {
 	/// en: '0'
 	String get amountHint => '0';
 
+	late final Translations$core$date$en date = Translations$core$date$en._(_root);
 	late final Translations$core$timePicker$en timePicker = Translations$core$timePicker$en._(_root);
 }
 
@@ -126,35 +127,13 @@ class Translations$home$en {
 	/// en: 'Surrah'
 	String get appName => 'Surrah';
 
-	/// en: 'Current balance'
-	String get currentBalance => 'Current balance';
+	late final Translations$home$balance$en balance = Translations$home$balance$en._(_root);
+	late final Translations$home$totals$en totals = Translations$home$totals$en._(_root);
+	late final Translations$home$actions$en actions = Translations$home$actions$en._(_root);
+	late final Translations$home$recent$en recent = Translations$home$recent$en._(_root);
 
-	/// en: 'EGP'
-	String get currency => 'EGP';
-
-	/// en: 'vs last month'
-	String get vsLastMonth => 'vs last month';
-
-	/// en: 'Income'
-	String get income => 'Income';
-
-	/// en: 'Expenses'
-	String get expense => 'Expenses';
-
-	/// en: 'Expense'
-	String get addExpense => 'Expense';
-
-	/// en: 'Income'
-	String get addIncome => 'Income';
-
-	/// en: 'Recent transactions'
-	String get recentTransactions => 'Recent transactions';
-
-	/// en: 'All'
-	String get viewAll => 'All';
-
-	/// en: 'Everything is saved on your device. The app works offline.'
-	String get offlineNote => 'Everything is saved on your device. The app works offline.';
+	/// en: 'Everything saved on your device — works offline'
+	String get offlineNote => 'Everything saved on your device — works offline';
 }
 
 // Path: layout
@@ -336,6 +315,21 @@ class Translations$categories$manageCategory$en {
 	String get previewHint => 'This is how it\'ll appear in categories';
 }
 
+// Path: core.date
+class Translations$core$date$en {
+	Translations$core$date$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Yesterday'
+	String get yesterday => 'Yesterday';
+}
+
 // Path: core.timePicker
 class Translations$core$timePicker$en {
 	Translations$core$timePicker$en._(this._root);
@@ -344,8 +338,8 @@ class Translations$core$timePicker$en {
 
 	// Translations
 
-	/// en: 'Choose Time'
-	String get title => 'Choose Time';
+	/// en: 'Hour'
+	String get hour => 'Hour';
 
 	/// en: 'Done'
 	String get confirm => 'Done';
@@ -353,20 +347,20 @@ class Translations$core$timePicker$en {
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
 
-	/// en: 'Hour'
-	String get hour => 'Hour';
-
 	/// en: 'Minute'
 	String get minute => 'Minute';
+
+	/// en: 'Choose Time'
+	String get title => 'Choose Time';
+
+	/// en: 'Repeat Days'
+	String get repeatDays => 'Repeat Days';
 
 	/// en: 'Reminder Time'
 	String get reminder => 'Reminder Time';
 
 	/// en: 'Tap to change reminder time'
 	String get reminderSubtitle => 'Tap to change reminder time';
-
-	/// en: 'Repeat Days'
-	String get repeatDays => 'Repeat Days';
 
 	/// en: 'Choose when you want to receive reminders'
 	String get repeatDaysSubtitle => 'Choose when you want to receive reminders';
@@ -451,6 +445,66 @@ class Translations$failure$drift$en {
 
 	/// en: 'Failed to roll back the operation'
 	String get rollback => 'Failed to roll back the operation';
+}
+
+// Path: home.balance
+class Translations$home$balance$en {
+	Translations$home$balance$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Current balance'
+	String get currentBalance => 'Current balance';
+
+	/// en: 'from last month'
+	String get vsLastMonth => 'from last month';
+}
+
+// Path: home.totals
+class Translations$home$totals$en {
+	Translations$home$totals$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Income'
+	String get income => 'Income';
+
+	/// en: 'Expenses'
+	String get expense => 'Expenses';
+}
+
+// Path: home.actions
+class Translations$home$actions$en {
+	Translations$home$actions$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expense'
+	String get addExpense => 'Expense';
+
+	/// en: 'Income'
+	String get addIncome => 'Income';
+}
+
+// Path: home.recent
+class Translations$home$recent$en {
+	Translations$home$recent$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Recent'
+	String get title => 'Recent';
+
+	/// en: 'All'
+	String get viewAll => 'All';
 }
 
 // Path: on_boarding.welcome
@@ -1114,14 +1168,16 @@ extension on Translations {
 			'core.next' => 'Next',
 			'core.getStarted' => 'Get Started',
 			'core.amountHint' => '0',
-			'core.timePicker.title' => 'Choose Time',
+			'core.date.today' => 'Today',
+			'core.date.yesterday' => 'Yesterday',
+			'core.timePicker.hour' => 'Hour',
 			'core.timePicker.confirm' => 'Done',
 			'core.timePicker.cancel' => 'Cancel',
-			'core.timePicker.hour' => 'Hour',
 			'core.timePicker.minute' => 'Minute',
+			'core.timePicker.title' => 'Choose Time',
+			'core.timePicker.repeatDays' => 'Repeat Days',
 			'core.timePicker.reminder' => 'Reminder Time',
 			'core.timePicker.reminderSubtitle' => 'Tap to change reminder time',
-			'core.timePicker.repeatDays' => 'Repeat Days',
 			'core.timePicker.repeatDaysSubtitle' => 'Choose when you want to receive reminders',
 			'failure.drift.unique' => 'This data already exists',
 			'failure.drift.foreignKey' => 'This data is linked to other records',
@@ -1148,16 +1204,15 @@ extension on Translations {
 			'failure.drift.invalidData' => 'The entered data is not valid',
 			'failure.drift.rollback' => 'Failed to roll back the operation',
 			'home.appName' => 'Surrah',
-			'home.currentBalance' => 'Current balance',
-			'home.currency' => 'EGP',
-			'home.vsLastMonth' => 'vs last month',
-			'home.income' => 'Income',
-			'home.expense' => 'Expenses',
-			'home.addExpense' => 'Expense',
-			'home.addIncome' => 'Income',
-			'home.recentTransactions' => 'Recent transactions',
-			'home.viewAll' => 'All',
-			'home.offlineNote' => 'Everything is saved on your device. The app works offline.',
+			'home.balance.currentBalance' => 'Current balance',
+			'home.balance.vsLastMonth' => 'from last month',
+			'home.totals.income' => 'Income',
+			'home.totals.expense' => 'Expenses',
+			'home.actions.addExpense' => 'Expense',
+			'home.actions.addIncome' => 'Income',
+			'home.recent.title' => 'Recent',
+			'home.recent.viewAll' => 'All',
+			'home.offlineNote' => 'Everything saved on your device — works offline',
 			'layout.home' => 'Home',
 			'layout.categories' => 'Categories',
 			'layout.transactions' => 'Transactions',

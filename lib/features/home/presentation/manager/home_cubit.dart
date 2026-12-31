@@ -20,7 +20,10 @@ class HomeCubit extends Cubit<HomeStates> {
           (data) {
             data.fold(
               (failure) => emit(HomeFailure(message: failure.message)),
-              (model) => emit(HomeSuccess()),
+              (model) {
+                this.data = model;
+                emit(HomeSuccess());
+              },
             );
           },
           onError: (error) {

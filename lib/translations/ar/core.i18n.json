@@ -4,6 +4,10 @@
   "next": "التالي",
   "getStarted": "ابدأ",
   "amountHint": "٠",
+  "date": {
+    "today": "اليوم",
+    "yesterday": "أمس"
+  },
   "timePicker": {
     "title": "اختر الوقت",
     "confirm": "تم",

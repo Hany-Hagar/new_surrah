@@ -23,6 +23,7 @@ dependencies:
   # ===== UI & Responsive =====
   flutter_svg: ^2.5.1
   mosaic_grid: ^0.1.5
+  dotted_line: ^3.3.0
   skeletonizer: ^3.0.0
   cupertino_icons: ^1.0.8
   flutter_screenutil: ^5.9.3

@@ -1,13 +1,10 @@
+import 'custom_currency.dart';
 import '../utils/validators.dart';
-import '../widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import '../extensions/amount_formatter.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/custom_text_form_field.dart';
 import '../../translations/generated/translations.g.dart';
-import '../../features/settings/models/app_user_pref.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../features/settings/presentation/manager/settings_cubit.dart';
 
 class AmountInput extends StatefulWidget {
   final bool centered;
@@ -118,20 +115,9 @@ class _Currency extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return BlocSelector<SettingsCubit, AppUserPref, String>(
-      selector: (s) => s.currency.symbol ?? s.currency.code,
-      builder: (_, code) => Transform.translate(
-        offset: Offset(0, 2.h), // increase to move the currency lower
-        child: CustomText(
-          code,
-          size: 15,
-          type: AppFont.body,
-          weight: FontWeight.w500,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
+    return Transform.translate(
+      offset: Offset(0, 2.h),
+      child: const CustomCurrency(size: 15),
     );
   }
 }

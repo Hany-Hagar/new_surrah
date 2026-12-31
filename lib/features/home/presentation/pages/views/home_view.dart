@@ -16,6 +16,7 @@ class HomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Column(
+        spacing: 20.h,
         children: [
           const _Top(),
           Expanded(

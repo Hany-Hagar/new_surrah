@@ -1,13 +1,20 @@
 {
     "appName": "Surrah",
-    "currentBalance": "Current balance",
-    "currency": "EGP",
-    "vsLastMonth": "vs last month",
-    "income": "Income",
-    "expense": "Expenses",
-    "addExpense": "Expense",
-    "addIncome": "Income",
-    "recentTransactions": "Recent transactions",
-    "viewAll": "All",
-    "offlineNote": "Everything is saved on your device. The app works offline."
+    "balance": {
+        "currentBalance": "Current balance",
+        "vsLastMonth": "from last month"
+    },
+    "totals": {
+        "income": "Income",
+        "expense": "Expenses"
+    },
+    "actions": {
+        "addExpense": "Expense",
+        "addIncome": "Income"
+    },
+    "recent": {
+        "title": "Recent",
+        "viewAll": "All"
+    },
+    "offlineNote": "Everything saved on your device — works offline"
 }

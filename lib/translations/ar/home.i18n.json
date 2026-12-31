@@ -1,13 +1,20 @@
 {
     "appName": "صُرّة",
-    "currentBalance": "الرصيد الحالي",
-    "currency": "ج.م",
-    "vsLastMonth": "عن الشهر اللي فات",
-    "income": "الدخل",
-    "expense": "المصروف",
-    "addExpense": "مصروف",
-    "addIncome": "دخل",
-    "recentTransactions": "آخر الحركات",
-    "viewAll": "الكل",
+    "balance": {
+        "currentBalance": "الرصيد الحالي",
+        "vsLastMonth": "عن الشهر اللي فات"
+    },
+    "totals": {
+        "income": "الدخل",
+        "expense": "المصروف"
+    },
+    "actions": {
+        "addExpense": "مصروف",
+        "addIncome": "دخل"
+    },
+    "recent": {
+        "title": "آخر الحركات",
+        "viewAll": "الكل"
+    },
     "offlineNote": "كل حاجة محفوظة على جهازك — التطبيق شغال من غير إنترنت"
 }

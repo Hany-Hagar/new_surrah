@@ -1,14 +1,18 @@
 import 'custom_icon.dart';
 import '../widgets/custom_text.dart';
 import '../../const/app_design.dart';
+
 import 'package:flutter/material.dart';
+
 import '../widgets/custom_switch.dart';
 import '../widgets/custom_toggle.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomItem extends StatelessWidget {
   final bool expand;
   final String title;
+  final double? titleSize;
   final Widget? child;
   final bool? selected;
   final IconData? icon;
@@ -39,6 +43,7 @@ class CustomItem extends StatelessWidget {
     this.showCard = true,
     this.showIconCard = false,
     this.backgroundColor,
+    this.titleSize,
     required this.title,
   });
 
@@ -46,12 +51,14 @@ class CustomItem extends StatelessWidget {
     Key? key,
     String? subtitle,
     VoidCallback? onTap,
+    double? titleSize,
     required String title,
     required bool selected,
     Color? backgroundColor,
   }) : this(
          key: key,
          title: title,
+         titleSize: titleSize,
          onTap: onTap,
          selected: selected,
          backgroundColor: backgroundColor,
@@ -65,6 +72,7 @@ class CustomItem extends StatelessWidget {
     String? header,
     IconData? icon,
     double? height,
+    double? titleSize,
     String? subtitle,
     Color? iconColor,
     VoidCallback? onTap,
@@ -76,6 +84,7 @@ class CustomItem extends StatelessWidget {
          key: key,
          icon: icon,
          title: title,
+         titleSize: titleSize,
          onTap: onTap,
          header: header,
          height: height,
@@ -93,6 +102,7 @@ class CustomItem extends StatelessWidget {
     String? header,
     IconData? icon,
     double? height,
+    double? titleSize,
     String? subtitle,
     Color? iconColor,
     bool showCard = true,
@@ -103,6 +113,7 @@ class CustomItem extends StatelessWidget {
          key: key,
          icon: icon,
          title: title,
+         titleSize: titleSize,
          header: header,
          height: height,
          showCard: showCard,
@@ -116,6 +127,7 @@ class CustomItem extends StatelessWidget {
     String? header,
     IconData? icon,
     double? height,
+    double? titleSize,
     String? subtitle,
     Color? iconColor,
     bool showCard = true,
@@ -127,6 +139,7 @@ class CustomItem extends StatelessWidget {
          key: key,
          icon: icon,
          title: title,
+         titleSize: titleSize,
          header: header,
          height: height,
          showCard: showCard,
@@ -241,7 +254,7 @@ class _Tile extends StatelessWidget {
       minTileHeight: item.height ?? AppDesign.hItem,
       title: CustomText(
         item.title,
-        size: 15,
+        size: item.titleSize ?? 15,
         type: AppFont.body,
         weight: FontWeight.w600,
       ),

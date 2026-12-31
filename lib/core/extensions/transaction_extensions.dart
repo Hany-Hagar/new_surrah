@@ -1,19 +1,17 @@
 import '../enum/type.dart';
-import 'package:intl/intl.dart';
+import 'money_extensions.dart';
 import 'package:flutter/material.dart';
 import '../../features/transactions/data/models/trnsactions_model.dart';
 
-final _amountFormat = NumberFormat('#,##0.00', 'en_US');
-
 extension TransactionModelX on TransactionModel {
-  // +18,200.00 أو -420.50
-  String get displayAmount {
-    final sign = type == Type.income ? '+' : '-';
-    return '\u200E$sign${_amountFormat.format(amount.abs())}';
-  }
+  double get _value =>
+      type == Type.income ? amount.abs().toDouble() : -amount.abs().toDouble();
 
-  Color color(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return type == Type.income ? scheme.tertiary : scheme.primary;
-  }
+  String get displayAmount => _value.toSigned(trim: false);
+
+  Color color(BuildContext context) => _value.trendColor(context);
+}
+
+extension TransactionListX on List<TransactionModel> {
+  List<TransactionModel> get recent => take(5).toList();
 }

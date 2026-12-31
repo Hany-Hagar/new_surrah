@@ -12,6 +12,7 @@ import 'translations/generated/translations.g.dart';
 import 'features/settings/models/app_user_pref.dart';
 import 'package:world_countries/world_countries.dart';
 import 'package:native_theme_mode/native_theme_mode.dart';
+import 'features/home/presentation/manager/home_cubit.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'features/settings/presentation/manager/settings_cubit.dart';
@@ -41,6 +42,7 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => getIt<SettingsCubit>()),
         BlocProvider(create: (context) => getIt<LayoutCubit>()),
+        BlocProvider(create: (context) => getIt<HomeCubit>()),
         BlocProvider(
           lazy: false,
           create: (context) => getIt<CategoriesCubit>(),

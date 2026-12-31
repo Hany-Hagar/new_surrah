@@ -40,6 +40,14 @@ class AppColors {
   static const down = Color(0xFFE87A63);
   static const amberL = Color(0xFFD4962F);
   static const amberD = Color(0xFFDFA850);
+  static const upL = Color(0xFF2E7B58);
+  static const downL = Color(0xFFB24231);
+
+  static Color upOf(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.light ? upL : up;
+
+  static Color downOf(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.light ? downL : down;
 
   static Color amber(BuildContext context) =>
       Theme.of(context).brightness == Brightness.light ? amberL : amberD;

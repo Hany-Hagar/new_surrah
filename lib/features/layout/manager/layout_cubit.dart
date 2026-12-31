@@ -1,5 +1,4 @@
 import 'layout_states.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,10 +18,17 @@ class LayoutCubit extends Cubit<LayoutStates> {
     } else {
       pageController.animateToPage(
         index,
-        duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
+        duration: const Duration(milliseconds: 300),
       );
     }
+    emit(ChangePageState());
+  }
+
+  void jumpToTransactions() {
+    if (currentIndex == 2) return;
+    currentIndex = 2;
+    pageController.jumpToPage(2);
     emit(ChangePageState());
   }
 

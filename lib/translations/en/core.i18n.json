@@ -3,16 +3,20 @@
   "skip": "Skip",
   "next": "Next",
   "getStarted": "Get Started",
-"amountHint": "0",
+  "amountHint": "0",
+  "date": {
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
   "timePicker": {
-    "title": "Choose Time",
+    "hour": "Hour",
     "confirm": "Done",
     "cancel": "Cancel",
-    "hour": "Hour",
     "minute": "Minute",
+    "title": "Choose Time",
+    "repeatDays": "Repeat Days",
     "reminder": "Reminder Time",
     "reminderSubtitle": "Tap to change reminder time",
-    "repeatDays": "Repeat Days",
     "repeatDaysSubtitle": "Choose when you want to receive reminders"
   }
 }
